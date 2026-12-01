@@ -14,7 +14,7 @@ Prepare both **Rescue Disk 1.1.2** bootable USB drives (network, language/keyboa
 
 ## 1.0 profiles, existing USBs and updates
 
-The numbered preparation flow has seven steps and ends at **Create disk**. **Profiles and USB** and **Updates** are separate, unnumbered tools below the preparation steps; they have no wizard Back/Continue controls. Returning restores the previous preparation step and settings. On Windows, **BitLocker on this PC** appears above manually supplied disk recovery keys.
+The numbered USB preparation flow has eight steps (`01 Image` through `08 Create disk`, including `06 NAS and cloud` and `07 Encrypted disks`), alongside the parallel 4-step **IoT · MCU** wizard. **Profiles and USB** and **Updates** are separate, unnumbered tools below the preparation steps; they have no wizard Back/Continue controls. Returning restores the previous preparation step and settings. On Windows, **BitLocker on this PC** appears above manually supplied disk recovery keys.
 
 - **Encrypted disks** is a separate step before Create disk; manual BitLocker/LUKS keys and detected BitLocker use the same protected recovery capsule.
 - **Profiles and USB** saves/loads encrypted `.aguja` templates. Templates are portable configuration, not a copy of every local login: imported provider sessions are checked and explicitly selected again during preparation.
@@ -122,7 +122,7 @@ npm run build:win
 - **Select profile folder** explicitly selects a custom or accessible WSL profile directory, without auto-scanning WSL users or launching WSL. This does not export a whole OS keyring. A CLI being installed or authenticated does not by itself guarantee a portable auth file or token validity.
 - Failed re-imports refresh the renderer status and invalidate prepared images; file replacement with symlinks is still rejected.
 
-Historical 0.9.3 import changes concerned the desktop preparer, not the then-current Rescue 0.9.0. The current catalogue provides Rescue Disk 0.9.9.
+Historical 0.9.3 import changes concerned the desktop preparer, not the then-current Rescue 0.9.0. The current signed catalogue provides **Rescue Disk 1.1.2** alongside **Flash Imager 1.2.0** (USB Rescue + IoT ESP32 `v1.4.0`).
 
 ## Imager 0.9.4 · native Windows sessions
 

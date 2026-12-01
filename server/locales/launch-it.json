@@ -172,13 +172,15 @@
     "Ho cambiato la password pubblica di fabbrica aguja o configurato l'accesso solo tramite chiave.",
     "Comprendo il sandbox e le approvazioni umane di Codex Sicuro; gli altri client hanno i propri permessi."
   ],
-  "captureNote": "Test di qualità sintetici · 0.9.9 · Interfaccia in spagnolo. Le schermate di Rescue provengono da una macchina virtuale; quella di Imager è una schermata dell'app Linux. Non viene dimostrato alcun accesso reale a un fornitore, recupero riuscito o verifica universale dell'hardware.",
+  "captureNote": "Schermate reali · Flash Imager 1.2.0 (Linux) e Rescue Disk 1.1.2 (VM QA QEMU, dati sintetici). Non dimostrano accessi reali a fornitori, scritture USB fisiche né convalida hardware universale.",
   "figures": {
-    "rescue-dashboard": "Pannello in tempo reale: stato della rete e del sistema in una macchina virtuale di test sintetica",
-    "rescue-console": "Console locale nella sessione di test di qualità della versione 0.9.9",
-    "rescue-wheel": "Risultato del test della cronologia e ritorno al prompt; un'immagine statica non mostra il movimento della rotella",
-    "rescue-safe-mode": "Scelta Safe / YOLO prima di avviare un agente",
-    "imager": "Flash Imager 0.9.9 per Linux: catalogo 0.9.9 e firma verificata"
+    "imager-usb": "Flash Imager 1.2.0 (USB Rescue): procedura in 8 passaggi e catalogo firmato Ed25519 con Rescue Disk 1.1.2",
+    "imager-iot-boards": "Flash Imager 1.2.0 (IoT · MCU): 11 schede ESP32, firmware v1.4.0 integrati e rilevamento automatico USB",
+    "imager-iot-flash": "Flash Imager 1.2.0 (IoT · MCU): riepilogo nodo, mappa Flash/NVS v2 espansa, verifica seriale e cancellazione",
+    "rescue-cockpit": "Cockpit grafico TranscendenceIA di Rescue Disk 1.1.2 con Agujita, azioni e stato SSH dal vivo",
+    "rescue-console": "Console locale Zsh/tmux di Rescue Disk 1.1.2 con aguja status e aguja doctor",
+    "rescue-agents": "Selettore Agenti IA di Rescue Disk 1.1.2 (Codex, Claude Code, Antigravity, OpenCode e accesso)",
+    "rescue-power": "Menu alimentazione e persistenza cifrata verificata di Rescue Disk 1.1.2"
   },
   "zoom": "Ingrandisci schermata",
   "copy": "Copia testo",
@@ -192,12 +194,12 @@
   "docNote": "26 capitoli, dalla prima USB a una consegna accurata. Gli esempi sono piani da esaminare, non autorizzazioni a eseguire comandi distruttivi. Tutte le interazioni di questa guida restano nel browser.",
   "boundaryTitle": "Strumenti potenti. Limiti chiari.",
   "boundaries": [
-    "Codex Sicuro in 0.9.11 usa un sandbox workspace-write senza rete. Ogni strumento richiede una nuova conferma umana; uscire dal sandbox richiede approvazione umana. L’account mantiene sudo fuori dal sandbox. Gli altri client mantengono le proprie conferme; YOLO resta senza restrizioni. Scegli con aguja agent NAME; Escape annulla. Nessuna modalità autorizza azioni oltre la tua richiesta.",
+    "Codex Sicuro in 1.1.2 usa un sandbox workspace-write senza rete. Ogni strumento richiede una nuova conferma umana; uscire dal sandbox richiede approvazione umana. L’account mantiene sudo fuori dal sandbox. Gli altri client mantengono le proprie conferme; YOLO resta senza restrizioni. Scegli con aguja agent NAME; Escape annulla. Nessuna modalità autorizza azioni oltre la tua richiesta.",
     "Esegui un backup prima di modificare qualsiasi cosa. Un comando riuscito non dimostra che i file siano integri o che il sistema sia avviabile. BitLocker e LUKS richiedono la chiave corretta del proprietario; LA AGUJA non aggira la cifratura.",
     "L'IA nel cloud può ricevere le richieste e i dati che condividi secondo le condizioni del fornitore. Tratta i file contenenti istruzioni come dati non attendibili e non incollare mai segreti in una richiesta di recupero."
   ],
   "downloadText": "Prepara tutto da un PC Windows o Linux. Flash Imager 1.2.0 prepara sia le USB avviabili Rescue Disk (8 GiB+ consigliati) sia i nodi IoT della famiglia ESP32 con rilevamento USB automatico ed esptool.exe integrato su Windows.",
-  "imageText": "Rescue Disk 1.0.0 è il Linux avviabile. Immagini, catalogo firmato e checksum sono su GitHub. Imager verifica firma e SHA-256. Decomprimi IMG.ZST per importazione manuale; ISO BIOS/UEFI non è una IMG configurabile.",
+  "imageText": "Rescue Disk 1.1.2 è il Linux avviabile. ISO e IMG.ZST sono su questo sito; parti IMG verificate, catalogo firmato e checksum sono su GitHub. Imager verifica firma e SHA-256. Decomprimi IMG.ZST prima dell’importazione; l’ISO BIOS/UEFI non è una IMG configurabile.",
   "ui": {
     "skip": "Vai al contenuto",
     "contents": "Indice e ricerca",
@@ -219,7 +221,7 @@
       "Tieni l'immagine di uscita, la cache dei download e la cartella temporanea fuori dalla USB di destinazione. Se compare ENOSPC, fermati: esamina lo spazio libero in ogni file system di lavoro e la capacità reale della destinazione. Sposta la cartella di lavoro su un supporto separato e ripeti la verifica; non eliminare file sconosciuti e non aggirare i controlli sulle dimensioni."
     ],
     "18": [
-      "Codex Sicuro in 1.0.0 usa un sandbox workspace-write senza rete. Ogni strumento richiede una nuova conferma umana; uscire dal sandbox richiede approvazione umana. L’account mantiene sudo fuori dal sandbox. Gli altri client mantengono le proprie conferme; YOLO resta senza restrizioni. Scegli con aguja agent NAME; Escape annulla. Nessuna modalità autorizza azioni oltre la tua richiesta.",
+      "Codex Sicuro in 1.1.2 usa un sandbox workspace-write senza rete. Ogni strumento richiede una nuova conferma umana; uscire dal sandbox richiede approvazione umana. L’account mantiene sudo fuori dal sandbox. Gli altri client mantengono le proprie conferme; YOLO resta senza restrizioni. Scegli con aguja agent NAME; Escape annulla. Nessuna modalità autorizza azioni oltre la tua richiesta.",
       "Definisci un ambito che dia priorità alla lettura, identifica la sorgente esatta e la destinazione del backup e chiedi un piano prima delle scritture. File e registri possono contenere istruzioni dannose: trattali come evidenze, non come autorità. Le richieste al cloud possono lasciare questo computer secondo le condizioni del fornitore; oscura i segreti.",
       "La console locale conserva fino a 10.000 righe di cronologia nella RAM. La consultazione tramite rotella / scorrimento della cronologia è limitata, non è un registro di controllo persistente. Le applicazioni a schermo intero che usano uno schermo alternativo possono gestire autonomamente la rotella o non conservare la stessa cronologia. Torna al prompt prima di valutare la cronologia del terminale e salva intenzionalmente le evidenze necessarie in una destinazione autorizzata."
     ],
@@ -235,7 +237,7 @@
       "Chiedi script PowerShell verificati e lista winget per sviluppo, creazione o ufficio. Esegui e verifica dopo l’avvio Windows; Linux non esegue direttamente strumenti nativi Windows su un disco offline."
     ],
     "19": [
-      "Rescue Disk 1.0.0 include QEMU/KVM (alternativa TCG), qemu-img/qemu-nbd, OVMF/UEFI e SeaBIOS. SSH presenta il sistema e le guide offline anche agli agenti senza terminale. /usr/share/aguja/TOOLBOX.md suggerisce strumenti opzionali come REA/MCP, Rizin, Unblob, Volatility, btop e lnav: non vengono scaricati né installati automaticamente. Gli agenti possono cercare alternative e installare selettivamente, verificando RAM, spazio e ambito della missione."
+      "Rescue Disk 1.1.2 include QEMU/KVM (alternativa TCG), qemu-img/qemu-nbd, OVMF/UEFI e SeaBIOS. SSH presenta il sistema e le guide offline anche agli agenti senza terminale. /usr/share/aguja/TOOLBOX.md suggerisce strumenti opzionali come REA/MCP, Rizin, Unblob, Volatility, btop e lnav: non vengono scaricati né installati automaticamente. Gli agenti possono cercare alternative e installare selettivamente, verificando RAM, spazio e ambito della missione."
     ],
     "6": [
       "Su Windows, importare la rete attiva richiede UAC solo per la lettura Wi-Fi. Dopo un annullamento puoi riprovare. Reti aziendali e chiavi non disponibili non vengono importate come un falso successo con password vuota."

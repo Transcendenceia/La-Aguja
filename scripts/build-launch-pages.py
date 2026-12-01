@@ -180,6 +180,97 @@ IOT_SECTION={
  'zh':{'title':'LA AGUJA IoT · ESP32 系列','text':'直接使用 Flash Imager（Linux 与 Windows，Windows 无需 Python）烧录 ESP32 微控制器，将其变为可由 AI 代理控制的 Tailscale/Headscale 代理节点。','cards':[('11 款 ESP32 开发板 · 自动识别','支持 ESP32-C6、ESP32-S3、ESP32-C3、ESP32 与 ESP32-S2，支持真实 USB 芯片探测及 6 套预编译 v1.4.0 固件。'),('多 Wi-Fi · 默认关闭 SoftAP','最多 8 个按优先级排序的 Wi-Fi、纯 JS NVS v2 生成器、串口启动校验与一键清空闪存。'),('Tailnet 代理与代理 REST CLI','出口节点、动态上游子网路由、DNS 中继、双分区 OTA 回滚与 aguja-iot.py 远程硬件控制。')],'download':'下载 Flash Imager 1.2.0','docs':'IoT 架构与开发板','skillDocs':'Agent Skill IoT 参考'},
 }
 
+DEMOS={
+ 'en':{
+  'title':'See LA AGUJA in action',
+  'lead':'Real screen recordings and unaltered captures from Flash Imager 1.2.0 (Linux) and Rescue Disk 1.1.2 booted live in a synthetic QA QEMU VM. Zero mock-ups, zero personal credentials.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Full guided tour across the 8-step USB Rescue wizard (signed catalogue, multi-Wi-Fi, AI tools, Headscale/Tailscale, NAS/cloud, BitLocker/LUKS, encrypted disk) and the parallel 4-step IoT · MCU mode (11 ESP32 boards, SoftAP off by default, NVS v2 flash map).',
+  'imagerMeta':'Real Electron 1.2.0 app · 1280×840 · synthetic QA data',
+  'rescueTitle':'Rescue Disk 1.1.2 · Boot, Pixel Cockpit & Live Console',
+  'rescueDesc':'From the TranscendenceIA GRUB boot screen into the live pixel cockpit with Agujita, AI Agents selector, verified Power & Persist menu, and local Zsh/tmux console running aguja status and aguja doctor.',
+  'rescueMeta':'Official aguja-1.1.2-amd64.iso · QEMU QA VM · synthetic data',
+  'galleryLink':'Open full screenshot & video gallery on GitHub',
+ },
+ 'es':{
+  'title':'Mira LA AGUJA en acción',
+  'lead':'Grabaciones reales de pantalla y capturas sin retoques de Flash Imager 1.2.0 (Linux) y Rescue Disk 1.1.2 arrancado en vivo en una VM QA QEMU con datos sintéticos. Sin maquetas ni credenciales privadas.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Recorrido completo por los 8 pasos del modo USB Rescue (catálogo firmado, multi-Wi-Fi, herramientas IA, Headscale/Tailscale, NAS/cloud, BitLocker/LUKS y creación cifrada) y los 4 pasos del modo paralelo IoT · MCU (11 placas ESP32, SoftAP apagado y mapa Flash/NVS v2).',
+  'imagerMeta':'App Electron 1.2.0 real · 1280×840 · datos sintéticos de QA',
+  'rescueTitle':'Rescue Disk 1.1.2 · Arranque, Cockpit y Consola en vivo',
+  'rescueDesc':'Desde el menú GRUB TranscendenceIA hasta el cockpit gráfico con Agujita, selector de Agentes IA, menú de energía y persistencia cifrada y consola local Zsh/tmux ejecutando aguja status y aguja doctor.',
+  'rescueMeta':'ISO oficial aguja-1.1.2-amd64.iso · VM QA QEMU · datos sintéticos',
+  'galleryLink':'Abrir galería completa de capturas y vídeos en GitHub',
+ },
+ 'fr':{
+  'title':'Voir LA AGUJA en action',
+  'lead':'Enregistrements d’écran réels et captures sans retouche de Flash Imager 1.2.0 (Linux) et Rescue Disk 1.1.2 démarré en direct dans une VM QA QEMU synthétique. Aucune maquette ni donnée personnelle.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Parcours guidé des 8 étapes USB Rescue et du mode parallèle IoT · MCU en 4 étapes (11 cartes ESP32, SoftAP désactivé par défaut et carte Flash/NVS v2).',
+  'imagerMeta':'Application Electron 1.2.0 réelle · 1280×840 · QA synthétique',
+  'rescueTitle':'Rescue Disk 1.1.2 · Démarrage, Cockpit et Console',
+  'rescueDesc':'Du menu GRUB TranscendenceIA au cockpit graphique avec Agujita, sélecteur d’agents IA, menu persistance/alimentation et console Zsh/tmux exécutant aguja status et aguja doctor.',
+  'rescueMeta':'ISO officielle aguja-1.1.2-amd64.iso · VM QA QEMU · données synthétiques',
+  'galleryLink':'Ouvrir la galerie complète sur GitHub',
+ },
+ 'de':{
+  'title':'LA AGUJA in Aktion',
+  'lead':'Echte Bildschirmaufnahmen und unbearbeitete Screenshots aus Flash Imager 1.2.0 (Linux) und Rescue Disk 1.1.2 live in einer synthetischen QEMU-QA-VM. Keine Mock-ups, keine privaten Zugangsdaten.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Geführter Rundgang durch den 8-stufigen USB-Assistenten und den parallelen 4-stufigen IoT-·-MCU-Modus (11 ESP32-Boards, SoftAP standardmäßig aus, Flash/NVS-v2-Tabelle).',
+  'imagerMeta':'Echte Electron-1.2.0-App · 1280×840 · synthetische QA-Daten',
+  'rescueTitle':'Rescue Disk 1.1.2 · Boot, Cockpit und Live-Konsole',
+  'rescueDesc':'Vom TranscendenceIA-GRUB-Menü ins Grafikcockpit mit Agujita, KI-Agenten-Auswahl, Energie-/Persistenzmenü und Zsh/tmux-Konsole mit aguja status und aguja doctor.',
+  'rescueMeta':'Offizielle aguja-1.1.2-amd64.iso · QEMU-QA-VM · synthetische Daten',
+  'galleryLink':'Vollständige Galerie auf GitHub öffnen',
+ },
+ 'pt':{
+  'title':'Vê LA AGUJA em ação',
+  'lead':'Gravações reais de ecrã e capturas sem retoques do Flash Imager 1.2.0 (Linux) e do Rescue Disk 1.1.2 arrancado ao vivo numa VM QA QEMU com dados sintéticos. Sem maquetas nem credenciais privadas.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Visita guiada pelos 8 passos do modo USB Rescue e pelos 4 passos paralelos IoT · MCU (11 placas ESP32, SoftAP desativado por defeito e mapa Flash/NVS v2).',
+  'imagerMeta':'App Electron 1.2.0 real · 1280×840 · dados sintéticos de QA',
+  'rescueTitle':'Rescue Disk 1.1.2 · Arranque, Cockpit e Consola ao vivo',
+  'rescueDesc':'Do menu GRUB TranscendenceIA ao cockpit gráfico com Agujita, seletor de Agentes IA, menu de energia/persistência e consola Zsh/tmux com aguja status e aguja doctor.',
+  'rescueMeta':'ISO oficial aguja-1.1.2-amd64.iso · VM QA QEMU · dados sintéticos',
+  'galleryLink':'Abrir galeria completa no GitHub',
+ },
+ 'it':{
+  'title':'Guarda LA AGUJA in azione',
+  'lead':'Registrazioni reali dello schermo e schermate autentiche di Flash Imager 1.2.0 (Linux) e Rescue Disk 1.1.2 avviato dal vivo in una VM QA QEMU sintetica. Nessun mock-up né credenziali private.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Tour guidato negli 8 passaggi USB Rescue e nella modalità parallela IoT · MCU in 4 passaggi (11 schede ESP32, SoftAP disattivato di default e mappa Flash/NVS v2).',
+  'imagerMeta':'App Electron 1.2.0 reale · 1280×840 · dati QA sintetici',
+  'rescueTitle':'Rescue Disk 1.1.2 · Avvio, Cockpit e Console dal vivo',
+  'rescueDesc':'Dal menu GRUB TranscendenceIA al cockpit grafico con Agujita, selettore Agenti IA, menu alimentazione/persistenza e console Zsh/tmux con aguja status e aguja doctor.',
+  'rescueMeta':'ISO ufficiale aguja-1.1.2-amd64.iso · VM QA QEMU · dati sintetici',
+  'galleryLink':'Apri la galleria completa su GitHub',
+ },
+ 'nl':{
+  'title':'Zie LA AGUJA in actie',
+  'lead':'Echte schermopnamen en onbewerkte screenshots van Flash Imager 1.2.0 (Linux) en Rescue Disk 1.1.2 live opgestart in een synthetische QEMU QA-VM. Geen mock-ups en geen privégegevens.',
+  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'imagerDesc':'Rondleiding door de 8 USB-stappen en de parallelle 4-staps IoT · MCU-modus (11 ESP32-boards, SoftAP standaard uit en Flash/NVS v2-tabel).',
+  'imagerMeta':'Echte Electron 1.2.0-app · 1280×840 · synthetische QA-data',
+  'rescueTitle':'Rescue Disk 1.1.2 · Start, Cockpit en Live-console',
+  'rescueDesc':'Van het TranscendenceIA GRUB-menu naar de grafische cockpit met Agujita, AI-agentselectie, energie-/persistentiemenu en Zsh/tmux-console met aguja status en aguja doctor.',
+  'rescueMeta':'Officiële aguja-1.1.2-amd64.iso · QEMU QA-VM · synthetische data',
+  'galleryLink':'Volledige galerij op GitHub openen',
+ },
+ 'zh':{
+  'title':'直观体验 LA AGUJA 实机演示',
+  'lead':'来自 Flash Imager 1.2.0（Linux）与官方 Rescue Disk 1.1.2 在 QEMU QA 虚拟机中实时启动的未修饰录屏与界面截图。无概念效果图，无任何个人凭据。',
+  'imagerTitle':'Flash Imager 1.2.0 · USB 救援盘 + IoT ESP32',
+  'imagerDesc':'完整演示 8 步 USB 救援盘向导与并行 4 步 IoT · MCU 模式（11 款 ESP32 开发板、默认关闭 SoftAP 与 Flash/NVS v2 分区表）。',
+  'imagerMeta':'真实 Electron 1.2.0 应用 · 1280×840 · 模拟 QA 数据',
+  'rescueTitle':'Rescue Disk 1.1.2 · 启动、图形驾驶舱与实时控制台',
+  'rescueDesc':'从 TranscendenceIA GRUB 启动画面进入带 Agujita 的图形驾驶舱、AI 代理选择器、加密持久化电源菜单及运行 aguja status 与 aguja doctor 的本地控制台。',
+  'rescueMeta':'官方 aguja-1.1.2-amd64.iso · QEMU QA 虚拟机 · 模拟数据',
+  'galleryLink':'在 GitHub 查看完整截图与视频画廊',
+ },
+}
+
 # The historic Spanish guide has richer structured content than its locale JSON.
 spanish=(PUBLIC/'docs.html').read_text()
 ES_BODIES={}
@@ -197,7 +288,28 @@ for identifier in IDS:
  ES_BODIES[identifier]=chunk
 
 COMMANDS={1:'aguja status\naguja doctor\nlsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,LABEL,MOUNTPOINTS',7:'ssh aguja@IP',14:'aguja profile unlock\naguja status',16:'aguja login codex\naguja login claude\naguja login antigravity\nopencode auth login',17:'aguja doctor\nlsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,LABEL,MOUNTPOINTS\nfindmnt',19:'aguja tools\naguja status --disks\naguja status --json\naguja context\naguja help'}
-FIGURES={4:['imager'],14:['rescue-dashboard'],16:['rescue-console'],18:['rescue-safe-mode','rescue-wheel']}
+FIGURES={4:['imager-usb','imager-iot-boards','imager-iot-flash'],14:['rescue-cockpit'],16:['rescue-console'],18:['rescue-agents'],23:['rescue-power']}
+def figure_file(l,name):
+ suffix='es' if l=='es' else 'en'
+ return {
+  'imager-usb':f'/assets/docs/120/imager-120-usb-{suffix}.png',
+  'imager-iot-boards':f'/assets/docs/120/imager-120-iot-boards-{suffix}.png',
+  'imager-iot-flash':'/assets/docs/120/imager-120-iot-flash-es.png',
+  'rescue-cockpit':'/assets/docs/120/rescue-112-cockpit.png',
+  'rescue-console':'/assets/docs/120/rescue-112-console.png',
+  'rescue-agents':'/assets/docs/120/rescue-112-agents.png',
+  'rescue-power':'/assets/docs/120/rescue-112-power.png',
+ }[name]
+def video_card(base,poster,title,desc,meta):
+ return f'<article class="demo-card"><video class="demo-video" controls muted playsinline preload="metadata" poster="{poster}"><source src="/assets/docs/120/{base}.webm" type="video/webm"><source src="/assets/docs/120/{base}.mp4" type="video/mp4"></video><div class="demo-body"><h3>{E(title)}</h3><p>{E(desc)}</p><span class="demo-meta">{E(meta)}</span></div></article>'
+def demos_section(l,c):
+ dm=DEMOS[l]
+ suffix='es' if l=='es' else 'en'
+ v1=video_card('demo-imager-120-walkthrough',f'/assets/docs/120/imager-120-usb-{suffix}.png',dm['imagerTitle'],dm['imagerDesc'],dm['imagerMeta'])
+ v2=video_card('demo-rescue-112-walkthrough','/assets/docs/120/rescue-112-cockpit.png',dm['rescueTitle'],dm['rescueDesc'],dm['rescueMeta'])
+ stills=''.join(f'<figure><a class="zoom-image" href="{figure_file(l,k)}" aria-label="{E(c["zoom"]+": "+c["figures"][k])}"><img src="{figure_file(l,k)}" loading="lazy" decoding="async" alt="{E(c["figures"][k])}"></a><figcaption>{E(c["figures"][k])}</figcaption></figure>' for k in ('imager-usb','imager-iot-boards','rescue-cockpit'))
+ gallery_doc='docs/SCREENSHOTS.es.md' if l=='es' else 'docs/SCREENSHOTS.md'
+ return f'<section class="demo-showcase" id="demos"><div class="section-head"><h2>{E(dm["title"])}</h2><span class="version-tag">Imager {IMAGER_VERSION} · Rescue {VERSION}</span></div><p class="lead">{E(dm["lead"])}</p><div class="demo-grid">{v1}{v2}</div><div class="demo-stills">{stills}</div><p class="meta-links"><a href="{GH}/blob/main/{gallery_doc}">{E(dm["galleryLink"])} ↗</a> · <a href="/{l}/docs">{E(c["ui"]["readGuide"])} →</a></p></section>'
 def paras(items):return ''.join('<p>'+E(x)+'</p>' for x in items)
 def current(s):
  s=re.sub(r'(?<!\d)0\.9\.(?:0|1|2|9|10)(?!\d)',VERSION,s)
@@ -216,7 +328,9 @@ def planner(c):
  return f'<section class="planner" id="plan"><h2>{E(c["plannerTitle"])}</h2><p>{E(c["plannerNote"])}</p><div class="planner-controls" hidden><label for="situation">{E(c["choose"])}</label><select id="situation"><option value="all">{E(c["allPlans"])}</option>'+''.join(f'<option value="plan-{i}">{E(p["title"])}</option>' for i,p in enumerate(c['plans']))+'</select></div><div class="plan-grid">'+''.join(f'<article class="plan-card" id="plan-{i}" data-plan><span class="number">0{i+1}</span><h3>{E(p["title"])}</h3><p>{E(p["intro"])}</p><ol>'+''.join('<li>'+E(s)+'</li>' for s in p['steps'])+f'</ol><p class="stop"><strong>{E(c["stop"])}</strong> {E(p["stop"])}</p></article>' for i,p in enumerate(c['plans']))+'</div></section>'
 def cases(c):return '<div class="case-grid">'+''.join('<article><span class="case-tag">'+E(tag)+'</span><h3>'+E(title)+'</h3><p>'+E(body)+'</p></article>' for tag,title,body in c['cases'])+'</div>'
 def checklist(c):return '<fieldset class="checklist"><legend>'+E(c['checkTitle'])+'</legend><p>'+E(c['checkNote'])+'</p>'+''.join(f'<label><input type="checkbox" name="check-{i}"><span>{E(s)}</span></label>' for i,s in enumerate(c['checks']))+'<p class="check-status" role="status" aria-live="polite"></p></fieldset>'
-def figure(c,name):return f'<figure><a class="zoom-image" href="/assets/docs/099/{name}.png" aria-label="{E(c["zoom"]+": "+c["figures"][name])}"><img src="/assets/docs/099/{name}.png" loading="lazy" decoding="async" alt="{E(c["figures"][name])}"></a><figcaption><strong>{E(c["figures"][name])}</strong> · {E(c["captureNote"])} <span>{E(c["zoom"])}</span></figcaption></figure>'
+def figure(l,c,name):
+ url=figure_file(l,name)
+ return f'<figure><a class="zoom-image" href="{url}" aria-label="{E(c["zoom"]+": "+c["figures"][name])}"><img src="{url}" loading="lazy" decoding="async" alt="{E(c["figures"][name])}"></a><figcaption><strong>{E(c["figures"][name])}</strong> · {E(c["captureNote"])} <span>{E(c["zoom"])}</span></figcaption></figure>'
 def deck_section(l):
  d=DECK[l]
  cards=''.join(f'<article class="pillar-card"><div class="pillar-top"><span class="pillar-icon">{ICONS[icon]}</span><span class="pillar-meta">{E(meta)}</span></div><h3>{E(title)}</h3><p>{E(text)}</p><a class="pillar-link" href="{href}">{E(cta)} →</a></article>' for icon,meta,title,text,cta,href in d['pillars'])
@@ -229,6 +343,7 @@ def home(l,c,b):
  body=f'<section class="hero"><div><h1>{E(c["hero"][0])}<br><span>{E(c["hero"][1])}</span></h1><p class="lead">{E(c["lead"])}</p><div class="actions"><a class="button" href="#application">{E(b["actions"][0])} ↘</a><a class="button secondary" href="/{l}/docs">{E(c["ui"]["readGuide"])} →</a></div><p class="micro">{E(c["ui"]["heroNote"])}</p></div><figure class="hero-art"><img src="/assets/hero-recovery-20261009-v1.webp" width="1200" height="800" alt="{E(b["recoveryAlt"])}" fetchpriority="high"><figcaption>{E(b["caption"][1])}</figcaption></figure></section>'
  body+=f'<div class="trust-strip"><span>Flash Imager <strong>{IMAGER_VERSION}</strong></span><span>Rescue Disk <strong>{VERSION}</strong></span><span>IoT ESP32 <strong>v1.4.0</strong></span><span>Agent Skill <strong>{SKILL_VERSION}</strong></span></div>'
  body+=deck_section(l)
+ body+=demos_section(l,c)
  body+=f'<section id="version-1"><div class="section-head"><h2>{E(release["title"])}</h2><span class="version-tag">Rescue Disk {VERSION}</span></div>'+paras(release['intro'])+'<div class="feature-grid">'+''.join('<article><h3>'+E(t)+'</h3><p>'+E(p)+'</p></article>' for t,p in release['features'])+f'</div><p class="meta-links"><a href="{GH}/releases/tag/v{VERSION}">{E(release_label)} · {VERSION} ↗</a> · <a href="/{l}/docs#reinicios">{E(c["ui"]["readGuide"])} →</a></p></section>'
  body+=f'<section class="intro"><h2>{E(c["introTitle"])}</h2>'+paras(c['intro'])+'</section><div class="feature-grid">'+''.join(f'<article><span class="number">0{i+1}</span><h3>{E(title)}</h3><p>{E(text)}</p></article>' for i,(title,text) in enumerate(b['steps']))+'</div>'+planner(c)+f'<section id="possibilities"><h2>{E(c["casesTitle"])}</h2><p>{E(c["casesNote"])}</p>'+cases(c)+f'</section><section class="boundary"><h2>{E(c["boundaryTitle"])}</h2>'+paras(c['boundaries'])+f'</section>'
  files=[('win-x64.exe','Windows 10 / 11 · EXE'),('x86_64.AppImage','Linux · AppImage'),('amd64.deb','Debian / Ubuntu · DEB'),('linux-x64.tar.gz',b['portable'])]
@@ -274,7 +389,13 @@ def docs(l,c,b):
    body+=f'<p class="meta-links"><a href="{GH}/blob/main/{iot_doc}">LA AGUJA IoT · ESP32 v1.4.0 ↗</a> · <a href="{GH}/blob/main/iot/README.md">iot/README.md ↗</a> · <a href="{GH}/blob/main/skills/flash-imager/references/iot.md">Agent Skill IoT ↗</a> · <a href="{GH}/blob/main/skills/flash-imager/references/harnesses.md">Agent Skill Harnesses ↗</a></p>'
   if n in COMMANDS and (l!='es' or '<pre' not in ES_BODIES[i]):body+='<pre><code>'+E(COMMANDS[n])+'</code></pre>'
   if str(n) in c['prompts']:body+='<div class="prompt"><h3>'+E(c['promptLabel'])+'</h3><pre><code>'+E(c['prompts'][str(n)])+'</code></pre></div>'
-  for image in FIGURES.get(n,[]):body+=figure(c,image)
+  if n==4:
+   dm=DEMOS[l];suffix='es' if l=='es' else 'en'
+   body+=video_card('demo-imager-120-walkthrough',f'/assets/docs/120/imager-120-usb-{suffix}.png',dm['imagerTitle'],dm['imagerDesc'],dm['imagerMeta'])
+  if n==14:
+   dm=DEMOS[l]
+   body+=video_card('demo-rescue-112-walkthrough','/assets/docs/120/rescue-112-cockpit.png',dm['rescueTitle'],dm['rescueDesc'],dm['rescueMeta'])
+  for image in FIGURES.get(n,[]):body+=figure(l,c,image)
   if n==1:body+=checklist(c)
   if n==20:body+=planner(c)+f'<h3>{E(c["casesTitle"])}</h3><p>{E(c["casesNote"])}</p>'+cases(c)
   body+='</section>'

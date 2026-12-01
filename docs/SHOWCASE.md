@@ -13,7 +13,7 @@ These are **practical proposals and adaptable prompts**, not executed interventi
 4. Ask the agent to separate observed facts, hypotheses, proposed commands and verified results.
 5. Avoid sending personal files to AI. Providers require your own account, network and quota; local diagnosis can work without cloud AI.
 
-**In the released 0.9.9 image, Safe confirms tasks but is not a sandbox; [0.9.10 adds a Codex sandbox](HARNESSES.md#corrección-de-codex-seguro--2026-10-10). The aguja account retains unrestricted sudo/root.** Prompts are instructions, not access boundaries. Replace names and paths with verified identities before any execution.
+**In Rescue Disk `1.1.2`, Codex Safe uses a `workspace-write` sandbox with networking disabled and fresh human confirmation for every tool or sandbox escape ([policy and scope](HARNESSES.md#corrección-de-codex-seguro--2026-10-10)). The `aguja` OS account retains full sudo/root outside the sandbox.** Prompts are instructions, not access boundaries. Replace names and paths with verified identities before any execution.
 
 <a id="first-diagnosis"></a>
 
@@ -115,17 +115,31 @@ These are **practical proposals and adaptable prompts**, not executed interventi
 
 <a id="agent-preparation"></a>
 
-## 8. Ask your agent for a repeatable rescue kit
+## 8. Ask your agent for a repeatable rescue kit or ESP32 IoT NVS
 
 **Prompt**
 
-> Use the Flash Imager Agent Skill to prepare a new private image from the verified 0.9.10 base. Ask me for language, keyboard, authorised SSH public key and optional network settings. Keep secrets out of chat/logs and use encrypted protection with my chosen phrase. Leave the base untouched, verify the output and report only redacted settings and hashes. Do not write a USB.
+> Use Flash Imager Agent Skill 1.3.0 to prepare a new private Rescue Disk 1.1.2 image (or a 48 KiB ESP32 IoT NVS v2 partition via `iot-nvs`). Ask me for language, keyboard, authorised SSH public key, optional ordered Wi-Fi / NAS / tailnet settings, or target ESP32 board. Keep secrets out of chat/logs and use encrypted protection with my chosen phrase. Leave the base untouched, verify the output and report only redacted settings and hashes. Do not write a USB or serial port.
 
-**Tools:** Flash Imager Agent Skill 1.0.1, Node.js 22+, file/shell-capable harness, verified base IMG and enough working storage.
+**Tools:** Flash Imager Agent Skill `1.3.0`, Node.js 22+, file/shell-capable harness, verified Rescue `1.1.2` base IMG (or ESP32 board profile from `iot-boards`) and enough working storage.
 
-**Expected deliverable and verification:** A new private IMG, verification results and a separate human USB-writing checklist. Check the skill’s actual JSON interface instead of inventing command flags. Keep private images and templates out of public repositories.
+**Expected deliverable and verification:** A new private `.img` or verified 48 KiB NVS `.bin`, SHA-256 verification results and a separate human flashing checklist. Check the skill’s actual JSON interface instead of inventing command flags. Keep private images, NVS binaries and templates out of public repositories.
 
-**Limits and stopping conditions:** No automatic USB flashing or distribution rebuild. Format compatibility is not proof of every harness/OS. An encrypted profile is not encrypted persistent HOME. Reusable profiles still need current provider sessions and tailnet keys.
+**Limits and stopping conditions:** No automatic USB flashing, serial flashing or distribution rebuild. Format compatibility is not proof of every harness/OS. An encrypted profile is not encrypted persistent HOME.
+
+<a id="iot-remote-bridge"></a>
+
+## 9. Deploy a pocket ESP32 IoT bridge into a remote site
+
+**Prompt**
+
+> Prepare an authorised ESP32-S3 or ESP32-C6 node with Flash Imager 1.2.0 (`IoT · MCU` mode) using my Wi-Fi profiles (SoftAP off by default) and my Headscale/Tailscale pre-auth key. Once online and approved on my control plane, verify reachability with `aguja-iot.py`, run a non-destructive TCP port probe and DNS check on the authorised local subnet, and produce a redacted status report.
+
+**Tools:** Flash Imager `1.2.0` (`IoT · MCU`), bundled ESP32 `v1.4.0` firmware, `iot/cli/aguja-iot.py`, and your own Tailscale/Headscale control plane.
+
+**Expected deliverable and verification:** Confirmed tailnet enrollment, approved exit-node/subnet routes, verified `aguja-iot status` / `net ping` / `net probe` output, and clean flash erase when decommissioning test hardware.
+
+**Limits and stopping conditions:** Requires explicit authorisation on the host Wi-Fi and LAN. ESP32 userspace WireGuard targets remote operations (~0.5–1.5 Mbps), not bulk data transfer. SoftAP stays off unless explicitly enabled.
 
 ## Handover template
 

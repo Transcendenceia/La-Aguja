@@ -21,6 +21,20 @@
 - **Generador ESP-IDF NVS v2 en JavaScript puro (`desktop/iot-nvs.cjs`):** construye la partición de 48 KiB (`0xC000`) en `0x9000` con SoftAP **desactivado por defecto**; también disponible sin interfaz en **Agent Skill 1.3.0** (`iot-boards` e `iot-nvs`).
 - **Windows sin Python:** el instalador Windows empaqueta `esptool.exe` oficial (v5.7.0) y usa `.NET System.IO.Ports.SerialPort` para detectar puertos COM, verificar el arranque y borrar flash en 1 clic.
 
+### Flash Imager 1.2.0 · Modo IoT · MCU en acción
+
+![Catálogo de placas ESP32 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards-es.png)
+
+*Captura real de Flash Imager 1.2.0 (español): los 11 perfiles de la familia ESP32 con firmwares `v1.4.0` integrados y autodetección USB.*
+
+![Configuración Tailnet y Proxy IoT en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-tailnet-es.png)
+
+*Paso 03 (datos sintéticos de QA `https://headscale.example` / `aguja-iot-lab`): Tailscale o Headscale propio, exit node, subnet router Wi-Fi dinámico y DNS relay.*
+
+![Resumen de grabación IoT y mapa de memoria Flash en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-flash-es.png)
+
+*Paso 04 (datos sintéticos de QA): resumen técnico completo, tabla expandida del mapa Flash + NVS v2, verificación por puerto serie y borrado completo en 1 clic. Ver [vídeo guiado en la web](https://aguja.transcendenceia.net/es#demos).*
+
 ## Capacidades de cada nodo
 
 - **Conectividad Tailnet (MicroLink v2.3.0):** protocolo de control ts2021 Noise sobre TLS, plano de datos WireGuard en lwIP, STUN, DISCO NAT traversal y respaldo por DERP. Compatible con Tailscale y Headscale autohospedado (incluyendo DERP embebido).

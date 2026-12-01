@@ -172,13 +172,15 @@
     "我已更改公开的出厂密码 aguja，或配置了仅允许密钥登录的访问方式。",
     "我理解 Codex Safe 的沙箱和人工批准机制；其他客户端有各自的权限机制。"
   ],
-  "captureNote": "模拟质量测试 · 0.9.9 · 西班牙语界面。Rescue 截图来自虚拟机；Imager 截图来自 Linux 应用。未展示真实的服务商登录、成功的数据恢复或适用于所有硬件的验证。",
+  "captureNote": "真实界面截图 · Flash Imager 1.2.0（Linux）与 Rescue Disk 1.1.2（QEMU QA 虚拟机，模拟测试数据）。不构成真实服务商登录、物理 USB 写入或全硬件兼容证明。",
   "figures": {
-    "rescue-dashboard": "实时仪表盘：模拟测试虚拟机的网络与系统状态",
-    "rescue-console": "0.9.9 质量测试会话中的本地控制台",
-    "rescue-wheel": "历史记录测试输出及返回命令提示符；静态图片无法展示滚轮动作",
-    "rescue-safe-mode": "启动智能体前选择 Safe / YOLO",
-    "imager": "Linux 版 Flash Imager 0.9.9：0.9.9 目录和已验证的签名"
+    "imager-usb": "Flash Imager 1.2.0（USB 救援盘）：8 步向导与经 Ed25519 签名的 Rescue Disk 1.1.2 目录",
+    "imager-iot-boards": "Flash Imager 1.2.0（IoT · MCU）：11 款 ESP32 开发板、内置 v1.4.0 固件与 USB 自动探测",
+    "imager-iot-flash": "Flash Imager 1.2.0（IoT · MCU）：节点摘要、展开的 Flash/NVS v2 地址表、串口验证与一键擦除",
+    "rescue-cockpit": "Rescue Disk 1.1.2 TranscendenceIA 图形驾驶舱，展示 Agujita、任务面板与实时 SSH 状态",
+    "rescue-console": "Rescue Disk 1.1.2 本地 Zsh/tmux 控制台运行 aguja status 与 aguja doctor",
+    "rescue-agents": "Rescue Disk 1.1.2 AI 代理选择器（Codex、Claude Code、Antigravity、OpenCode 与登录入口）",
+    "rescue-power": "Rescue Disk 1.1.2 电源与加密持久化菜单（关机、重启或先持久化再退出）"
   },
   "zoom": "放大截图",
   "copy": "复制文本",
@@ -192,12 +194,12 @@
   "docNote": "共 26 章，从制作第一个 USB 到审慎交接。示例是供审阅的计划，并不授权执行破坏性命令。本指南中的所有交互都仅在浏览器内进行。",
   "boundaryTitle": "强大的工具，明确的边界。",
   "boundaries": [
-    "0.9.11 的 Codex Safe 使用 workspace-write 沙箱，沙箱内禁用网络。每个工具都需要新的人工确认；离开沙箱需要人工批准。账户在沙箱外保留 sudo。其他客户端保留各自的确认机制；YOLO 仍不受限制。通过 aguja agent NAME 选择；Escape 取消。任何模式都不允许超出你的请求范围。",
+    "1.1.2 的 Codex Safe 使用 workspace-write 沙箱，沙箱内禁用网络。每个工具都需要新的人工确认；离开沙箱需要人工批准。账户在沙箱外保留 sudo。其他客户端保留各自的确认机制；YOLO 仍不受限制。通过 aguja agent NAME 选择；Escape 取消。任何模式都不允许超出你的请求范围。",
     "更改任何内容之前先备份。命令执行成功，并不能证明文件完好无损或系统能够启动。BitLocker 和 LUKS 需要所有者提供正确的密钥；LA AGUJA 不会绕过加密。",
     "云端 AI 可能按照服务商条款接收你分享的提示词和数据。应将包含指令的文件视为不可信数据，绝不要将秘密信息粘贴到恢复提示词中。"
   ],
   "downloadText": "在正常工作的 Windows 或 Linux 电脑上完成准备。Flash Imager 1.2.0 同时支持制作可启动 Rescue Disk U 盘（建议 8 GiB 以上）与预配置 ESP32 系列 IoT 节点，内置 USB 芯片自动识别与 Windows 免 Python 烧录。",
-  "imageText": "Rescue Disk 1.0.0 是启动运行的 Linux。镜像、签名目录与校验和在 GitHub 发布。Imager 验证签名与 SHA-256。手动导入前解压 IMG.ZST；BIOS/UEFI ISO 并非可配置 IMG。",
+  "imageText": "Rescue Disk 1.1.2 是可启动 Linux。ISO 和 IMG.ZST 托管在本站；已校验的 IMG 分卷、签名目录和校验和位于 GitHub。Imager 验证签名和 SHA-256。手动导入前须解压 IMG.ZST；BIOS/UEFI ISO 不是可配置 IMG。",
   "ui": {
     "skip": "跳转到正文",
     "contents": "目录与搜索",
@@ -219,7 +221,7 @@
       "输出镜像、下载缓存和临时文件夹都应放在目标 USB 之外。如果出现 ENOSPC，请停止：检查每个工作文件系统的剩余空间，以及目标设备的实际容量。将工作文件夹移到独立的存储设备并重新验证；不要删除未知文件，也不要绕过大小检查。"
     ],
     "18": [
-      "1.0.0 的 Codex Safe 使用 workspace-write 沙箱，沙箱内禁用网络。每个工具都需要新的人工确认；离开沙箱需要人工批准。账户在沙箱外保留 sudo。其他客户端保留各自的确认机制；YOLO 仍不受限制。通过 aguja agent NAME 选择；Escape 取消。任何模式都不允许超出你的请求范围。",
+      "1.1.2 的 Codex Safe 使用 workspace-write 沙箱，沙箱内禁用网络。每个工具都需要新的人工确认；离开沙箱需要人工批准。账户在沙箱外保留 sudo。其他客户端保留各自的确认机制；YOLO 仍不受限制。通过 aguja agent NAME 选择；Escape 取消。任何模式都不允许超出你的请求范围。",
       "明确以读取为先的操作范围，准确识别源设备和备份目标，并要求在写入前先提出计划。文件和日志可能包含恶意指令：应将其视为证据，而非权威指示。根据服务商条款，云端提示词可能会离开这台计算机；请隐去秘密信息。",
       "本地控制台在 RAM 中最多保留 10,000 行历史记录。通过滚轮或回滚查看历史记录的范围有限，并不是持久的审计日志。使用备用屏幕的全屏应用可能会自行处理滚轮事件，或无法保留相同的历史记录。判断终端历史记录是否正常前，请先返回命令提示符，并主动将所需证据保存到已获授权的位置。"
     ],
@@ -235,7 +237,7 @@
       "让智能体准备审核过的 PowerShell 脚本和 winget 应用清单，用于开发、设计或办公。启动 Windows 后执行并验证；Linux 不能直接在离线磁盘上运行 Windows 专属配置工具。"
     ],
     "19": [
-      "Rescue Disk 1.0.0 内置 QEMU/KVM（可改用 TCG）、qemu-img/qemu-nbd、OVMF/UEFI 和 SeaBIOS。SSH 会向交互用户和无终端代理介绍系统及离线指南路径。/usr/share/aguja/TOOLBOX.md 推荐 REA/MCP、Rizin、Unblob、Volatility、btop 和 lnav 等可选工具，但不会自动下载或安装。代理可研究替代方案，并在确认内存、磁盘空间和任务范围后按需安装。"
+      "Rescue Disk 1.1.2 内置 QEMU/KVM（可改用 TCG）、qemu-img/qemu-nbd、OVMF/UEFI 和 SeaBIOS。SSH 会向交互用户和无终端代理介绍系统及离线指南路径。/usr/share/aguja/TOOLBOX.md 推荐 REA/MCP、Rizin、Unblob、Volatility、btop 和 lnav 等可选工具，但不会自动下载或安装。代理可研究替代方案，并在确认内存、磁盘空间和任务范围后按需安装。"
     ],
     "6": [
       "Windows 导入当前网络时，仅为 Wi-Fi 查询请求 UAC 提权。取消后可重试。企业网络和无法读取的密钥会明确报错，不会以空密码假装导入成功。"

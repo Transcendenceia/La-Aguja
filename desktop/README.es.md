@@ -115,4 +115,4 @@ Compatible con Rescue 0.9.11, sin reconstruir su imagen: al preparar, se incluye
 
 ## Flujo de preparación 1.0
 
-Los siete pasos terminan en **Crear disco**. **Perfiles y USB** y **Actualizaciones** son herramientas independientes, sin numeración y fuera del asistente; no muestran Atrás/Continuar. Al volver se conserva el paso y la configuración. En Windows, **BitLocker de este PC** va antes de las claves de recuperación manuales.
+Los ocho pasos del modo USB (`01 Imagen` hasta `08 Crear disco`, incluyendo `06 NAS y cloud` y `07 Discos cifrados`) conviven con el asistente paralelo **IoT · MCU** de 4 pasos. **Perfiles y USB** y **Actualizaciones** son herramientas independientes, sin numeración y fuera del asistente; no muestran Atrás/Continuar. Al volver se conserva el paso y la configuración. En Windows, **BitLocker de este PC** va antes de las claves de recuperación manuales.

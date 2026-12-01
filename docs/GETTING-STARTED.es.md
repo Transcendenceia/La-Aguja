@@ -29,15 +29,18 @@ Abre Flash Imager como usuario normal; solo grabar USB físico (o importar Wi-Fi
 
 ## 3. Vía A — Prepara tu USB Rescue Disk 1.1.2
 
-Recorre los 7 pasos del modo USB en Flash Imager 1.2.0:
+Recorre los 8 pasos del modo USB en Flash Imager 1.2.0:
 
-1. **Imagen:** selecciona Rescue Disk `1.1.2` desde el catálogo firmado (o una `.img` local descomprimida).
-2. **Red e idioma:** define idioma, teclado/variante del live, Ethernet DHCP/estático y hasta 16 redes Wi-Fi con prioridad (`imager-profile-v2`).
-3. **Acceso SSH:** elige hostname y contraseña SSH propia o clave pública (nunca pegues la privada). Sustituye las credenciales de fábrica `aguja`/`aguja`.
-4. **Herramientas IA y extensiones:** configura opcionalmente Codex CLI, Claude Code, Antigravity u OpenCode, destinos NAS/nube (Drive, OneDrive, Dropbox, S3, SFTP, SMB, WebDAV) y variables de entorno literales.
-5. **Red privada (Tailscale / Headscale):** añade opcionalmente tu clave de alta y URL HTTPS de Headscale (vacía para Tailscale oficial). Desde Rescue `1.0.2` / `1.1.2` la identidad tailnet persiste limpiamente entre reinicios.
-6. **Discos cifrados:** incluye opcionalmente claves de recuperación BitLocker/LUKS (en Windows, BitLocker local aparece arriba de las claves manuales).
-7. **Crear disco:** elige protección cifrada (**Desbloquear al arrancar**) si hay secretos, confirma modelo/serie/capacidad exactos del USB y espera la verificación completa SHA-256 de lectura.
+![Asistente USB Rescue de Flash Imager 1.2.0 en español](../server/public/docs-images/120/imager-120-usb-es.png)
+
+1. **01 · Imagen:** selecciona Rescue Disk `1.1.2` desde el catálogo firmado (o una `.img` local descomprimida).
+2. **02 · Conectividad:** define idioma, teclado/variante del live, Ethernet DHCP/estático y hasta 16 redes Wi-Fi con prioridad (`imager-profile-v2`).
+3. **03 · Acceso:** elige hostname y contraseña SSH propia o clave pública (nunca pegues la privada). Sustituye las credenciales de fábrica `aguja`/`aguja`.
+4. **04 · Herramientas IA:** configura opcionalmente Codex CLI, Claude Code, Antigravity u OpenCode y variables de entorno literales.
+5. **05 · Red privada:** añade opcionalmente tu clave de alta Tailscale/Headscale y URL HTTPS (vacía para Tailscale oficial). Desde Rescue `1.0.2` / `1.1.2` la identidad tailnet persiste limpiamente entre reinicios.
+6. **06 · NAS y cloud:** añade opcionalmente destinos SMB/NAS, SFTP, WebDAV/Nextcloud, S3, Google Drive, OneDrive o Dropbox (o importa `rclone.conf`). Nada se conecta ni se monta durante la preparación.
+7. **07 · Discos cifrados:** incluye opcionalmente claves de recuperación BitLocker/LUKS del equipo objetivo (en Windows, BitLocker local aparece encima de las claves manuales).
+8. **08 · Crear disco:** elige protección cifrada (**Desbloquear al arrancar**) si hay secretos, confirma modelo/serie/capacidad exactos del USB y espera la verificación completa SHA-256 de lectura.
 
 Fuera del asistente, **Perfiles y USB** guarda/abre plantillas `.aguja` cifradas o edita el `CFG` de un USB sin regrabar, y **Actualizaciones** consulta versiones firmadas del Imager.
 
@@ -60,6 +63,8 @@ findmnt
 ## 5. Vía B — Flashea tu primer nodo ESP32 IoT
 
 Cambia el selector lateral de **Flash Imager 1.2.0** a **IoT · MCU** y sigue los 4 pasos:
+
+![Modo IoT MCU en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards-es.png)
 
 1. **Placa y autodetección USB:** conecta cualquier placa ESP32 soportada (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`) y pulsa **Detectar placa** — el Imager sondea el silicio por USB (`esptool`), detecta flash/PSRAM y selecciona automáticamente el firmware `v1.4.0` correcto.
 2. **Redes Wi-Fi:** añade de 1 a 8 redes Wi-Fi ordenadas por prioridad. El **SoftAP viene desactivado por defecto** (activable manualmente si quieres un AP NAT local).

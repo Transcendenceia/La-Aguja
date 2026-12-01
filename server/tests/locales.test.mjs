@@ -20,7 +20,7 @@ test('locale routes preserve anonymous access, content structure and localised n
      assert.equal((html.match(/class="doc-section"/g)||[]).length,26);
      assert(html.includes('aguja profile unlock'));assert(html.replace(/<[^>]+>/g,'').replace(/\s+/g,'').includes('Ctrl+Shift+V'));
      assert(html.includes('0.9.11'));assert(html.includes('ENOSPC'));assert(html.includes('YOLO'));assert(html.includes('10,000')||html.includes('10.000')||html.includes('10 000')||html.includes('10000')||html.includes('10 000'));
-     assert.equal((html.match(/class="zoom-image"/g)||[]).length,11);assert(html.includes('class="checklist"'));assert(html.includes('id="situation"'));assert(html.includes('property="og:image"'));
+     assert.equal((html.match(/class="zoom-image"/g)||[]).length,13);assert(html.includes('class="checklist"'));assert(html.includes('id="situation"'));assert(html.includes('property="og:image"'));assert(html.includes('demo-imager-120-walkthrough.webm'));assert(html.includes('demo-rescue-112-walkthrough.webm'));
     }else if(route===''){
      assert(html.includes(`v${imagerVersion}/aguja-flash-imager-${imagerVersion}-win-x64.exe`));
      assert(html.includes(imageBase+`aguja-${currentVersion}-amd64.img.zst`));assert(html.includes(imageBase+`aguja-${currentVersion}-amd64.iso`));assert(!html.includes('Tu LA AGUJA'));

@@ -29,6 +29,26 @@ test('localized download cards use the current Imager version and independent im
   assert(html.includes('id="version-1"'));assert(html.includes('.aguja'));assert(html.includes(imagerVersion));
  }
 }));
+test('walkthrough videos serve with media-src CSP and HTTP 206 byte ranges',()=>fixture(async base=>{
+ for(const [file,mime] of [
+  ['/assets/docs/120/demo-imager-120-walkthrough.mp4','video/mp4'],
+  ['/assets/docs/120/demo-imager-120-walkthrough.webm','video/webm'],
+  ['/assets/docs/120/demo-rescue-112-walkthrough.mp4','video/mp4'],
+  ['/assets/docs/120/demo-rescue-112-walkthrough.webm','video/webm'],
+ ]){
+  const full=await fetch(base+file);
+  assert.equal(full.status,200,file);
+  assert.equal(full.headers.get('content-type'),mime,file);
+  assert.equal(full.headers.get('accept-ranges'),'bytes',file);
+  assert(full.headers.get('content-security-policy').includes("media-src 'self'"),file);
+  await full.arrayBuffer();
+  const partial=await fetch(base+file,{headers:{Range:'bytes=0-1023'}});
+  assert.equal(partial.status,206,file+' range');
+  assert.match(partial.headers.get('content-range')||'',/^bytes 0-1023\/\d+$/);
+  const buf=Buffer.from(await partial.arrayBuffer());
+  assert.equal(buf.length,1024);
+ }
+}));
 test('social crawlers receive the matching localized banner without JavaScript',()=>fixture(async base=>{
  const rCrawler=await fetch(base+'/',{headers:{'User-Agent':'WhatsApp/2.23.23.77 i'}});
  assert.equal(rCrawler.status,200);

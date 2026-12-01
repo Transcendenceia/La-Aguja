@@ -39,7 +39,7 @@
       ]
     ],
     "wizard": [
-      "Follow Image, Network, SSH access, AI, Private network, Encrypted disks and Create disk for USB Rescue (seven steps), or switch to IoT · MCU in Flash Imager 1.2.0 for the 4-step ESP32 wizard. Profiles/USB and Imager updates sit outside both wizards; returning preserves your settings."
+      "Follow Image, Connectivity, Access, AI tools, Private network, NAS and cloud, Encrypted disks and Create disk for USB Rescue (eight steps), or switch to IoT · MCU in Flash Imager 1.2.0 for the 4-step ESP32 wizard. Profiles/USB and Imager updates sit outside both wizards; returning preserves your settings."
     ],
     "sections": {
       "4": [
@@ -54,7 +54,7 @@
         "Reusable .aguja profiles preserve recovery keys. Provider sessions are included only when explicitly selected. Encrypted capsules disable legacy persistent HOME; do not put cleartext tokens or recovery keys on DATA."
       ],
       "12": [
-        "Step 6 · Encrypted disks: BitLocker and LUKS",
+        "Step 7 · Encrypted disks: BitLocker and LUKS",
         "In Windows, local BitLocker appears above manual recovery keys. It reads available information/keys with your authorization; it does not suspend BitLocker or decrypt the source disk.",
         "For another computer, add its BitLocker recovery key or LUKS passphrase manually. Preserve LUKS spaces exactly. Both paths use the same protected recovery capsule.",
         "In the live, profile unlock also opens a matching recovery capsule in private RAM. If its password differs, use sudo aguja recovery unlock. The inventory lists metadata, never key values. Opening a volume requires the correct key and exact target; it is read-only by default, not an automatic repair."
@@ -80,7 +80,7 @@
         "Since Rescue Disk 1.0.2, the USB restores its saved Tailscale/Headscale identity before connecting. The enrollment key is used for first registration, not a new node on each reboot. Unchanged state is not rewritten; changed state is saved atomically and verified. Automatic profiles add no unlock; encrypted profiles retain their existing unlock. Server expiry and revocation still apply. LA AGUJA IoT (ESP32 v1.4.0) nodes join your same Tailscale or Headscale tailnet directly over WireGuard/DERP as pocket exit nodes, dynamic upstream subnet routers and DNS relays, controllable remotely via REST API or aguja-iot.py without any LA AGUJA relay."
       ]
     },
-    "create": "Step 7 · Prepare, flash and verify",
+    "create": "Step 8 · Prepare, flash and verify",
     "image": "Rescue Disk 1.1.2 is the Linux you boot. ISO and IMG.ZST are hosted on this website; verified IMG parts, signed catalogue and checksums are on GitHub. Flash Imager verifies the signature and SHA-256. Decompress IMG.ZST before manual import; ISO is a separate BIOS/UEFI format, not a configurable IMG.",
     "privacy": "Images, the signed catalogue, Imager packages and optional update downloads come from GitHub Releases, which processes requests under its own policy. Hosting may record technical data needed to operate the service.",
     "captureProvenance": "Actual VM captures; a controlled previous official Codex version was used for QA. The package demonstration is synthetic. Versions shown are not a promise of currently available updates.",
@@ -133,7 +133,7 @@
       ]
     ],
     "wizard": [
-      "Recorre Imagen, Red, Acceso SSH, IA, Red privada, Discos cifrados y Crear disco para USB Rescue (siete pasos), o cambia al modo IoT · MCU en Flash Imager 1.2.0 para el asistente ESP32 de 4 pasos. Perfiles y USB y Actualizaciones quedan fuera; al volver se conservan tus ajustes."
+      "Recorre Imagen, Conectividad, Acceso, Herramientas IA, Red privada, NAS y cloud, Discos cifrados y Crear disco para USB Rescue (ocho pasos), o cambia al modo IoT · MCU en Flash Imager 1.2.0 para el asistente ESP32 de 4 pasos. Perfiles y USB y Actualizaciones quedan fuera; al volver se conservan tus ajustes."
     ],
     "sections": {
       "4": [
@@ -148,7 +148,7 @@
         "Los perfiles .aguja reutilizables conservan las claves de recuperación. Las sesiones de proveedores solo se incluyen cuando las seleccionas explícitamente. Las cápsulas cifradas desactivan el HOME persistente heredado; no guardes tokens ni claves en claro en DATA."
       ],
       "12": [
-        "Paso 6 · Discos cifrados: BitLocker y LUKS",
+        "Paso 7 · Discos cifrados: BitLocker y LUKS",
         "En Windows, BitLocker de este PC aparece encima de las claves manuales. Consulta información y claves disponibles con tu autorización; no suspende BitLocker ni descifra el disco de origen.",
         "Para otro equipo, añade manualmente su clave de recuperación BitLocker o frase LUKS. Conserva exactamente los espacios de LUKS. Ambas vías usan la misma cápsula de recuperación protegida.",
         "En el live, desbloquear el perfil abre también la cápsula compatible en RAM privada. Si usa otra contraseña, ejecuta sudo aguja recovery unlock. El inventario muestra metadatos, nunca valores de claves. Abrir un volumen requiere la clave correcta y el destino exacto: es de solo lectura por defecto, no una reparación automática."
@@ -174,7 +174,7 @@
         "Desde Rescue Disk 1.0.2, el USB recupera su identidad Tailscale/Headscale guardada antes de conectar. La clave de alta sirve para el primer registro, no para crear un nodo en cada reinicio. El estado idéntico no se reescribe; los cambios se guardan atómicamente y se verifican. El perfil automático no añade desbloqueo; el cifrado conserva el suyo. Siguen aplicándose la caducidad y revocación del servidor. Los nodos LA AGUJA IoT (ESP32 v1.4.0) también se unen a tu mismo Tailscale o Headscale por WireGuard/DERP como exit node de bolsillo, subnet router dinámico y DNS relay, controlables a distancia por API REST o aguja-iot.py sin relay de LA AGUJA."
       ]
     },
-    "create": "Paso 7 · Preparar, grabar y verificar",
+    "create": "Paso 8 · Preparar, grabar y verificar",
     "image": "Rescue Disk 1.1.2 es el Linux que arrancas. ISO e IMG.ZST están en esta web; las partes verificadas de la IMG, el catálogo firmado y las sumas están en GitHub. Flash Imager verifica firma y SHA-256. Descomprime IMG.ZST antes de importarla; ISO es un formato BIOS/UEFI separado, no una IMG configurable.",
     "privacy": "Las imágenes, el catálogo firmado, los paquetes del Imager y las descargas opcionales de actualizaciones proceden de GitHub Releases, que procesa las solicitudes conforme a su política. El alojamiento puede registrar datos técnicos necesarios para operar el servicio.",
     "captureProvenance": "Capturas reales de la VM; QA con una versión oficial anterior de Codex controlada. La demostración de paquetes es sintética. Las versiones mostradas no prometen actualizaciones disponibles hoy.",
@@ -227,7 +227,7 @@
       ]
     ],
     "wizard": [
-      "Suivez les sept étapes USB (Image à Créer le disque) ou basculez en mode IoT · MCU dans Flash Imager 1.2.0 pour l’assistant ESP32 en 4 étapes. Profils/USB et Mises à jour restent hors assistant ; vos réglages sont conservés."
+      "Suivez les huit étapes USB (Image, Connectivité, Accès, Outils IA, Réseau privé, NAS et cloud, Disques chiffrés et Créer le disque) ou basculez en mode IoT · MCU dans Flash Imager 1.2.0 pour l’assistant ESP32 en 4 étapes. Profils/USB et Mises à jour restent hors assistant ; vos réglages sont conservés."
     ],
     "sections": {
       "4": [
@@ -242,7 +242,7 @@
         "Les profils .aguja conservent les clés de récupération. Les sessions des fournisseurs sont incluses seulement si vous les sélectionnez. Une capsule chiffrée désactive l’ancien HOME persistant ; ne stockez pas de jetons ou clés en clair sur DATA."
       ],
       "12": [
-        "Étape 6 · Disques chiffrés : BitLocker et LUKS",
+        "Étape 7 · Disques chiffrés : BitLocker et LUKS",
         "Sous Windows, BitLocker local se trouve au-dessus des clés manuelles. La lecture autorisée des informations et clés disponibles ne suspend pas BitLocker et ne déchiffre pas le disque source.",
         "Pour un autre PC, saisissez sa clé BitLocker ou phrase LUKS ; préservez exactement les espaces LUKS. Les deux chemins utilisent la même capsule protégée.",
         "Déverrouiller le profil ouvre aussi la capsule compatible en RAM privée. Si le mot de passe diffère, utilisez sudo aguja recovery unlock. L’inventaire affiche les métadonnées, jamais les clés. L’ouverture exige la bonne clé et la cible exacte ; lecture seule par défaut, sans réparation automatique."
@@ -268,7 +268,7 @@
         "Depuis Rescue Disk 1.0.2, le support restaure son identité Tailscale/Headscale avant la connexion. La clé sert à la première inscription, pas à créer un nœud à chaque redémarrage. Un état identique n’est pas réécrit ; les changements sont enregistrés atomiquement et vérifiés. Le profil automatique n’ajoute aucun déverrouillage ; le profil chiffré conserve le sien. Expiration et révocation du serveur restent applicables. Les nœuds LA AGUJA IoT (ESP32 v1.4.0) rejoignent aussi votre Tailscale ou Headscale en WireGuard/DERP comme exit node, routeur de sous-réseau dynamique et relais DNS, pilotables à distance via API REST ou aguja-iot.py."
       ]
     },
-    "create": "Étape 7 · Préparer, écrire et vérifier",
+    "create": "Étape 8 · Préparer, écrire et vérifier",
     "image": "Rescue Disk 1.1.2 est le Linux à démarrer. ISO et IMG.ZST sont sur ce site ; les parties IMG vérifiées, le catalogue signé et les sommes sont sur GitHub. Imager vérifie signature et SHA-256. Décompressez IMG.ZST avant import ; l’ISO BIOS/UEFI n’est pas une IMG configurable.",
     "privacy": "Images, catalogue signé, paquets Imager et téléchargements facultatifs de mises à jour proviennent de GitHub Releases, selon sa politique. L’hébergement peut enregistrer les données techniques nécessaires au service.",
     "captureProvenance": "Captures réelles de VM ; QA avec une ancienne version officielle contrôlée de Codex. Démonstration de paquet synthétique. Les versions ne promettent pas des mises à jour disponibles aujourd’hui.",
@@ -321,7 +321,7 @@
       ]
     ],
     "wizard": [
-      "Folge den sieben USB-Schritten (Image bis Datenträger erstellen) oder wechsle in Flash Imager 1.2.0 in den 4-stufigen IoT-·-MCU-Modus für ESP32-Boards. Profile/USB und Updates liegen außerhalb; Einstellungen bleiben erhalten."
+      "Folge den acht USB-Schritten (Image, Konnektivität, Zugang, KI-Tools, Privates Netz, NAS & Cloud, Verschlüsselte Datenträger und Datenträger erstellen) oder wechsle in Flash Imager 1.2.0 in den 4-stufigen IoT-·-MCU-Modus für ESP32-Boards. Profile/USB und Updates liegen außerhalb; Einstellungen bleiben erhalten."
     ],
     "sections": {
       "4": [
@@ -336,7 +336,7 @@
         "Wiederverwendbare .aguja-Profile bewahren Wiederherstellungsschlüssel. Anbietersitzungen werden nur ausdrücklich ausgewählt übernommen. Verschlüsselte Kapseln deaktivieren das alte persistente HOME; keine Klartext-Tokens oder Schlüssel auf DATA speichern."
       ],
       "12": [
-        "Schritt 6 · Verschlüsselte Datenträger: BitLocker und LUKS",
+        "Schritt 7 · Verschlüsselte Datenträger: BitLocker und LUKS",
         "Windows zeigt lokales BitLocker oberhalb manueller Schlüssel. Das genehmigte Lesen verfügbarer Informationen/Schlüssel setzt BitLocker nicht aus und entschlüsselt den Quelldatenträger nicht.",
         "Für andere PCs BitLocker-Schlüssel oder LUKS-Passphrase manuell hinzufügen; LUKS-Leerzeichen exakt erhalten. Beide Wege verwenden dieselbe geschützte Kapsel.",
         "Profilentsperrung öffnet auch eine passende Kapsel im privaten RAM. Bei anderem Passwort sudo aguja recovery unlock nutzen. Das Inventar zeigt Metadaten, nie Schlüsselwerte. Öffnen verlangt richtigen Schlüssel und exaktes Ziel: standardmäßig nur lesend, keine automatische Reparatur."
@@ -362,7 +362,7 @@
         "Ab Rescue Disk 1.0.2 stellt der USB seine gespeicherte Tailscale-/Headscale-Identität vor der Verbindung wieder her. Der Registrierungsschlüssel dient der ersten Anmeldung, nicht einem neuen Knoten bei jedem Neustart. Unveränderter Zustand wird nicht neu geschrieben; Änderungen werden atomar gespeichert und geprüft. Automatische Profile brauchen keine neue Entsperrung; verschlüsselte behalten ihre bisherige. Ablauf und Widerruf am Server gelten weiterhin. LA AGUJA IoT-Knoten (ESP32 v1.4.0) treten demselben Tailscale oder Headscale per WireGuard/DERP als Exit-Node, dynamischer Subnetz-Router und DNS-Relay bei, fernsteuerbar per REST-API oder aguja-iot.py."
       ]
     },
-    "create": "Schritt 7 · Vorbereiten, schreiben und prüfen",
+    "create": "Schritt 8 · Vorbereiten, schreiben und prüfen",
     "image": "Rescue Disk 1.1.2 ist das bootfähige Linux. ISO und IMG.ZST liegen auf dieser Website; geprüfte IMG-Teile, signierter Katalog und Prüfsummen auf GitHub. Imager prüft Signatur und SHA-256. IMG.ZST vor dem Import entpacken; die BIOS-/UEFI-ISO ist keine konfigurierbare IMG.",
     "privacy": "Images, signierter Katalog, Imager-Pakete und optionale Update-Downloads stammen von GitHub Releases gemäß dessen Richtlinien. Das Hosting kann erforderliche technische Betriebsdaten protokollieren.",
     "captureProvenance": "Echte VM-Aufnahmen; QA mit kontrollierter älterer offizieller Codex-Version. Paketdemo synthetisch. Gezeigte Versionen versprechen keine heute verfügbaren Updates.",
@@ -415,7 +415,7 @@
       ]
     ],
     "wizard": [
-      "Segue os sete passos USB (Imagem até Criar disco) ou alterna para IoT · MCU no Flash Imager 1.2.0 para o assistente ESP32 de 4 passos. Perfis/USB e Atualizações ficam fora; ao voltar, os ajustes mantêm-se."
+      "Segue os oito passos USB (Imagem, Conectividade, Acesso, Ferramentas IA, Rede privada, NAS e cloud, Discos encriptados e Criar disco) ou alterna para IoT · MCU no Flash Imager 1.2.0 para o assistente ESP32 de 4 passos. Perfis/USB e Atualizações ficam fora; ao voltar, os ajustes mantêm-se."
     ],
     "sections": {
       "4": [
@@ -430,7 +430,7 @@
         "Os perfis .aguja preservam chaves de recuperação. Sessões de fornecedores só são incluídas por seleção explícita. Cápsulas encriptadas desativam HOME persistente antigo; não guardes tokens ou chaves em claro em DATA."
       ],
       "12": [
-        "Passo 6 · Discos encriptados: BitLocker e LUKS",
+        "Passo 7 · Discos encriptados: BitLocker e LUKS",
         "No Windows, BitLocker local fica acima das chaves manuais. Consultar informação/chaves disponíveis com autorização não suspende BitLocker nem desencripta o disco de origem.",
         "Para outro PC, adiciona a chave BitLocker ou frase LUKS manualmente; preserva os espaços LUKS exatos. Ambas as vias usam a mesma cápsula protegida.",
         "Desbloquear o perfil abre a cápsula compatível em RAM privada. Se a palavra-passe diferir, usa sudo aguja recovery unlock. O inventário mostra metadados, nunca chaves. Abrir exige a chave correta e o destino exato: só leitura por predefinição, sem reparação automática."
@@ -456,7 +456,7 @@
         "Desde Rescue Disk 1.0.2, o USB restaura a identidade Tailscale/Headscale guardada antes de ligar. A chave serve para a primeira inscrição, não para criar um nó em cada reinício. Estado idêntico não é reescrito; alterações são guardadas atomicamente e verificadas. O perfil automático não acrescenta desbloqueio; o cifrado mantém o existente. A validade e a revogação no servidor continuam a aplicar-se. Os nós LA AGUJA IoT (ESP32 v1.4.0) ligam-se ao teu mesmo Tailscale ou Headscale por WireGuard/DERP como exit node, subnet router dinâmico e DNS relay, controláveis remotamente por API REST ou aguja-iot.py."
       ]
     },
-    "create": "Passo 7 · Preparar, gravar e verificar",
+    "create": "Passo 8 · Preparar, gravar e verificar",
     "image": "Rescue Disk 1.1.2 é o Linux de arranque. ISO e IMG.ZST estão neste site; partes IMG verificadas, catálogo assinado e somas estão no GitHub. Imager verifica assinatura e SHA-256. Descomprime IMG.ZST antes de importar; a ISO BIOS/UEFI não é uma IMG configurável.",
     "privacy": "Imagens, catálogo assinado, pacotes Imager e transferências opcionais de atualizações vêm de GitHub Releases, segundo a sua política. O alojamento pode registar dados técnicos necessários ao serviço.",
     "captureProvenance": "Capturas reais da VM; QA com versão oficial anterior controlada de Codex. Pacote demonstrativo sintético. Versões não garantem atualizações disponíveis hoje.",
@@ -509,7 +509,7 @@
       ]
     ],
     "wizard": [
-      "Segui i sette passaggi USB (da Immagine a Crea disco) oppure passa a IoT · MCU in Flash Imager 1.2.0 per la procedura ESP32 in 4 passaggi. Profili/USB e Aggiornamenti restano esterni; le impostazioni sono preservate."
+      "Segui gli otto passaggi USB (Immagine, Connettività, Accesso, Strumenti IA, Rete privata, NAS e cloud, Dischi cifrati e Crea disco) oppure passa a IoT · MCU in Flash Imager 1.2.0 per la procedura ESP32 in 4 passaggi. Profili/USB e Aggiornamenti restano esterni; le impostazioni sono preservate."
     ],
     "sections": {
       "4": [
@@ -524,7 +524,7 @@
         "I profili .aguja conservano le chiavi di recupero. Sessioni dei fornitori incluse solo con selezione esplicita. Capsule cifrate disabilitano il vecchio HOME persistente; niente token o chiavi in chiaro su DATA."
       ],
       "12": [
-        "Passo 6 · Dischi cifrati: BitLocker e LUKS",
+        "Passo 7 · Dischi cifrati: BitLocker e LUKS",
         "In Windows, BitLocker locale precede le chiavi manuali. Leggere informazioni/chiavi disponibili con autorizzazione non sospende BitLocker né decifra il disco sorgente.",
         "Per un altro PC inserisci chiave BitLocker o frase LUKS manualmente; conserva esattamente gli spazi LUKS. Entrambi usano la stessa capsula protetta.",
         "Sbloccare il profilo apre la capsula compatibile in RAM privata. Con password diversa usa sudo aguja recovery unlock. L’inventario mostra metadati, mai chiavi. Aprire richiede chiave corretta e destinazione esatta: sola lettura predefinita, non riparazione automatica."
@@ -550,7 +550,7 @@
         "Da Rescue Disk 1.0.2, la USB ripristina l’identità Tailscale/Headscale salvata prima della connessione. La chiave serve alla prima registrazione, non a creare un nodo a ogni riavvio. Lo stato invariato non viene riscritto; le modifiche sono salvate atomicamente e verificate. Il profilo automatico non aggiunge sblocchi; quello cifrato mantiene lo sblocco esistente. Scadenza e revoca del server restano valide. Anche i nodi LA AGUJA IoT (ESP32 v1.4.0) entrano nel tuo Tailscale o Headscale via WireGuard/DERP come exit node, subnet router dinamico e DNS relay, controllabili da remoto via API REST o aguja-iot.py."
       ]
     },
-    "create": "Passo 7 · Preparare, scrivere e verificare",
+    "create": "Passo 8 · Preparare, scrivere e verificare",
     "image": "Rescue Disk 1.1.2 è il Linux avviabile. ISO e IMG.ZST sono su questo sito; parti IMG verificate, catalogo firmato e checksum sono su GitHub. Imager verifica firma e SHA-256. Decomprimi IMG.ZST prima dell’importazione; l’ISO BIOS/UEFI non è una IMG configurabile.",
     "privacy": "Immagini, catalogo firmato, pacchetti Imager e download opzionali di aggiornamenti provengono da GitHub Releases, secondo la sua politica. L’hosting può registrare dati tecnici necessari al servizio.",
     "captureProvenance": "Catture reali della VM; QA con versione ufficiale precedente controllata di Codex. Pacchetto dimostrativo sintetico. Le versioni non promettono aggiornamenti disponibili oggi.",
@@ -603,7 +603,7 @@
       ]
     ],
     "wizard": [
-      "Volg de zeven USB-stappen (Image tot Schijf maken) of schakel in Flash Imager 1.2.0 naar IoT · MCU voor de 4-staps ESP32-wizard. Profielen/USB en Updates staan apart; instellingen blijven behouden."
+      "Volg de acht USB-stappen (Image, Connectiviteit, Toegang, AI-tools, Privénetwerk, NAS en cloud, Versleutelde schijven en Schijf maken) of schakel in Flash Imager 1.2.0 naar IoT · MCU voor de 4-staps ESP32-wizard. Profielen/USB en Updates staan apart; instellingen blijven behouden."
     ],
     "sections": {
       "4": [
@@ -618,7 +618,7 @@
         "Herbruikbare .aguja-profielen bewaren herstelsleutels. Providersessies worden alleen expliciet geselecteerd meegenomen. Versleutelde capsules schakelen oud persistent HOME uit; geen onversleutelde tokens of sleutels op DATA."
       ],
       "12": [
-        "Stap 6 · Versleutelde schijven: BitLocker en LUKS",
+        "Stap 7 · Versleutelde schijven: BitLocker en LUKS",
         "Windows toont lokale BitLocker boven handmatige sleutels. Geautoriseerd lezen van beschikbare informatie/sleutels schort BitLocker niet op en ontsleutelt de bronschijf niet.",
         "Voor een andere pc voeg je BitLocker-sleutel of LUKS-wachtzin handmatig toe; behoud LUKS-spaties exact. Beide gebruiken dezelfde beschermde capsule.",
         "Profielontgrendeling opent een passende capsule in privé-RAM. Bij ander wachtwoord gebruik sudo aguja recovery unlock. Inventaris toont metadata, nooit sleutels. Openen vraagt juiste sleutel en exact doel: standaard alleen lezen, geen automatische reparatie."
@@ -644,7 +644,7 @@
         "Vanaf Rescue Disk 1.0.2 herstelt de USB de opgeslagen Tailscale-/Headscale-identiteit vóór het verbinden. De sleutel dient voor de eerste registratie, niet voor een nieuwe node bij iedere herstart. Ongewijzigde status wordt niet herschreven; wijzigingen worden atomair opgeslagen en gecontroleerd. Automatische profielen vragen geen extra ontgrendeling; versleutelde behouden de bestaande. Verlopen en intrekken op de server blijven gelden. LA AGUJA IoT-nodes (ESP32 v1.4.0) verbinden met hetzelfde Tailscale of Headscale via WireGuard/DERP als exit node, dynamische subnetrouter en DNS-relay, op afstand bestuurbaar via REST API of aguja-iot.py."
       ]
     },
-    "create": "Stap 7 · Voorbereiden, schrijven en controleren",
+    "create": "Stap 8 · Voorbereiden, schrijven en controleren",
     "image": "Rescue Disk 1.1.2 is de Linux die je opstart. ISO en IMG.ZST staan op deze website; gecontroleerde IMG-delen, ondertekende catalogus en controlesommen op GitHub. Imager controleert handtekening en SHA-256. Pak IMG.ZST uit vóór import; de BIOS-/UEFI-ISO is geen configureerbare IMG.",
     "privacy": "Images, ondertekende catalogus, Imager-pakketten en optionele updatedownloads komen van GitHub Releases volgens hun beleid. Hosting kan noodzakelijke technische bedrijfsgegevens vastleggen.",
     "captureProvenance": "Echte VM-opnamen; QA met een gecontroleerde oudere officiële Codex-versie. Synthetische pakketdemo. Versies beloven geen vandaag beschikbare updates.",
@@ -697,7 +697,7 @@
       ]
     ],
     "wizard": [
-      "按 USB 救援盘的 7 个步骤操作（镜像到创建磁盘），或在 Flash Imager 1.2.0 中切换到 IoT · MCU 模式使用 4 步 ESP32 烧录向导。配置文件/USB 与更新工具独立于向导之外，返回时保留当前设置。"
+      "按 USB 救援盘的 8 个步骤操作（镜像、连接、访问、AI 工具、私有网络、NAS 与云端、加密磁盘、创建磁盘），或在 Flash Imager 1.2.0 中切换到 IoT · MCU 模式使用 4 步 ESP32 烧录向导。配置文件/USB 与更新工具独立于向导之外，返回时保留当前设置。"
     ],
     "sections": {
       "4": [
@@ -712,7 +712,7 @@
         "可复用 .aguja 配置保留恢复密钥。仅明确选择时才包含供应商会话。加密胶囊会禁用旧式持久 HOME；不要把明文令牌或密钥放在 DATA。"
       ],
       "12": [
-        "步骤 6 · 加密磁盘：BitLocker 与 LUKS",
+        "步骤 7 · 加密磁盘：BitLocker 与 LUKS",
         "Windows 中，本机 BitLocker 位于手动密钥上方。经授权读取可用信息或密钥不会暂停 BitLocker，也不会解密源磁盘。",
         "其他电脑的 BitLocker 恢复密钥或 LUKS 口令需手动添加；完整保留 LUKS 空格。两种方式使用同一受保护的恢复胶囊。",
         "解锁配置也会在私有 RAM 中打开匹配的恢复胶囊。密码不同时用 sudo aguja recovery unlock。清单只显示元数据，不显示密钥。打开卷需要正确密钥和准确目标，默认只读，不会自动修复。"
@@ -738,7 +738,7 @@
         "从 Rescue Disk 1.0.2 起，USB 在连接前恢复已保存的 Tailscale/Headscale 身份。注册密钥用于首次注册，不会在每次重启时创建新节点。状态未变则不重复写入，变更会原子保存并校验。自动配置不增加解锁步骤，加密配置保留原有解锁。服务器端到期与撤销仍然有效。 LA AGUJA IoT（ESP32 v1.4.0）节点同样通过 WireGuard/DERP 直接接入你自己的 Tailscale 或 Headscale，作为口袋级出口节点、动态上游子网路由与 DNS 中继，可通过 REST API 或 aguja-iot.py 远程控制。"
       ]
     },
-    "create": "步骤 7 · 准备、写入与验证",
+    "create": "步骤 8 · 准备、写入与验证",
     "image": "Rescue Disk 1.1.2 是可启动 Linux。ISO 和 IMG.ZST 托管在本站；已校验的 IMG 分卷、签名目录和校验和位于 GitHub。Imager 验证签名和 SHA-256。手动导入前须解压 IMG.ZST；BIOS/UEFI ISO 不是可配置 IMG。",
     "privacy": "镜像、签名目录、Imager 软件包及可选更新下载来自 GitHub Releases，按其政策处理请求。托管服务可记录运行服务所需的技术数据。",
     "captureProvenance": "真实虚拟机截图；QA 使用受控的旧版官方 Codex。软件包演示为合成测试。图中版本不代表今天必有可用更新。",

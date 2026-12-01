@@ -21,6 +21,20 @@
 - **Pure-JavaScript ESP-IDF NVS v2 generator (`desktop/iot-nvs.cjs`):** builds the 48 KiB (`0xC000`) provisioning partition injected at `0x9000` with SoftAP **disabled by default**; also available headlessly in **Agent Skill 1.3.0** (`iot-boards` and `iot-nvs`).
 - **Zero-Python Windows flashing:** Windows installers bundle standalone Espressif `esptool.exe` (v5.7.0) and use `.NET System.IO.Ports.SerialPort` for COM discovery, boot verification and 1-click flash erase.
 
+### Flash Imager 1.2.0 · IoT · MCU mode in action
+
+![Flash Imager 1.2.0 IoT MCU board catalog in English](../server/public/docs-images/120/imager-120-iot-boards-en.png)
+
+*Real Flash Imager 1.2.0 capture (English): all 11 ESP32-family profiles with bundled prebuilt `v1.4.0` status badges and USB auto-detect.*
+
+![Flash Imager 1.2.0 IoT Tailnet & Proxy configuration](../server/public/docs-images/120/imager-120-iot-tailnet-es.png)
+
+*Step 03 (Spanish, synthetic QA data `https://headscale.example` / `aguja-iot-lab`): Tailscale or self-hosted Headscale, exit node, dynamic Wi-Fi subnet router and DNS relay.*
+
+![Flash Imager 1.2.0 IoT Flash Map and NVS v2 summary](../server/public/docs-images/120/imager-120-iot-flash-es.png)
+
+*Step 04 (Spanish, synthetic QA data): full node summary, expanded Flash memory & NVS v2 address table, serial boot verification and 1-click flash erase. Watch the [Imager 1.2.0 video walkthrough](https://aguja.transcendenceia.net/en#demos).*
+
 ## What an enrolled node provides
 
 - **Tailnet connectivity (MicroLink v2.3.0):** ts2021 Noise control protocol over TLS, WireGuard data plane on lwIP, STUN, DISCO NAT traversal, and DERP relay fallback. Compatible with Tailscale and self-hosted Headscale (including embedded DERP regions).

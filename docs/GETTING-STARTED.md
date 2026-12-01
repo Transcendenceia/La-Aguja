@@ -31,7 +31,7 @@ Launch Flash Imager as your normal user; only physical USB writing (or Linux Wi-
 
 Follow the 8-step USB wizard in Flash Imager 1.2.0:
 
-![Flash Imager 1.2.0 USB Rescue wizard in English](../server/public/docs-images/120/imager-120-usb-en.png)
+![Flash Imager 1.2.0 USB Rescue wizard in English](../server/public/docs-images/120/imager-120-usb.png)
 
 1. **01 · Image:** select Rescue Disk `1.1.2` from the signed catalogue (or a decompressed local `.img`).
 2. **02 · Connectivity:** set live language, keyboard layout/variant, Ethernet DHCP/static and up to 16 prioritized Wi-Fi networks (`imager-profile-v2`).
@@ -64,7 +64,7 @@ findmnt
 
 Switch the sidebar toggle in **Flash Imager 1.2.0** to **IoT · MCU** and follow the 4 steps:
 
-![Flash Imager 1.2.0 IoT MCU mode in English](../server/public/docs-images/120/imager-120-iot-boards-en.png)
+![Flash Imager 1.2.0 IoT MCU mode in English](../server/public/docs-images/120/imager-120-iot-boards.png)
 
 1. **Board & USB detection:** plug in any supported ESP32 board (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`) and click **Auto-detect** — Flash Imager probes the chip over USB (`esptool`), identifies flash/PSRAM and picks the matching prebuilt `v1.4.0` firmware automatically.
 2. **Wi-Fi profiles:** add 1 to 8 prioritized Wi-Fi SSIDs/passwords. **SoftAP is disabled by default** (can be enabled explicitly if you want a local NAT fallback AP).

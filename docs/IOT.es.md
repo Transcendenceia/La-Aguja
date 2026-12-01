@@ -23,15 +23,15 @@
 
 ### Flash Imager 1.2.0 · Modo IoT · MCU en acción
 
-![Catálogo de placas ESP32 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards-es.png)
+![Catálogo de placas ESP32 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards.png)
 
-*Captura real de Flash Imager 1.2.0 (español): los 11 perfiles de la familia ESP32 con firmwares `v1.4.0` integrados y autodetección USB.*
+*Captura real de Flash Imager 1.2.0 (interfaz internacional en inglés): los 11 perfiles de la familia ESP32 con firmwares `v1.4.0` integrados y autodetección USB.*
 
-![Configuración Tailnet y Proxy IoT en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-tailnet-es.png)
+![Configuración Tailnet y Proxy IoT en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-tailnet.png)
 
 *Paso 03 (datos sintéticos de QA `https://headscale.example` / `aguja-iot-lab`): Tailscale o Headscale propio, exit node, subnet router Wi-Fi dinámico y DNS relay.*
 
-![Resumen de grabación IoT y mapa de memoria Flash en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-flash-es.png)
+![Resumen de grabación IoT y mapa de memoria Flash en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-flash.png)
 
 *Paso 04 (datos sintéticos de QA): resumen técnico completo, tabla expandida del mapa Flash + NVS v2, verificación por puerto serie y borrado completo en 1 clic. Ver [vídeo guiado en la web](https://aguja.transcendenceia.net/es#demos).*
 

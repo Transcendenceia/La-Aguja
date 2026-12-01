@@ -172,7 +172,7 @@
     "I changed the public factory password aguja or configured key-only access.",
     "I understand Codex Safe’s sandbox and human approvals; other clients have their own permission mechanisms."
   ],
-  "captureNote": "Real captures · Flash Imager 1.2.0 (Linux) & Rescue Disk 1.1.2 (QEMU QA VM, synthetic data). No personal provider accounts, physical USB writes or universal hardware validation are demonstrated.",
+  "captureNote": "Real captures · Flash Imager 1.2.0 (Linux) & Rescue Disk 1.1.2 (QEMU QA VM, English interface, synthetic data). No personal provider accounts, physical USB writes or universal hardware validation are demonstrated.",
   "figures": {
     "imager-usb": "Flash Imager 1.2.0 (USB Rescue): 8-step wizard and Ed25519-signed Rescue Disk 1.1.2 catalogue",
     "imager-iot-boards": "Flash Imager 1.2.0 (IoT · MCU): 11 ESP32-family boards, bundled v1.4.0 firmwares and USB auto-detect",

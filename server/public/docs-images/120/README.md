@@ -4,7 +4,7 @@ Unaltered captures and screen recordings produced from the actual shipped **Flas
 
 ## Provenance & synthetic QA boundaries
 
-- All Wi-Fi SSIDs (`Laboratorio-5G`, `Oficina-Lab`, `Movil-Respaldo`), Headscale endpoints (`https://headscale.example`), hostnames (`aguja-campo`, `aguja-iot-lab`), pre-auth keys (`DEMO-SYNTHETIC-*`), and QEMU user-mode NAT addresses (`10.0.2.15`) are **synthetic test values**—never real private networks, credentials or connection instructions.
+- All Wi-Fi SSIDs (`Lab-5G`, `Office-Lab`, `Mobile-Backup`), Headscale endpoints (`https://headscale.example`), hostnames (`aguja-field`, `aguja-iot-lab`), pre-auth keys (`DEMO-SYNTHETIC-*`), and QEMU user-mode NAT addresses (`10.0.2.15`) are **synthetic test values**—never real private networks, credentials or connection instructions.
 - No personal provider accounts, physical USB flashes, third-party AI inference, or universal hardware certification are claimed by these files.
 - Historical `099/` and `101/` captures remain intact in sibling directories for archival release notes.
 
@@ -21,17 +21,17 @@ Unaltered captures and screen recordings produced from the actual shipped **Flas
 
 | File | View |
 | --- | --- |
-| `imager-120-usb-en.png` / `imager-120-usb-es.png` | USB Rescue Step 01 (`Image`) & signed catalogue with Rescue Disk `1.1.2` |
-| `imager-120-network-es.png` | USB Rescue Step 02 (`Connectivity`: locale, keyboard, Ethernet & multi-Wi-Fi) |
-| `imager-120-ai-cloud-es.png` | USB Rescue Step 04 (`AI tools` & env vars) |
-| `imager-120-tailnet-es.png` | USB Rescue Step 05 (`Private network`: Tailscale / Headscale) |
-| `imager-120-nas-es.png` | USB Rescue Step 06 (`NAS and cloud` / `rclone.conf`) |
-| `imager-120-recovery-es.png` | USB Rescue Step 07 (`Encrypted disks`: BitLocker & LUKS) |
-| `imager-120-create-es.png` | USB Rescue Step 08 (`Create disk`: Unlock at boot encryption & summary) |
-| `imager-120-iot-boards-en.png` / `imager-120-iot-boards-es.png` | IoT · MCU Step 01 (`Board & firmware`: 11 ESP32 profiles + USB auto-detect) |
-| `imager-120-iot-wifi-es.png` | IoT · MCU Step 02 (`Wi-Fi networks` + SoftAP disabled by default) |
-| `imager-120-iot-tailnet-es.png` | IoT · MCU Step 03 (`Tailnet & proxy`: Headscale/Tailscale, exit node, subnet & DNS relay) |
-| `imager-120-iot-flash-es.png` | IoT · MCU Step 04 (`Flash board`: node summary, expanded Flash/NVS v2 table, serial check & flash erase) |
+| `imager-120-usb.png` | USB Rescue Step 01 (`Image`) & signed catalogue with Rescue Disk `1.1.2` |
+| `imager-120-network.png` | USB Rescue Step 02 (`Connectivity`: locale, keyboard, Ethernet & multi-Wi-Fi) |
+| `imager-120-ai-cloud.png` | USB Rescue Step 04 (`AI tools` & env vars) |
+| `imager-120-tailnet.png` | USB Rescue Step 05 (`Private network`: Tailscale / Headscale) |
+| `imager-120-nas.png` | USB Rescue Step 06 (`NAS and cloud` / `rclone.conf`) |
+| `imager-120-recovery.png` | USB Rescue Step 07 (`Encrypted disks`: BitLocker & LUKS) |
+| `imager-120-create.png` | USB Rescue Step 08 (`Create disk`: Unlock at boot encryption & summary) |
+| `imager-120-iot-boards.png` | IoT · MCU Step 01 (`Board & firmware`: 11 ESP32 profiles + USB auto-detect) |
+| `imager-120-iot-wifi.png` | IoT · MCU Step 02 (`Wi-Fi networks` + SoftAP disabled by default) |
+| `imager-120-iot-tailnet.png` | IoT · MCU Step 03 (`Tailnet & proxy`: Headscale/Tailscale, exit node, subnet & DNS relay) |
+| `imager-120-iot-flash.png` | IoT · MCU Step 04 (`Flash board`: node summary, expanded Flash/NVS v2 table, serial check & flash erase) |
 
 ### Rescue Disk 1.1.2 captures (QEMU live VM)
 

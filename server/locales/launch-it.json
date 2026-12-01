@@ -172,7 +172,7 @@
     "Ho cambiato la password pubblica di fabbrica aguja o configurato l'accesso solo tramite chiave.",
     "Comprendo il sandbox e le approvazioni umane di Codex Sicuro; gli altri client hanno i propri permessi."
   ],
-  "captureNote": "Schermate reali · Flash Imager 1.2.0 (Linux) e Rescue Disk 1.1.2 (VM QA QEMU, dati sintetici). Non dimostrano accessi reali a fornitori, scritture USB fisiche né convalida hardware universale.",
+  "captureNote": "Schermate reali · Flash Imager 1.2.0 (Linux) e Rescue Disk 1.1.2 (VM QA QEMU, interfaccia internazionale in inglese, dati sintetici). Non dimostrano accessi reali a fornitori, scritture USB fisiche né convalida hardware universale.",
   "figures": {
     "imager-usb": "Flash Imager 1.2.0 (USB Rescue): procedura in 8 passaggi e catalogo firmato Ed25519 con Rescue Disk 1.1.2",
     "imager-iot-boards": "Flash Imager 1.2.0 (IoT · MCU): 11 schede ESP32, firmware v1.4.0 integrati e rilevamento automatico USB",

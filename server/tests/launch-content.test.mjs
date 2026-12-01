@@ -9,11 +9,10 @@ test('all launch locales have equivalent plans, cases, safety additions and inte
  for(const lang of languages){const c=JSON.parse(read('../locales/launch-'+lang+'.json'));const {replacements,...localized}=c;const {replacements:sourceReplacements,...reference}=source;assert.deepEqual(shape(localized),shape(reference),lang);for(const pair of replacements)assert.deepEqual(pair.map(x=>typeof x),['string','string']);assert.equal(c.cases.length,20);assert.equal(c.plans.length,4);assert.equal(c.checks.length,6);
   for(const suffix of ['index','docs']){const h=read('../public/'+lang+'/'+suffix+'.html');if(suffix==='index')assert(h.includes('hero-recovery-20261009-v1.webp'));assert(h.includes('/assets/og-possibilities-'+lang+'-20261010-v2.png'));assert(h.includes('property="og:image"'));assert(h.includes('name="twitter:card"'));assert(h.includes('launch-20261009-v1.js'));assert.equal((h.match(/data-plan>/g)||[]).length,4);assert(!h.includes('<script>'));const ids=[...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,lang+' duplicate ids');for(const m of h.matchAll(/href="#([^"]+)"/g))assert(ids.includes(m[1]),lang+' broken '+m[1]);}
   const docs=read('../public/'+lang+'/docs.html');
-  const suffix=lang==='es'?'es':'en';
   for(const path of [
-   '/assets/docs/120/imager-120-usb-'+suffix+'.png',
-   '/assets/docs/120/imager-120-iot-boards-'+suffix+'.png',
-   '/assets/docs/120/imager-120-iot-flash-es.png',
+   '/assets/docs/120/imager-120-usb.png',
+   '/assets/docs/120/imager-120-iot-boards.png',
+   '/assets/docs/120/imager-120-iot-flash.png',
    '/assets/docs/120/rescue-112-cockpit.png',
    '/assets/docs/120/rescue-112-console.png',
    '/assets/docs/120/rescue-112-agents.png',

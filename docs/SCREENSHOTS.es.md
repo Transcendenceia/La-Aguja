@@ -15,25 +15,25 @@ Ambos vídeos se reproducen directamente en el navegador desde la web oficial (s
 
 ## Flash Imager 1.2.0 (USB Rescue + IoT · MCU)
 
-![Asistente USB Rescue de Flash Imager 1.2.0 en español](../server/public/docs-images/120/imager-120-usb-es.png)
+![Asistente USB Rescue de Flash Imager 1.2.0 en español](../server/public/docs-images/120/imager-120-usb.png)
 
-![Catálogo IoT MCU de placas ESP32 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards-es.png)
+![Catálogo IoT MCU de placas ESP32 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards.png)
 
-![Resumen IoT y mapa Flash/NVS v2 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-flash-es.png)
+![Resumen IoT y mapa Flash/NVS v2 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-flash.png)
 
 | Captura | Qué muestra |
 | --- | --- |
-| [USB Paso 01 · Español](../server/public/docs-images/120/imager-120-usb-es.png) / [Inglés](../server/public/docs-images/120/imager-120-usb-en.png) | Asistente USB Rescue de 8 pasos y catálogo firmado Ed25519 con Rescue Disk `1.1.2` |
-| [USB Paso 02 · Conectividad](../server/public/docs-images/120/imager-120-network-es.png) | Idioma y teclado independientes del live, Ethernet y multi-Wi-Fi priorizado |
-| [USB Paso 04 · Herramientas IA](../server/public/docs-images/120/imager-120-ai-cloud-es.png) | Preparación opcional de Codex, Claude Code, Antigravity, OpenCode y variables de entorno |
-| [USB Paso 05 · Red privada](../server/public/docs-images/120/imager-120-tailnet-es.png) | Alta opcional en Tailscale o Headscale propio (`https://headscale.example`) |
-| [USB Paso 06 · NAS y cloud](../server/public/docs-images/120/imager-120-nas-es.png) | Destinos SMB/NAS, SFTP, WebDAV, S3, Drive, OneDrive, Dropbox e importación `rclone.conf` |
-| [USB Paso 07 · Discos cifrados](../server/public/docs-images/120/imager-120-recovery-es.png) | Bóveda de claves BitLocker (48 dígitos) y LUKS1/LUKS2 para el equipo objetivo |
-| [USB Paso 08 · Crear disco](../server/public/docs-images/120/imager-120-create-es.png) | Protección «Desbloquear al arrancar» y resumen completo antes de grabar |
-| [IoT Paso 01 · Placas ES](../server/public/docs-images/120/imager-120-iot-boards-es.png) / [EN](../server/public/docs-images/120/imager-120-iot-boards-en.png) | 11 perfiles ESP32, firmwares `v1.4.0` integrados y autodetección USB del chip |
-| [IoT Paso 02 · Wi-Fi y SoftAP](../server/public/docs-images/120/imager-120-iot-wifi-es.png) | Hasta 8 redes Wi-Fi con prioridad y SoftAP desactivado por defecto |
-| [IoT Paso 03 · Tailnet y proxy](../server/public/docs-images/120/imager-120-iot-tailnet-es.png) | Tailscale o Headscale propio, exit node, subnet router Wi-Fi dinámico y DNS relay |
-| [IoT Paso 04 · Grabar y mapa Flash](../server/public/docs-images/120/imager-120-iot-flash-es.png) | Resumen del nodo, tabla expandida Flash/NVS v2, verificación serie y borrado en 1 clic |
+| [USB Paso 01 · Imagen](../server/public/docs-images/120/imager-120-usb.png) | Asistente USB Rescue de 8 pasos y catálogo firmado Ed25519 con Rescue Disk `1.1.2` |
+| [USB Paso 02 · Conectividad](../server/public/docs-images/120/imager-120-network.png) | Idioma y teclado independientes del live, Ethernet y multi-Wi-Fi priorizado |
+| [USB Paso 04 · Herramientas IA](../server/public/docs-images/120/imager-120-ai-cloud.png) | Preparación opcional de Codex, Claude Code, Antigravity, OpenCode y variables de entorno |
+| [USB Paso 05 · Red privada](../server/public/docs-images/120/imager-120-tailnet.png) | Alta opcional en Tailscale o Headscale propio (`https://headscale.example`) |
+| [USB Paso 06 · NAS y cloud](../server/public/docs-images/120/imager-120-nas.png) | Destinos SMB/NAS, SFTP, WebDAV, S3, Drive, OneDrive, Dropbox e importación `rclone.conf` |
+| [USB Paso 07 · Discos cifrados](../server/public/docs-images/120/imager-120-recovery.png) | Bóveda de claves BitLocker (48 dígitos) y LUKS1/LUKS2 para el equipo objetivo |
+| [USB Paso 08 · Crear disco](../server/public/docs-images/120/imager-120-create.png) | Protección «Desbloquear al arrancar» y resumen completo antes de grabar |
+| [IoT Paso 01 · Placas y autodetección](../server/public/docs-images/120/imager-120-iot-boards.png) | 11 perfiles ESP32, firmwares `v1.4.0` integrados y autodetección USB del chip |
+| [IoT Paso 02 · Wi-Fi y SoftAP](../server/public/docs-images/120/imager-120-iot-wifi.png) | Hasta 8 redes Wi-Fi con prioridad y SoftAP desactivado por defecto |
+| [IoT Paso 03 · Tailnet y proxy](../server/public/docs-images/120/imager-120-iot-tailnet.png) | Tailscale o Headscale propio, exit node, subnet router Wi-Fi dinámico y DNS relay |
+| [IoT Paso 04 · Grabar y mapa Flash](../server/public/docs-images/120/imager-120-iot-flash.png) | Resumen del nodo, tabla expandida Flash/NVS v2, verificación serie y borrado en 1 clic |
 
 ## Rescue Disk 1.1.2 (VM QA QEMU en vivo)
 

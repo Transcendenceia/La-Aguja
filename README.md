@@ -21,11 +21,11 @@ No LA AGUJA account, proprietary relay or hosted terminal. Third-party licences 
 
 > **[Watch interactive video walkthroughs (Flash Imager 1.2.0 + Rescue Disk 1.1.2) on aguja.transcendenceia.net/en#demos →](https://aguja.transcendenceia.net/en#demos)**
 
-![Flash Imager 1.2.0 USB Rescue wizard in English](server/public/docs-images/120/imager-120-usb-en.png)
+![Flash Imager 1.2.0 USB Rescue wizard in English](server/public/docs-images/120/imager-120-usb.png)
 
 *Real Linux Flash Imager 1.2.0 capture (English): 8-step USB Rescue wizard with Ed25519-signed Rescue Disk 1.1.2 catalogue and parallel `IoT · MCU` switcher.*
 
-![Flash Imager 1.2.0 IoT MCU mode with 11 ESP32 boards](server/public/docs-images/120/imager-120-iot-boards-en.png)
+![Flash Imager 1.2.0 IoT MCU mode with 11 ESP32 boards](server/public/docs-images/120/imager-120-iot-boards.png)
 
 *Real Flash Imager 1.2.0 `IoT · MCU` mode: 11 ESP32-family board profiles, bundled generic `v1.4.0` firmwares, USB silicon auto-detection, SoftAP disabled by default, pure-JS NVS v2 and 1-click flash erase.*
 

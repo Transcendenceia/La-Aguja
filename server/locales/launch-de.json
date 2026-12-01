@@ -172,7 +172,7 @@
     "Ich habe das öffentlich bekannte Werkspasswort aguja geändert oder ausschließlich schlüsselbasierten Zugriff eingerichtet.",
     "Ich verstehe die Sandbox und menschlichen Freigaben von Codex Sicher; andere Clients haben eigene Berechtigungen."
   ],
-  "captureNote": "Echte Aufnahmen · Flash Imager 1.2.0 (Linux) & Rescue Disk 1.1.2 (QEMU-QA-VM, synthetische Daten). Gezeigt werden weder echte Anbieterkonten noch physische USB-Schreibvorgänge oder universelle Hardwarevalidierung.",
+  "captureNote": "Echte Aufnahmen · Flash Imager 1.2.0 (Linux) & Rescue Disk 1.1.2 (QEMU-QA-VM, englische Benutzeroberfläche, synthetische Daten). Gezeigt werden weder echte Anbieterkonten noch physische USB-Schreibvorgänge oder universelle Hardwarevalidierung.",
   "figures": {
     "imager-usb": "Flash Imager 1.2.0 (USB Rescue): 8-stufiger Assistent und Ed25519-signierter Katalog mit Rescue Disk 1.1.2",
     "imager-iot-boards": "Flash Imager 1.2.0 (IoT · MCU): 11 ESP32-Boards, integrierte v1.4.0-Firmwares und USB-Auto-Erkennung",

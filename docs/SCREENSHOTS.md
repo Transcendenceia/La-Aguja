@@ -15,25 +15,25 @@ Both real walkthrough videos play directly in the browser on the official websit
 
 ## Flash Imager 1.2.0 (USB Rescue + IoT · MCU)
 
-![Flash Imager 1.2.0 USB Rescue wizard in English](../server/public/docs-images/120/imager-120-usb-en.png)
+![Flash Imager 1.2.0 USB Rescue wizard in English](../server/public/docs-images/120/imager-120-usb.png)
 
-![Flash Imager 1.2.0 IoT MCU board catalog in English](../server/public/docs-images/120/imager-120-iot-boards-en.png)
+![Flash Imager 1.2.0 IoT MCU board catalog in English](../server/public/docs-images/120/imager-120-iot-boards.png)
 
-![Flash Imager 1.2.0 IoT Flash Map and NVS v2 summary](../server/public/docs-images/120/imager-120-iot-flash-es.png)
+![Flash Imager 1.2.0 IoT Flash Map and NVS v2 summary](../server/public/docs-images/120/imager-120-iot-flash.png)
 
 | Capture | What it shows |
 | --- | --- |
-| [USB Step 01 · English](../server/public/docs-images/120/imager-120-usb-en.png) / [Spanish](../server/public/docs-images/120/imager-120-usb-es.png) | 8-step USB Rescue wizard & Ed25519-signed Rescue Disk `1.1.2` catalogue |
-| [USB Step 02 · Connectivity](../server/public/docs-images/120/imager-120-network-es.png) | Independent live language, keyboard layout, Ethernet and prioritized Wi-Fi |
-| [USB Step 04 · AI tools](../server/public/docs-images/120/imager-120-ai-cloud-es.png) | Optional Codex, Claude Code, Antigravity, OpenCode and env var preparation |
-| [USB Step 05 · Private network](../server/public/docs-images/120/imager-120-tailnet-es.png) | Optional Tailscale / self-hosted Headscale enrollment (`https://headscale.example`) |
-| [USB Step 06 · NAS & cloud](../server/public/docs-images/120/imager-120-nas-es.png) | Portable SMB/NAS, SFTP, WebDAV, S3, Drive, OneDrive, Dropbox & `rclone.conf` import |
-| [USB Step 07 · Encrypted disks](../server/public/docs-images/120/imager-120-recovery-es.png) | BitLocker (48-digit) and LUKS1/LUKS2 recovery key vault for target machines |
-| [USB Step 08 · Create disk](../server/public/docs-images/120/imager-120-create-es.png) | Unlock-at-boot encryption mode and complete profile summary |
-| [IoT Step 01 · Boards EN](../server/public/docs-images/120/imager-120-iot-boards-en.png) / [ES](../server/public/docs-images/120/imager-120-iot-boards-es.png) | 11 ESP32-family profiles, bundled `v1.4.0` status badges and USB silicon auto-detect |
-| [IoT Step 02 · Wi-Fi & SoftAP](../server/public/docs-images/120/imager-120-iot-wifi-es.png) | Prioritized multi-Wi-Fi (up to 8 networks) with SoftAP disabled by default |
-| [IoT Step 03 · Tailnet & proxy](../server/public/docs-images/120/imager-120-iot-tailnet-es.png) | Tailscale / Headscale control plane, exit node, dynamic Wi-Fi subnet router & DNS relay |
-| [IoT Step 04 · Flash & NVS map](../server/public/docs-images/120/imager-120-iot-flash-es.png) | Full node summary, expanded Flash/NVS v2 address table, serial boot check & 1-click flash erase |
+| [USB Step 01 · Image](../server/public/docs-images/120/imager-120-usb.png) | 8-step USB Rescue wizard & Ed25519-signed Rescue Disk `1.1.2` catalogue |
+| [USB Step 02 · Connectivity](../server/public/docs-images/120/imager-120-network.png) | Independent live language, keyboard layout, Ethernet and prioritized Wi-Fi |
+| [USB Step 04 · AI tools](../server/public/docs-images/120/imager-120-ai-cloud.png) | Optional Codex, Claude Code, Antigravity, OpenCode and env var preparation |
+| [USB Step 05 · Private network](../server/public/docs-images/120/imager-120-tailnet.png) | Optional Tailscale / self-hosted Headscale enrollment (`https://headscale.example`) |
+| [USB Step 06 · NAS & cloud](../server/public/docs-images/120/imager-120-nas.png) | Portable SMB/NAS, SFTP, WebDAV, S3, Drive, OneDrive, Dropbox & `rclone.conf` import |
+| [USB Step 07 · Encrypted disks](../server/public/docs-images/120/imager-120-recovery.png) | BitLocker (48-digit) and LUKS1/LUKS2 recovery key vault for target machines |
+| [USB Step 08 · Create disk](../server/public/docs-images/120/imager-120-create.png) | Unlock-at-boot encryption mode and complete profile summary |
+| [IoT Step 01 · Boards & Auto-detect](../server/public/docs-images/120/imager-120-iot-boards.png) | 11 ESP32-family profiles, bundled `v1.4.0` status badges and USB silicon auto-detect |
+| [IoT Step 02 · Wi-Fi & SoftAP](../server/public/docs-images/120/imager-120-iot-wifi.png) | Prioritized multi-Wi-Fi (up to 8 networks) with SoftAP disabled by default |
+| [IoT Step 03 · Tailnet & proxy](../server/public/docs-images/120/imager-120-iot-tailnet.png) | Tailscale / Headscale control plane, exit node, dynamic Wi-Fi subnet router & DNS relay |
+| [IoT Step 04 · Flash & NVS map](../server/public/docs-images/120/imager-120-iot-flash.png) | Full node summary, expanded Flash/NVS v2 address table, serial boot check & 1-click flash erase |
 
 ## Rescue Disk 1.1.2 (Live QEMU QA VM)
 

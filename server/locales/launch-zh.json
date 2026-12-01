@@ -172,7 +172,7 @@
     "我已更改公开的出厂密码 aguja，或配置了仅允许密钥登录的访问方式。",
     "我理解 Codex Safe 的沙箱和人工批准机制；其他客户端有各自的权限机制。"
   ],
-  "captureNote": "真实界面截图 · Flash Imager 1.2.0（Linux）与 Rescue Disk 1.1.2（QEMU QA 虚拟机，模拟测试数据）。不构成真实服务商登录、物理 USB 写入或全硬件兼容证明。",
+  "captureNote": "真实界面截图 · Flash Imager 1.2.0（Linux）与 Rescue Disk 1.1.2（QEMU QA 虚拟机，英文国际界面，模拟测试数据）。不构成真实服务商登录、物理 USB 写入或全硬件兼容证明。",
   "figures": {
     "imager-usb": "Flash Imager 1.2.0（USB 救援盘）：8 步向导与经 Ed25519 签名的 Rescue Disk 1.1.2 目录",
     "imager-iot-boards": "Flash Imager 1.2.0（IoT · MCU）：11 款 ESP32 开发板、内置 v1.4.0 固件与 USB 自动探测",

@@ -290,11 +290,10 @@ for identifier in IDS:
 COMMANDS={1:'aguja status\naguja doctor\nlsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,LABEL,MOUNTPOINTS',7:'ssh aguja@IP',14:'aguja profile unlock\naguja status',16:'aguja login codex\naguja login claude\naguja login antigravity\nopencode auth login',17:'aguja doctor\nlsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,LABEL,MOUNTPOINTS\nfindmnt',19:'aguja tools\naguja status --disks\naguja status --json\naguja context\naguja help'}
 FIGURES={4:['imager-usb','imager-iot-boards','imager-iot-flash'],14:['rescue-cockpit'],16:['rescue-console'],18:['rescue-agents'],23:['rescue-power']}
 def figure_file(l,name):
- suffix='es' if l=='es' else 'en'
  return {
-  'imager-usb':f'/assets/docs/120/imager-120-usb-{suffix}.png',
-  'imager-iot-boards':f'/assets/docs/120/imager-120-iot-boards-{suffix}.png',
-  'imager-iot-flash':'/assets/docs/120/imager-120-iot-flash-es.png',
+  'imager-usb':'/assets/docs/120/imager-120-usb.png',
+  'imager-iot-boards':'/assets/docs/120/imager-120-iot-boards.png',
+  'imager-iot-flash':'/assets/docs/120/imager-120-iot-flash.png',
   'rescue-cockpit':'/assets/docs/120/rescue-112-cockpit.png',
   'rescue-console':'/assets/docs/120/rescue-112-console.png',
   'rescue-agents':'/assets/docs/120/rescue-112-agents.png',
@@ -304,8 +303,7 @@ def video_card(base,poster,title,desc,meta):
  return f'<article class="demo-card"><video class="demo-video" controls muted playsinline preload="metadata" poster="{poster}"><source src="/assets/docs/120/{base}.webm" type="video/webm"><source src="/assets/docs/120/{base}.mp4" type="video/mp4"></video><div class="demo-body"><h3>{E(title)}</h3><p>{E(desc)}</p><span class="demo-meta">{E(meta)}</span></div></article>'
 def demos_section(l,c):
  dm=DEMOS[l]
- suffix='es' if l=='es' else 'en'
- v1=video_card('demo-imager-120-walkthrough',f'/assets/docs/120/imager-120-usb-{suffix}.png',dm['imagerTitle'],dm['imagerDesc'],dm['imagerMeta'])
+ v1=video_card('demo-imager-120-walkthrough','/assets/docs/120/imager-120-usb.png',dm['imagerTitle'],dm['imagerDesc'],dm['imagerMeta'])
  v2=video_card('demo-rescue-112-walkthrough','/assets/docs/120/rescue-112-cockpit.png',dm['rescueTitle'],dm['rescueDesc'],dm['rescueMeta'])
  stills=''.join(f'<figure><a class="zoom-image" href="{figure_file(l,k)}" aria-label="{E(c["zoom"]+": "+c["figures"][k])}"><img src="{figure_file(l,k)}" loading="lazy" decoding="async" alt="{E(c["figures"][k])}"></a><figcaption>{E(c["figures"][k])}</figcaption></figure>' for k in ('imager-usb','imager-iot-boards','rescue-cockpit'))
  gallery_doc='docs/SCREENSHOTS.es.md' if l=='es' else 'docs/SCREENSHOTS.md'
@@ -390,8 +388,8 @@ def docs(l,c,b):
   if n in COMMANDS and (l!='es' or '<pre' not in ES_BODIES[i]):body+='<pre><code>'+E(COMMANDS[n])+'</code></pre>'
   if str(n) in c['prompts']:body+='<div class="prompt"><h3>'+E(c['promptLabel'])+'</h3><pre><code>'+E(c['prompts'][str(n)])+'</code></pre></div>'
   if n==4:
-   dm=DEMOS[l];suffix='es' if l=='es' else 'en'
-   body+=video_card('demo-imager-120-walkthrough',f'/assets/docs/120/imager-120-usb-{suffix}.png',dm['imagerTitle'],dm['imagerDesc'],dm['imagerMeta'])
+   dm=DEMOS[l]
+   body+=video_card('demo-imager-120-walkthrough','/assets/docs/120/imager-120-usb.png',dm['imagerTitle'],dm['imagerDesc'],dm['imagerMeta'])
   if n==14:
    dm=DEMOS[l]
    body+=video_card('demo-rescue-112-walkthrough','/assets/docs/120/rescue-112-cockpit.png',dm['rescueTitle'],dm['rescueDesc'],dm['rescueMeta'])

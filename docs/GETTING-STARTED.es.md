@@ -31,7 +31,7 @@ Abre Flash Imager como usuario normal; solo grabar USB físico (o importar Wi-Fi
 
 Recorre los 8 pasos del modo USB en Flash Imager 1.2.0:
 
-![Asistente USB Rescue de Flash Imager 1.2.0 en español](../server/public/docs-images/120/imager-120-usb-es.png)
+![Asistente USB Rescue de Flash Imager 1.2.0 en español](../server/public/docs-images/120/imager-120-usb.png)
 
 1. **01 · Imagen:** selecciona Rescue Disk `1.1.2` desde el catálogo firmado (o una `.img` local descomprimida).
 2. **02 · Conectividad:** define idioma, teclado/variante del live, Ethernet DHCP/estático y hasta 16 redes Wi-Fi con prioridad (`imager-profile-v2`).
@@ -64,7 +64,7 @@ findmnt
 
 Cambia el selector lateral de **Flash Imager 1.2.0** a **IoT · MCU** y sigue los 4 pasos:
 
-![Modo IoT MCU en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards-es.png)
+![Modo IoT MCU en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards.png)
 
 1. **Placa y autodetección USB:** conecta cualquier placa ESP32 soportada (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`) y pulsa **Detectar placa** — el Imager sondea el silicio por USB (`esptool`), detecta flash/PSRAM y selecciona automáticamente el firmware `v1.4.0` correcto.
 2. **Redes Wi-Fi:** añade de 1 a 8 redes Wi-Fi ordenadas por prioridad. El **SoftAP viene desactivado por defecto** (activable manualmente si quieres un AP NAT local).

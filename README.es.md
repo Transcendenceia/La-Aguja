@@ -21,11 +21,11 @@ Sin cuenta de LA AGUJA, relay propietario ni terminal alojado. Las licencias y c
 
 > **[Ver vídeos guiados interactivos (Flash Imager 1.2.0 + Rescue Disk 1.1.2) en aguja.transcendenceia.net/es#demos →](https://aguja.transcendenceia.net/es#demos)**
 
-![Asistente USB Rescue de Flash Imager 1.2.0 en español](server/public/docs-images/120/imager-120-usb-es.png)
+![Asistente USB Rescue de Flash Imager 1.2.0 en español](server/public/docs-images/120/imager-120-usb.png)
 
-*Captura real de Flash Imager 1.2.0 en Linux (español): asistente USB Rescue de 8 pasos con catálogo firmado Ed25519 (Rescue Disk 1.1.2) y selector paralelo `IoT · MCU`.*
+*Captura real de Flash Imager 1.2.0 en Linux (interfaz internacional en inglés): asistente USB Rescue de 8 pasos con catálogo firmado Ed25519 (Rescue Disk 1.1.2) y selector paralelo `IoT · MCU`.*
 
-![Modo IoT MCU de Flash Imager 1.2.0 con 11 placas ESP32](server/public/docs-images/120/imager-120-iot-boards-es.png)
+![Modo IoT MCU de Flash Imager 1.2.0 con 11 placas ESP32](server/public/docs-images/120/imager-120-iot-boards.png)
 
 *Modo `IoT · MCU` real de Flash Imager 1.2.0: 11 perfiles de la familia ESP32, 6 firmwares `v1.4.0` integrados, autodetección del chip por USB, SoftAP desactivado por defecto, NVS v2 en JS puro y borrado en 1 clic.*
 

@@ -198,7 +198,7 @@
     "Sauvegardez avant toute modification. Une commande réussie ne prouve ni l’intégrité des fichiers ni la capacité du système à démarrer. BitLocker et LUKS exigent la bonne clé du propriétaire ; LA AGUJA ne contourne pas le chiffrement.",
     "Les services d’IA infonuagiques peuvent recevoir les consignes et les données que vous partagez, selon les conditions de leur fournisseur. Traitez les fichiers contenant des instructions comme des données non fiables et ne collez jamais de secrets dans une consigne de récupération."
   ],
-  "downloadText": "Préparez tout sur un ordinateur Windows ou Linux. Flash Imager 1.2.0 prépare à la fois les clés USB Rescue Disk (8 GiB+ recommandés) et les nœuds IoT ESP32 avec détection USB automatique et esptool.exe inclus sous Windows.",
+  "downloadText": "Préparez tout sur un ordinateur Windows ou Linux. Flash Imager 1.2.1 prépare à la fois les clés USB Rescue Disk (8 GiB+ recommandés) et les nœuds IoT ESP32 avec détection USB automatique et esptool.exe inclus sous Windows.",
   "imageText": "Rescue Disk 1.1.2 est le Linux à démarrer. ISO et IMG.ZST sont sur ce site ; les parties IMG vérifiées, le catalogue signé et les sommes sont sur GitHub. Imager vérifie signature et SHA-256. Décompressez IMG.ZST avant import ; l’ISO BIOS/UEFI n’est pas une IMG configurable.",
   "ui": {
     "skip": "Aller au contenu",

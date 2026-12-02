@@ -91,11 +91,11 @@ No necesitas tener instalado el sistema del disco interno para leer sus particio
 
 **Windows:** el respaldo previo integrado todavía no está implementado. La opción no se ofrece y el backend rechaza una solicitud de respaldo antes de escribir. Copia los archivos o haz una imagen con tu herramienta de respaldo antes de grabar. **Linux:** hay respaldo completo opcional con verificación, desmarcado por defecto; exige espacio suficiente y permisos. El respaldo del USB no es un respaldo del disco interno del equipo que vas a rescatar.
 
-## Flash Imager 1.2.0: descargas, perfiles USB, IoT ESP32 y Agent Skill 1.3.0
+## Flash Imager 1.2.1: descargas, perfiles USB, IoT ESP32 y Agent Skill 1.3.0
 
-Descarga el EXE portátil de Windows o AppImage, DEB o archivo portátil Linux de la release oficial v1.2.0. Ábrelo como usuario normal; solo las operaciones físicas sobre USB piden UAC/Polkit. La versión Windows incluye esptool.exe oficial y no necesita Python para flashear ESP32.
+Descarga el EXE portátil de Windows o AppImage, DEB o archivo portátil Linux de la release oficial v1.2.1. Ábrelo como usuario normal; solo las operaciones físicas sobre USB piden UAC/Polkit. La versión Windows incluye esptool.exe oficial y no necesita Python para flashear ESP32.
 
-En modo USB, Perfiles y USB guarda y abre plantillas .aguja cifradas (incluyendo ajustes ampliados imager-profile-v2 de Wi-Fi, NAS/nube, variables literales y tailnet) y edita el CFG de un USB existente sin regrabar. En modo IoT · MCU, Flash Imager 1.2.0 detecta automáticamente el chip ESP32 por USB, integra 6 firmwares v1.4.0 precompilados para 11 placas, genera particiones NVS v2 de 48 KiB en JS puro (SoftAP desactivado por defecto), verifica el arranque por serie y permite borrar la flash en 1 clic.
+En modo USB, Perfiles y USB guarda y abre plantillas .aguja cifradas (incluyendo ajustes ampliados imager-profile-v2 de Wi-Fi, NAS/nube, variables literales y tailnet) y edita el CFG de un USB existente sin regrabar. En modo IoT · MCU, Flash Imager 1.2.1 detecta automáticamente el chip ESP32 por USB, integra 6 firmwares v1.4.0 precompilados para 11 placas, genera particiones NVS v2 de 48 KiB en JS puro (SoftAP desactivado por defecto), verifica el arranque por serie y permite borrar la flash en 1 clic.
 
 Para automatización sin ventana ni Electron, Agent Skill 1.3.0 ofrece el mismo motor GPT/FAT32 y generador ESP32 NVS v2 (iot-boards, iot-nvs) con Node 22+, deteniéndose en archivos verificados. Actualizaciones del Imager consulta el catálogo firmado y solo descarga cuando tú eliges.
 
@@ -813,9 +813,9 @@ sync
 sudo -n systemctl poweroff
 ```
 
-## Validación de Rescue 1.1.2, Imager 1.2.0 e IoT ESP32
+## Validación de Rescue 1.1.2, Imager 1.2.1 e IoT ESP32
 
-La documentación de validación cubre Rescue Disk 1.1.2 (arranques BIOS/UEFI, desbloqueo LUKS, generaciones persistentes, rollback e identidad tailnet), Flash Imager 1.2.0 en Linux y Windows (perfiles USB, edición CFG y flasheo real de ESP32-C6 y ESP32-S3-WROOM-1 N16R8 con esptool.exe sin Python en Windows) y paquetes deterministas de Agent Skill 1.3.0.
+La documentación de validación cubre Rescue Disk 1.1.2 (arranques BIOS/UEFI, desbloqueo LUKS, generaciones persistentes, rollback e identidad tailnet), Flash Imager 1.2.1 en Linux y Windows (perfiles USB, edición CFG y flasheo real de ESP32-C6 y ESP32-S3-WROOM-1 N16R8 con esptool.exe sin Python en Windows) y paquetes deterministas de Agent Skill 1.3.0.
 
 Las capturas conservan sus versiones históricas indicadas y datos sintéticos de QA. Las pruebas físicas IoT cubren Seeed Studio XIAO ESP32-C6 y ESP32-S3-WROOM-1 N16R8; el resto de subfamilias ESP32 incluyen firmwares v1.4.0 compilados y empaquetados pendientes de ensayo físico individual. Estas comprobaciones no garantizan compatibilidad universal de hardware, Secure Boot ni cuentas IA externas.
 

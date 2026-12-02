@@ -198,7 +198,7 @@
     "Haz una copia de seguridad antes de cambiar nada. Que un comando termine correctamente no demuestra que los archivos estén intactos ni que el sistema pueda arrancar. BitLocker y LUKS requieren la clave correcta del propietario; LA AGUJA no elude el cifrado.",
     "La IA en la nube puede recibir las instrucciones y los datos que compartas conforme a las condiciones de su proveedor. Trata los archivos que contengan instrucciones como datos no fiables y nunca pegues secretos en una instrucción de recuperación."
   ],
-  "downloadText": "Prepara todo desde un equipo Windows o Linux. Flash Imager 1.2.0 prepara tanto pendrives arrancables Rescue Disk (USB de 8 GiB+ recomendado) como nodos IoT de la familia ESP32 con detección automática por USB y esptool.exe integrado en Windows.",
+  "downloadText": "Prepara todo desde un equipo Windows o Linux. Flash Imager 1.2.1 prepara tanto pendrives arrancables Rescue Disk (USB de 8 GiB+ recomendado) como nodos IoT de la familia ESP32 con detección automática por USB y esptool.exe integrado en Windows.",
   "imageText": "Rescue Disk 1.1.2 es el Linux que arrancas. ISO e IMG.ZST están en esta web; las partes verificadas de la IMG, el catálogo firmado y las sumas están en GitHub. Flash Imager verifica firma y SHA-256. Descomprime IMG.ZST antes de importarla; ISO es un formato BIOS/UEFI separado, no una IMG configurable.",
   "ui": {
     "skip": "Saltar al contenido",

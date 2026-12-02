@@ -43,11 +43,11 @@ L’écriture remplace le contenu de la clé. Windows n’a pas de sauvegarde US
 
 [↗](https://aguja.transcendenceia.net/fr/docs#preparacion)
 
-## Flash Imager 1.2.0 : téléchargements, profils USB, IoT ESP32 et Agent Skill 1.3.0
+## Flash Imager 1.2.1 : téléchargements, profils USB, IoT ESP32 et Agent Skill 1.3.0
 
-Téléchargez l’EXE Windows ou l’AppImage, DEB ou archive Linux depuis la release officielle v1.2.0. Lancez-le en utilisateur normal ; seules les écritures USB demandent UAC/Polkit. Windows inclut esptool.exe autonome sans Python pour flasher les cartes ESP32.
+Téléchargez l’EXE Windows ou l’AppImage, DEB ou archive Linux depuis la release officielle v1.2.1. Lancez-le en utilisateur normal ; seules les écritures USB demandent UAC/Polkit. Windows inclut esptool.exe autonome sans Python pour flasher les cartes ESP32.
 
-En mode USB, Profils/USB gère les modèles chiffrés .aguja (imager-profile-v2) et modifie le CFG sans réécrire DATA. En mode IoT · MCU, Flash Imager 1.2.0 détecte automatiquement la puce ESP32 par USB, embarque 6 firmwares v1.4.0 pour 11 cartes, génère la partition NVS v2 48 Kio en JS pur (SoftAP désactivé par défaut), vérifie le démarrage série et efface la flash en 1 clic.
+En mode USB, Profils/USB gère les modèles chiffrés .aguja (imager-profile-v2) et modifie le CFG sans réécrire DATA. En mode IoT · MCU, Flash Imager 1.2.1 détecte automatiquement la puce ESP32 par USB, embarque 6 firmwares v1.4.0 pour 11 cartes, génère la partition NVS v2 48 Kio en JS pur (SoftAP désactivé par défaut), vérifie le démarrage série et efface la flash en 1 clic.
 
 Pour l’automatisation sans interface, Agent Skill 1.3.0 expose le même moteur .img et générateur NVS v2 (iot-boards, iot-nvs) sous Node 22+, sans écriture matérielle automatique. Les mises à jour Imager vérifient le catalogue signé à la demande.
 
@@ -258,9 +258,9 @@ Retirez les nœuds temporaires et révoquez les clés inutiles. Vérifiez les je
 
 [↗](https://aguja.transcendenceia.net/fr/docs#terminar)
 
-## Validation de Rescue 1.1.2, Imager 1.2.0 et IoT ESP32
+## Validation de Rescue 1.1.2, Imager 1.2.1 et IoT ESP32
 
-Les rapports de validation couvrent Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, générations persistantes, rollback et identité tailnet), Flash Imager 1.2.0 sous Linux et Windows (profils USB, édition CFG et flash réel ESP32-C6 / ESP32-S3-WROOM-1 N16R8 sans Python sous Windows) et Agent Skill 1.3.0.
+Les rapports de validation couvrent Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, générations persistantes, rollback et identité tailnet), Flash Imager 1.2.1 sous Linux et Windows (profils USB, édition CFG et flash réel ESP32-C6 / ESP32-S3-WROOM-1 N16R8 sans Python sous Windows) et Agent Skill 1.3.0.
 
 Les captures gardent leurs versions historiques et données synthétiques. Les essais matériels IoT couvrent XIAO ESP32-C6 et ESP32-S3-WROOM-1 N16R8 ; les autres variantes ESP32 embarquent des firmwares v1.4.0 compilés. Ces tests ne garantissent pas tout matériel, Secure Boot ni les comptes IA tiers.
 

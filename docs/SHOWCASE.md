@@ -133,7 +133,7 @@ These are **practical proposals and adaptable prompts**, not executed interventi
 
 **Prompt**
 
-> Prepare an authorised ESP32-S3 or ESP32-C6 node with Flash Imager 1.2.0 (`IoT · MCU` mode) using my Wi-Fi profiles (SoftAP off by default) and my Headscale/Tailscale pre-auth key. Once online and approved on my control plane, verify reachability with `aguja-iot.py`, run a non-destructive TCP port probe and DNS check on the authorised local subnet, and produce a redacted status report.
+> Prepare an authorised ESP32-S3 or ESP32-C6 node with Flash Imager 1.2.1 (`IoT · MCU` mode) using my Wi-Fi profiles (SoftAP off by default) and my Headscale/Tailscale pre-auth key. Once online and approved on my control plane, verify reachability with `aguja-iot.py`, run a non-destructive TCP port probe and DNS check on the authorised local subnet, and produce a redacted status report.
 
 **Tools:** Flash Imager `1.2.0` (`IoT · MCU`), bundled ESP32 `v1.4.0` firmware, `iot/cli/aguja-iot.py`, and your own Tailscale/Headscale control plane.
 

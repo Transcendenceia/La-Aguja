@@ -1,12 +1,12 @@
 # LA AGUJA IoT — Nodos ESP32 Nativos de Tailnet (v1.4.0)
 
-[English](IOT.md) · [README del módulo IoT](../iot/README.es.md) · [Flash Imager 1.2.0](RELEASE-IMAGER-1.2.0.md) · [Referencia IoT Agent Skill](../skills/flash-imager/references/iot.md) · [Registro de placas](../iot/boards.json)
+[English](IOT.md) · [README del módulo IoT](../iot/README.es.md) · [Flash Imager 1.2.1](RELEASE-IMAGER-1.2.1.md) · [Referencia IoT Agent Skill](../skills/flash-imager/references/iot.md) · [Registro de placas](../iot/boards.json)
 
 **LA AGUJA IoT** lleva el puesto de mando portátil de LA AGUJA — entrada pequeña, control real, sin relay propietario — a la **familia de microcontroladores ESP32**. Una placa compatible se conecta a Wi-Fi, entra directamente en tu **Tailscale o Headscale propio** por WireGuard/DERP y ofrece un nodo remoto de operaciones controlable por agentes IA u operadores.
 
-## Placas ESP32 soportadas y Flash Imager 1.2.0
+## Placas ESP32 soportadas y Flash Imager 1.2.1
 
-**Flash Imager 1.2.0** (Linux y Windows) incorpora un asistente paralelo **IoT · MCU** de 4 pasos con **6 firmwares genéricos `v1.4.0` precompilados** que cubren **11 perfiles de placa**:
+**Flash Imager 1.2.1** (Linux y Windows) incorpora un asistente paralelo **IoT · MCU** de 4 pasos con **6 firmwares genéricos `v1.4.0` precompilados** que cubren **11 perfiles de placa**:
 
 | Familia | Perfil de firmware | Placas soportadas | Estado de verificación |
 | --- | --- | --- | --- |
@@ -21,17 +21,17 @@
 - **Generador ESP-IDF NVS v2 en JavaScript puro (`desktop/iot-nvs.cjs`):** construye la partición de 48 KiB (`0xC000`) en `0x9000` con SoftAP **desactivado por defecto**; también disponible sin interfaz en **Agent Skill 1.3.0** (`iot-boards` e `iot-nvs`).
 - **Windows sin Python:** el instalador Windows empaqueta `esptool.exe` oficial (v5.7.0) y usa `.NET System.IO.Ports.SerialPort` para detectar puertos COM, verificar el arranque y borrar flash en 1 clic.
 
-### Flash Imager 1.2.0 · Modo IoT · MCU en acción
+### Flash Imager 1.2.1 · Modo IoT · MCU en acción
 
-![Catálogo de placas ESP32 en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-boards.png)
+![Catálogo de placas ESP32 en Flash Imager 1.2.1](../server/public/docs-images/120/imager-120-iot-boards.png)
 
-*Captura real de Flash Imager 1.2.0 (interfaz internacional en inglés): los 11 perfiles de la familia ESP32 con firmwares `v1.4.0` integrados y autodetección USB.*
+*Captura real de Flash Imager 1.2.1 (interfaz internacional en inglés): los 11 perfiles de la familia ESP32 con firmwares `v1.4.0` integrados y autodetección USB.*
 
-![Configuración Tailnet y Proxy IoT en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-tailnet.png)
+![Configuración Tailnet y Proxy IoT en Flash Imager 1.2.1](../server/public/docs-images/120/imager-120-iot-tailnet.png)
 
 *Paso 03 (datos sintéticos de QA `https://headscale.example` / `aguja-iot-lab`): Tailscale o Headscale propio, exit node, subnet router Wi-Fi dinámico y DNS relay.*
 
-![Resumen de grabación IoT y mapa de memoria Flash en Flash Imager 1.2.0](../server/public/docs-images/120/imager-120-iot-flash.png)
+![Resumen de grabación IoT y mapa de memoria Flash en Flash Imager 1.2.1](../server/public/docs-images/120/imager-120-iot-flash.png)
 
 *Paso 04 (datos sintéticos de QA): resumen técnico completo, tabla expandida del mapa Flash + NVS v2, verificación por puerto serie y borrado completo en 1 clic. Ver [vídeo guiado en la web](https://aguja.transcendenceia.net/es#demos).*
 

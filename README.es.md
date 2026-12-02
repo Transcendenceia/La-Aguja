@@ -4,12 +4,12 @@
 
 <p align="center"><a href="https://aguja.transcendenceia.net/es">Descargar</a> · <a href="https://aguja.transcendenceia.net/es#demos">Ver demos</a> · <a href="docs/GETTING-STARTED.es.md">Primeros pasos</a> · <a href="docs/PLATFORM.es.md">Explorar misiones</a> · <a href="docs/README.es.md">Documentación</a> · <a href="README.md">English</a></p>
 
-**Flash Imager 1.2.0 · Rescue Disk 1.1.2 · IoT ESP32 v1.4.0 · Agent Skill 1.3.0 · x86-64 + ESP32**
+**Flash Imager 1.2.1 · Rescue Disk 1.1.2 · IoT ESP32 v1.4.0 · Agent Skill 1.3.0 · x86-64 + ESP32**
 El inglés es el idioma principal del repositorio y el español, el secundario. La web y las guías operativas están disponibles en **ocho idiomas**.
 
-**Tu equipo no necesita un sistema instalado para empezar su próximo proyecto.** LA AGUJA reúne cuatro piezas de código abierto bajo un mismo techo: un taller live Debian 13 x86-64 (**Rescue Disk 1.1.2**) con **Codex CLI, OpenCode, Claude Code y Antigravity**, nodos proxy de bolsillo **ESP32 IoT v1.4.0** para tu tailnet, un grabador multiplataforma (**Flash Imager 1.2.0** para Linux y Windows) y una **Agent Skill 1.3.0** sin interfaz gráfica (Node.js 22+, cero Electron/Python). Rescatar es una misión, no todo el producto.
+**Tu equipo no necesita un sistema instalado para empezar su próximo proyecto.** LA AGUJA reúne cuatro piezas de código abierto bajo un mismo techo: un taller live Debian 13 x86-64 (**Rescue Disk 1.1.2**) con **Codex CLI, OpenCode, Claude Code y Antigravity**, nodos proxy de bolsillo **ESP32 IoT v1.4.0** para tu tailnet, un grabador multiplataforma (**Flash Imager 1.2.1** para Linux y Windows) y una **Agent Skill 1.3.0** sin interfaz gráfica (Node.js 22+, cero Electron/Python). Rescatar es una misión, no todo el producto.
 
-**Tu equipo → Flash Imager 1.2.0 / Agent Skill 1.3.0 → USB live (x86-64) + nodos ESP32 IoT → Tu propio Tailscale / Headscale.**
+**Tu equipo → Flash Imager 1.2.1 / Agent Skill 1.3.0 → USB live (x86-64) + nodos ESP32 IoT → Tu propio Tailscale / Headscale.**
 
 El USB live usa una **capa de escritura en RAM sobre una imagen de solo lectura**; no copia todo el USB a RAM ni ejecuta IA en firmware. Ningún disco interno se monta ni se altera automáticamente al arrancar. Guarda resultados útiles en almacenamiento elegido: la RAM es temporal, mientras que las escrituras deliberadas o las instantáneas cifradas verificadas (`Persistir y apagar`) sobreviven a reinicios. La IA en nube requiere Internet y tu propia cuenta; las herramientas Linux tradicionales funcionan sin conexión. [Explora veinte misiones para Linux y Windows](docs/PLATFORM.es.md).
 
@@ -19,15 +19,15 @@ Sin cuenta de LA AGUJA, relay propietario ni terminal alojado. Las licencias y c
 
 ## Mira el producto real
 
-> **[Ver vídeos guiados interactivos (Flash Imager 1.2.0 + Rescue Disk 1.1.2) en aguja.transcendenceia.net/es#demos →](https://aguja.transcendenceia.net/es#demos)**
+> **[Ver vídeos guiados interactivos (Flash Imager 1.2.1 + Rescue Disk 1.1.2) en aguja.transcendenceia.net/es#demos →](https://aguja.transcendenceia.net/es#demos)**
 
-![Asistente USB Rescue de Flash Imager 1.2.0 en español](server/public/docs-images/120/imager-120-usb.png)
+![Asistente USB Rescue de Flash Imager 1.2.1 en español](server/public/docs-images/120/imager-120-usb.png)
 
-*Captura real de Flash Imager 1.2.0 en Linux (interfaz internacional en inglés): asistente USB Rescue de 8 pasos con catálogo firmado Ed25519 (Rescue Disk 1.1.2) y selector paralelo `IoT · MCU`.*
+*Captura real de Flash Imager 1.2.1 en Linux (interfaz internacional en inglés): asistente USB Rescue de 8 pasos con catálogo firmado Ed25519 (Rescue Disk 1.1.2) y selector paralelo `IoT · MCU`.*
 
-![Modo IoT MCU de Flash Imager 1.2.0 con 11 placas ESP32](server/public/docs-images/120/imager-120-iot-boards.png)
+![Modo IoT MCU de Flash Imager 1.2.1 con 11 placas ESP32](server/public/docs-images/120/imager-120-iot-boards.png)
 
-*Modo `IoT · MCU` real de Flash Imager 1.2.0: 11 perfiles de la familia ESP32, 6 firmwares `v1.4.0` integrados, autodetección del chip por USB, SoftAP desactivado por defecto, NVS v2 en JS puro y borrado en 1 clic.*
+*Modo `IoT · MCU` real de Flash Imager 1.2.1: 11 perfiles de la familia ESP32, 6 firmwares `v1.4.0` integrados, autodetección del chip por USB, SoftAP desactivado por defecto, NVS v2 en JS puro y borrado en 1 clic.*
 
 ![Cockpit gráfico TranscendenceIA de Rescue Disk 1.1.2 con Agujita](server/public/docs-images/120/rescue-112-cockpit.png)
 
@@ -38,7 +38,7 @@ Sin cuenta de LA AGUJA, relay propietario ni terminal alojado. Las licencias y c
 ## Versiones actuales de un vistazo
 
 - **Rescue Disk `1.1.2` ([notas de versión](docs/RELEASE-1.1.2.md)):** Cockpit gráfico TranscendenceIA orientado a tareas con Agujita; desbloqueo LUKS enmascarado antes de SSH y cockpit; arranque seguro en VM con disco fijo; estados separados de conexión e identidad cifrada guardada en Tailscale/Headscale; navegador Chromium y Thunar directos; persistencia global cifrada con `Persistir y apagar` / `Persistir y reiniciar`; `aguja hardware --json`, `aguja plan --json`, `aguja storage status --json`; generaciones persistentes de sistema/arneses/Rescue (`aguja update menu` / `rollback`); y virtualización nativa QEMU/KVM + OVMF/SeaBIOS.
-- **Flash Imager `1.2.0` ([notas de versión](docs/RELEASE-IMAGER-1.2.0.md)):** Preparador Linux y Windows que combina el **asistente USB Rescue de 8 pasos** (`01 Imagen` a `08 Crear disco`, incluyendo `06 NAS y cloud`, `07 Discos cifrados`, perfiles `.aguja` reutilizables y edición de `CFG` sin regrabar) con el **asistente paralelo `IoT · MCU` de 4 pasos** para **11 placas de la familia ESP32** (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`), **6 firmwares `v1.4.0` precompilados**, autodetección del chip por USB, generador NVS v2 de 48 KiB en JS puro, verificación serie de arranque, borrado en 1 clic y flasheo sin Python en Windows mediante `esptool.exe` integrado.
+- **Flash Imager `1.2.0` ([notas de versión](docs/RELEASE-IMAGER-1.2.1.md)):** Preparador Linux y Windows que combina el **asistente USB Rescue de 8 pasos** (`01 Imagen` a `08 Crear disco`, incluyendo `06 NAS y cloud`, `07 Discos cifrados`, perfiles `.aguja` reutilizables y edición de `CFG` sin regrabar) con el **asistente paralelo `IoT · MCU` de 4 pasos** para **11 placas de la familia ESP32** (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`), **6 firmwares `v1.4.0` precompilados**, autodetección del chip por USB, generador NVS v2 de 48 KiB en JS puro, verificación serie de arranque, borrado en 1 clic y flasheo sin Python en Windows mediante `esptool.exe` integrado.
 - **LA AGUJA IoT `v1.4.0` ([arquitectura y API](docs/IOT.es.md) · [módulo](iot/README.es.md)):** Firmware ESP32 nativo de tailnet que se une a tu Tailscale o Headscale propio por WireGuard/DERP con exit node, subnet router dinámico, DNS relay UDP, multi-Wi-Fi priorizado (SoftAP apagado por defecto), API REST JSON, Web UI oscura, CLI remota (`iot/cli/aguja-iot.py`), control de hardware (antena RF, GPIO, PWM, ADC, I2C, UART, SPI) y OTA dual-slot con rollback automático.
 - **Flash Imager Agent Skill `1.3.0` ([notas de versión](docs/RELEASE-SKILL-1.3.0.md) · [arneses](skills/flash-imager/references/harnesses.md)):** Paquete portátil Agent Skills (`Node.js 22+`, sin Electron ni Python) para Codex, Claude Code, OpenCode, Gemini CLI, Cursor y OpenClaw que prepara imágenes `.img` privadas (`imager-profile-v2`) o particiones NVS v2 de 48 KiB para ESP32 (`iot-boards`, `iot-nvs`). Se detiene en archivos verificados y nunca escribe USBs físicos ni puertos serie automáticamente. ([ZIP](https://github.com/Transcendenceia/La-Aguja/releases/download/flash-imager-skill-v1.3.0/aguja-flash-imager-skill-1.3.0.zip) · [tar.gz](https://github.com/Transcendenceia/La-Aguja/releases/download/flash-imager-skill-v1.3.0/aguja-flash-imager-skill-1.3.0.tar.gz) · [SHA-256](https://github.com/Transcendenceia/La-Aguja/releases/download/flash-imager-skill-v1.3.0/SHA256SUMS-flash-imager-skill-1.3.0))
 
@@ -60,7 +60,7 @@ Son **ideas de trabajo y plantillas de prompts**, no testimonios ni casos de éx
 
 ## Primeros pasos
 
-1. **Prepara desde un PC Windows o Linux operativo.** [Descarga Flash Imager 1.2.0](https://github.com/Transcendenceia/La-Aguja/releases/tag/v1.2.0) (prepara tanto USB Rescue Disk como nodos ESP32 IoT).
+1. **Prepara desde un PC Windows o Linux operativo.** [Descarga Flash Imager 1.2.1](https://github.com/Transcendenceia/La-Aguja/releases/tag/v1.2.1) (prepara tanto USB Rescue Disk como nodos ESP32 IoT).
 2. **Vía A (USB Rescue Disk):** recorre los **8 pasos USB** (`01 Imagen` -> `02 Conectividad` -> `03 Acceso` -> `04 Herramientas IA` -> `05 Red privada` -> `06 NAS y cloud` -> `07 Discos cifrados` -> `08 Crear disco`), protege secretos con **Desbloquear al arrancar**, confirma modelo/serie/capacidad exactos del USB y espera la verificación completa SHA-256 de lectura.
 3. **Vía B (nodo ESP32 IoT):** cambia el selector lateral a **`IoT · MCU`**, pulsa **Detectar placa** con tu ESP32 conectada, añade 1–8 redes Wi-Fi (SoftAP sigue desactivado por defecto), introduce tus datos de Tailscale/Headscale y graba con verificación serie en vivo.
 4. **Arranca e inspecciona tu USB:**
@@ -122,7 +122,7 @@ Web y guías interactivas de 26 capítulos: [English](https://aguja.transcendenc
 
 [Construcción y pruebas](docs/DEVELOPMENT.es.md) · [Implementación Imager](desktop/README.es.md) · [Contribuir](CONTRIBUTING.es.md) · [Seguridad](SECURITY.es.md) · [Publicación](docs/PUBLISHING.md)
 
-Los informes de validación se publican por versión ([Rescue 1.1.2](docs/RELEASE-1.1.2.md), [Imager 1.2.0](docs/RELEASE-IMAGER-1.2.0.md), [Skill 1.3.0](docs/RELEASE-SKILL-1.3.0.md)). No se reclama cadena Secure Boot firmada universal ni certificado Windows Authenticode; la compilación Windows tampoco incluye respaldo automático completo del USB antes de grabar.
+Los informes de validación se publican por versión ([Rescue 1.1.2](docs/RELEASE-1.1.2.md), [Imager 1.2.1](docs/RELEASE-IMAGER-1.2.1.md), [Skill 1.3.0](docs/RELEASE-SKILL-1.3.0.md)). No se reclama cadena Secure Boot firmada universal ni certificado Windows Authenticode; la compilación Windows tampoco incluye respaldo automático completo del USB antes de grabar.
 
 ## Código abierto, con nombre y rostro
 

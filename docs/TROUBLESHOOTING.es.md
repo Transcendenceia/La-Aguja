@@ -1,10 +1,10 @@
-# Solución de problemas · LA AGUJA (Rescue 1.1.2 · Imager 1.2.0 · IoT ESP32 v1.4.0)
+# Solución de problemas · LA AGUJA (Rescue 1.1.2 · Imager 1.2.1 · IoT ESP32 v1.4.0)
 
 [English](TROUBLESHOOTING.md) · [Primeros pasos](GETTING-STARTED.es.md) · [IoT ESP32](IOT.es.md) · [Galería](SCREENSHOTS.es.md)
 
-Identifica la capa que falla antes de cambiar nada. Registra la versión exacta (`Rescue 1.1.2`, `Flash Imager 1.2.0`, `IoT v1.4.0` o `Agent Skill 1.3.0`), sistema operativo, acción realizada y error depurado. Un `aguja doctor` correcto no demuestra salud del disco, recuperación lograda ni autenticación con proveedores externos.
+Identifica la capa que falla antes de cambiar nada. Registra la versión exacta (`Rescue 1.1.2`, `Flash Imager 1.2.1`, `IoT v1.4.0` o `Agent Skill 1.3.0`), sistema operativo, acción realizada y error depurado. Un `aguja doctor` correcto no demuestra salud del disco, recuperación lograda ni autenticación con proveedores externos.
 
-## Rescue Disk USB y Flash Imager 1.2.0
+## Rescue Disk USB y Flash Imager 1.2.1
 
 | Síntoma | Primera comprobación | Siguiente acción |
 | --- | --- | --- |
@@ -43,6 +43,6 @@ Los perfiles cifrados fuerzan `persistent_home=no` al arrancar. Configuraciones 
 
 ## Comunica un problema reproducible
 
-Abre una incidencia en [GitHub Issues](https://github.com/Transcendenceia/La-Aguja/issues) indicando versiones exactas (`Rescue 1.1.2`, `Imager 1.2.0`, `IoT v1.4.0`, `Skill 1.3.0`), sistema operativo, resultado esperado y observado, pasos mínimos y si ocurrió en hardware físico o VM. Adjunta solo diagnóstico depurado; nunca subas imágenes privadas, perfiles `.aguja`, tokens, contraseñas, claves de recuperación ni datos personales.
+Abre una incidencia en [GitHub Issues](https://github.com/Transcendenceia/La-Aguja/issues) indicando versiones exactas (`Rescue 1.1.2`, `Imager 1.2.1`, `IoT v1.4.0`, `Skill 1.3.0`), sistema operativo, resultado esperado y observado, pasos mínimos y si ocurrió en hardware físico o VM. Adjunta solo diagnóstico depurado; nunca subas imágenes privadas, perfiles `.aguja`, tokens, contraseñas, claves de recuperación ni datos personales.
 
-[Referencia USB](USB.md) · [Notas Rescue 1.1.2](RELEASE-1.1.2.md) · [Notas Imager 1.2.0](RELEASE-IMAGER-1.2.0.md) · [Procedimientos](SHOWCASE.es.md)
+[Referencia USB](USB.md) · [Notas Rescue 1.1.2](RELEASE-1.1.2.md) · [Notas Imager 1.2.1](RELEASE-IMAGER-1.2.1.md) · [Procedimientos](SHOWCASE.es.md)

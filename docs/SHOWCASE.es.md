@@ -133,7 +133,7 @@ Estas son **propuestas prácticas y prompts adaptables**, no intervenciones ejec
 
 **Prompt**
 
-> Prepara un nodo ESP32-S3 o ESP32-C6 autorizado con Flash Imager 1.2.0 (modo `IoT · MCU`) usando mis redes Wi-Fi (SoftAP desactivado por defecto) y mi pre-auth key de Headscale/Tailscale. Una vez en línea y aprobado en mi servidor, verifica conectividad con `aguja-iot.py`, ejecuta un sondeo TCP y resolución DNS no destructivos en la subred autorizada y entrega un informe depurado.
+> Prepara un nodo ESP32-S3 o ESP32-C6 autorizado con Flash Imager 1.2.1 (modo `IoT · MCU`) usando mis redes Wi-Fi (SoftAP desactivado por defecto) y mi pre-auth key de Headscale/Tailscale. Una vez en línea y aprobado en mi servidor, verifica conectividad con `aguja-iot.py`, ejecuta un sondeo TCP y resolución DNS no destructivos en la subred autorizada y entrega un informe depurado.
 
 **Herramientas:** Flash Imager `1.2.0` (`IoT · MCU`), firmware ESP32 `v1.4.0` integrado, `iot/cli/aguja-iot.py` y tu propio plano de control Tailscale/Headscale.
 

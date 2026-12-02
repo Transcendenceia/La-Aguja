@@ -37,11 +37,11 @@ Controleer x86-64, USB-boot en firmware. BIOS/UEFI zijn voorzien; ARM, alle wifi
 
 [↗](https://aguja.transcendenceia.net/nl/docs#preparacion)
 
-## Flash Imager 1.2.0: downloads, USB-profielen, ESP32 IoT en Agent Skill 1.3.0
+## Flash Imager 1.2.1: downloads, USB-profielen, ESP32 IoT en Agent Skill 1.3.0
 
-Download de Windows EXE of Linux AppImage, DEB of draagbaar archief uit release v1.2.0. Start als gewone gebruiker; alleen fysiek USB-schrijven vraagt UAC/Polkit. Windows bevat zelfstandige esptool.exe zonder Python.
+Download de Windows EXE of Linux AppImage, DEB of draagbaar archief uit release v1.2.1. Start als gewone gebruiker; alleen fysiek USB-schrijven vraagt UAC/Polkit. Windows bevat zelfstandige esptool.exe zonder Python.
 
-In USB-modus beheert Profielen/USB versleutelde .aguja-sjablonen (imager-profile-v2) en bewerkt CFG zonder DATA te wissen. In IoT · MCU-modus herkent Flash Imager 1.2.0 ESP32-chips via USB, bundelt 6 v1.4.0-firmwares voor 11 boards, bouwt 48 KiB NVS v2 in pure JS (SoftAP standaard uit), verifieert seriële opstart en wist flash met 1 klik.
+In USB-modus beheert Profielen/USB versleutelde .aguja-sjablonen (imager-profile-v2) en bewerkt CFG zonder DATA te wissen. In IoT · MCU-modus herkent Flash Imager 1.2.1 ESP32-chips via USB, bundelt 6 v1.4.0-firmwares voor 11 boards, bouwt 48 KiB NVS v2 in pure JS (SoftAP standaard uit), verifieert seriële opstart en wist flash met 1 klik.
 
 Voor headless automatisering zonder Electron biedt Agent Skill 1.3.0 dezelfde .img-engine en ESP32 NVS v2-generator (iot-boards, iot-nvs) onder Node 22+, zonder automatisch te flashen. Imager-updates controleren de gesigneerde catalogus op verzoek.
 
@@ -220,9 +220,9 @@ Vat observaties, wijzigingen en controles samen. Sluit sessies, rond writes af, 
 
 [↗](https://aguja.transcendenceia.net/nl/docs#terminar)
 
-## Validatie van Rescue 1.1.2, Imager 1.2.0 en IoT ESP32
+## Validatie van Rescue 1.1.2, Imager 1.2.1 en IoT ESP32
 
-De validatiedocumentatie dekt Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, persistente generaties, rollback en tailnet-identiteit), Flash Imager 1.2.0 op Linux en Windows (USB-profielen, CFG-bewerking en echte ESP32-C6 + ESP32-S3-WROOM-1 N16R8-flash zonder Python op Windows) en Agent Skill 1.3.0.
+De validatiedocumentatie dekt Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, persistente generaties, rollback en tailnet-identiteit), Flash Imager 1.2.1 op Linux en Windows (USB-profielen, CFG-bewerking en echte ESP32-C6 + ESP32-S3-WROOM-1 N16R8-flash zonder Python op Windows) en Agent Skill 1.3.0.
 
 Schermafbeeldingen behouden historische versies en synthetische testdata. Fysieke IoT-tests dekken XIAO ESP32-C6 en ESP32-S3-WROOM-1 N16R8; overige ESP32-varianten bevatten gecompileerde v1.4.0-firmwares. Geen universele hardware-, Secure Boot- of providergarantie.
 

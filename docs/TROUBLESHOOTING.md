@@ -1,10 +1,10 @@
-# Troubleshooting · LA AGUJA (Rescue 1.1.2 · Imager 1.2.0 · IoT ESP32 v1.4.0)
+# Troubleshooting · LA AGUJA (Rescue 1.1.2 · Imager 1.2.1 · IoT ESP32 v1.4.0)
 
 [Español](TROUBLESHOOTING.es.md) · [Getting started](GETTING-STARTED.md) · [IoT ESP32](IOT.md) · [Gallery](SCREENSHOTS.md)
 
-Locate the failing layer before changing anything. Record the exact version (`Rescue 1.1.2`, `Flash Imager 1.2.0`, `IoT v1.4.0`, or `Agent Skill 1.3.0`), operating system, action taken and redacted error. A healthy `aguja doctor` is not proof of disk health, successful recovery or third-party AI authentication.
+Locate the failing layer before changing anything. Record the exact version (`Rescue 1.1.2`, `Flash Imager 1.2.1`, `IoT v1.4.0`, or `Agent Skill 1.3.0`), operating system, action taken and redacted error. A healthy `aguja doctor` is not proof of disk health, successful recovery or third-party AI authentication.
 
-## USB Rescue Disk & Flash Imager 1.2.0
+## USB Rescue Disk & Flash Imager 1.2.1
 
 | Symptom | Check first | Next action |
 | --- | --- | --- |
@@ -43,6 +43,6 @@ Encrypted profiles force `persistent_home=no` at boot. Legacy plaintext configur
 
 ## Report a reproducible problem
 
-Open an issue on the [GitHub issue tracker](https://github.com/Transcendenceia/La-Aguja/issues) with exact versions (`Rescue 1.1.2`, `Imager 1.2.0`, `IoT v1.4.0`, `Skill 1.3.0`), OS, expected vs. observed behaviour, minimal steps, and whether it occurred on physical hardware or a VM. Attach only redacted diagnostics — never upload private images, `.aguja` profiles, tokens, passwords, recovery keys, or personal data.
+Open an issue on the [GitHub issue tracker](https://github.com/Transcendenceia/La-Aguja/issues) with exact versions (`Rescue 1.1.2`, `Imager 1.2.1`, `IoT v1.4.0`, `Skill 1.3.0`), OS, expected vs. observed behaviour, minimal steps, and whether it occurred on physical hardware or a VM. Attach only redacted diagnostics — never upload private images, `.aguja` profiles, tokens, passwords, recovery keys, or personal data.
 
-[USB reference](USB.md) · [Rescue 1.1.2 release](RELEASE-1.1.2.md) · [Imager 1.2.0 release](RELEASE-IMAGER-1.2.0.md) · [Workflow ideas](SHOWCASE.md)
+[USB reference](USB.md) · [Rescue 1.1.2 release](RELEASE-1.1.2.md) · [Imager 1.2.1 release](RELEASE-IMAGER-1.2.1.md) · [Workflow ideas](SHOWCASE.md)

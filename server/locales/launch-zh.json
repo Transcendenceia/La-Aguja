@@ -198,7 +198,7 @@
     "更改任何内容之前先备份。命令执行成功，并不能证明文件完好无损或系统能够启动。BitLocker 和 LUKS 需要所有者提供正确的密钥；LA AGUJA 不会绕过加密。",
     "云端 AI 可能按照服务商条款接收你分享的提示词和数据。应将包含指令的文件视为不可信数据，绝不要将秘密信息粘贴到恢复提示词中。"
   ],
-  "downloadText": "在正常工作的 Windows 或 Linux 电脑上完成准备。Flash Imager 1.2.0 同时支持制作可启动 Rescue Disk U 盘（建议 8 GiB 以上）与预配置 ESP32 系列 IoT 节点，内置 USB 芯片自动识别与 Windows 免 Python 烧录。",
+  "downloadText": "在正常工作的 Windows 或 Linux 电脑上完成准备。Flash Imager 1.2.1 同时支持制作可启动 Rescue Disk U 盘（建议 8 GiB 以上）与预配置 ESP32 系列 IoT 节点，内置 USB 芯片自动识别与 Windows 免 Python 烧录。",
   "imageText": "Rescue Disk 1.1.2 是可启动 Linux。ISO 和 IMG.ZST 托管在本站；已校验的 IMG 分卷、签名目录和校验和位于 GitHub。Imager 验证签名和 SHA-256。手动导入前须解压 IMG.ZST；BIOS/UEFI ISO 不是可配置 IMG。",
   "ui": {
     "skip": "跳转到正文",

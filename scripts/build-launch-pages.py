@@ -49,7 +49,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Headless automation for AI agents','Open Agent Skills package (Node 22+, no Electron) so Codex, Claude Code, OpenCode, Gemini CLI, Cursor or OpenClaw prepare .img or 48 KiB ESP32 NVS binaries.','Get Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. Your workstation','Flash Imager 1.2.0 or Agent Skill 1.3.0 prepares verified media locally.'),
+   ('1. Your workstation','Flash Imager '+IMAGER_VERSION+' or Agent Skill 1.3.0 prepares verified media locally.'),
    ('2. Bootable USB (x86-64)','Boots independent Linux + AI tools directly on target hardware.'),
    ('3. ESP32 IoT node','Plugs into any USB power + Wi-Fi to bridge local networks remotely.'),
    ('4. Your Tailscale / Headscale','Direct private coordination under your own policies—zero LA AGUJA relay.'),
@@ -65,7 +65,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Automatización headless para agentes','Paquete abierto Agent Skills (Node 22+, sin Electron) para que Codex, Claude Code, OpenCode, Gemini CLI, Cursor u OpenClaw preparen imágenes .img o NVS v2 de 48 KiB.','Descargar Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. Tu equipo','Flash Imager 1.2.0 o Agent Skill 1.3.0 preparan medios verificados en local.'),
+   ('1. Tu equipo','Flash Imager '+IMAGER_VERSION+' o Agent Skill 1.3.0 preparan medios verificados en local.'),
    ('2. USB live (x86-64)','Arranca Linux independiente con agentes IA directo sobre el hardware.'),
    ('3. Nodo ESP32 IoT','Se conecta por Wi-Fi donde lo enchufes y abre puente a tu red privada.'),
    ('4. Tu Tailscale / Headscale','Control y tráfico bajo tus propias políticas, sin cuentas ni relay de LA AGUJA.'),
@@ -81,7 +81,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Préparation headless pour agents','Paquet Agent Skills (Node 22+, sans Electron) pour préparer des images .img ou des partitions NVS v2 48 Kio ESP32 depuis votre agent IA.','Télécharger Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. Votre poste','Flash Imager 1.2.0 ou Agent Skill 1.3.0 prépare vos médias en local.'),
+   ('1. Votre poste','Flash Imager '+IMAGER_VERSION+' ou Agent Skill 1.3.0 prépare vos médias en local.'),
    ('2. Clé USB live (x86-64)','Démarre un Linux indépendant et ses agents IA sur le matériel cible.'),
    ('3. Nœud ESP32 IoT','Se branche sur alimentation USB + Wi-Fi pour relier le réseau local.'),
    ('4. Votre Tailscale / Headscale','Accès privé selon vos propres règles, sans compte ni relais LA AGUJA.'),
@@ -97,7 +97,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Headless-Automatisierung für Agenten','Offenes Agent-Skills-Paket (Node 22+, ohne Electron) für personalisierte .img-Dateien und 48-KiB-ESP32-NVS-Partitionen.','Agent Skill laden','#agent-skill'),
   ],
   'topology':[
-   ('1. Dein Arbeitsrechner','Flash Imager 1.2.0 oder Agent Skill 1.3.0 bereitet Medien lokal vor.'),
+   ('1. Dein Arbeitsrechner','Flash Imager '+IMAGER_VERSION+' oder Agent Skill 1.3.0 bereitet Medien lokal vor.'),
    ('2. Live-USB (x86-64)','Startet unabhängiges Linux mit KI-Agenten direkt auf der Hardware.'),
    ('3. ESP32-IoT-Knoten','Verbindet sich per WLAN und stellt einen Fernzugang im Zielnetz bereit.'),
    ('4. Dein Tailscale / Headscale','Direkte private Steuerung nach eigenen Regeln — ohne LA-AGUJA-Relay.'),
@@ -113,7 +113,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Automatização headless para agentes','Pacote aberto Agent Skills (Node 22+, sem Electron) para preparar imagens .img ou partições NVS v2 de 48 KiB para ESP32.','Descarregar Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. O teu computador','Flash Imager 1.2.0 ou Agent Skill 1.3.0 prepara ficheiros verificados localmente.'),
+   ('1. O teu computador','Flash Imager '+IMAGER_VERSION+' ou Agent Skill 1.3.0 prepara ficheiros verificados localmente.'),
    ('2. USB live (x86-64)','Inicia Linux independente com agentes IA diretamente no hardware.'),
    ('3. Nó ESP32 IoT','Liga-se por Wi-Fi onde for conectado e cria ponte para a tua rede privada.'),
    ('4. O teu Tailscale / Headscale','Coordenação privada sob as tuas políticas, sem contas nem relay LA AGUJA.'),
@@ -129,7 +129,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Automazione headless per agenti','Pacchetto aperto Agent Skills (Node 22+, senza Electron) per creare immagini .img o partizioni NVS v2 da 48 KiB per ESP32.','Scarica Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. La tua postazione','Flash Imager 1.2.0 o Agent Skill 1.3.0 prepara i file verificati in locale.'),
+   ('1. La tua postazione','Flash Imager '+IMAGER_VERSION+' o Agent Skill 1.3.0 prepara i file verificati in locale.'),
    ('2. USB live (x86-64)','Avvia Linux indipendente con agenti IA direttamente sull’hardware.'),
    ('3. Nodo ESP32 IoT','Si collega al Wi-Fi dove lo alimenti e apre un ponte verso la tua rete.'),
    ('4. Il tuo Tailscale / Headscale','Accesso privato secondo le tue regole, senza account né relay LA AGUJA.'),
@@ -145,7 +145,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'Headless voorbereiding voor agents','Open Agent Skills-pakket (Node 22+, zonder Electron) om .img-bestanden of 48 KiB ESP32 NVS-partities voor te bereiden.','Download Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. Je werkstation','Flash Imager 1.2.0 of Agent Skill 1.3.0 bereidt bestanden lokaal voor.'),
+   ('1. Je werkstation','Flash Imager '+IMAGER_VERSION+' of Agent Skill 1.3.0 bereidt bestanden lokaal voor.'),
    ('2. Live USB (x86-64)','Start onafhankelijke Linux met AI-agents rechtstreeks op de hardware.'),
    ('3. ESP32 IoT-node','Verbindt via wifi op locatie en overbrugt het lokale netwerk privé.'),
    ('4. Je eigen Tailscale / Headscale','Directe toegang onder jouw beleid — zonder LA AGUJA-relay of account.'),
@@ -161,7 +161,7 @@ DECK={
    ('agent','Agent Skill · '+SKILL_VERSION,'AI 代理无界面自动化','开放 Agent Skills 格式（Node 22+，无需 Electron），让代理直接生成个性化 .img 或 48 KiB ESP32 NVS 分区文件。','获取 Agent Skill','#agent-skill'),
   ],
   'topology':[
-   ('1. 你的工作机','Flash Imager 1.2.0 或 Agent Skill 1.3.0 在本地准备并校验文件。'),
+   ('1. 你的工作机','Flash Imager '+IMAGER_VERSION+' 或 Agent Skill 1.3.0 在本地准备并校验文件。'),
    ('2. Live USB (x86-64)','直接从目标硬件启动独立 Linux 与 AI 代理工具。'),
    ('3. ESP32 IoT 节点','通电连入 Wi-Fi 即成为你私有网络中的远程边缘节点。'),
    ('4. 你的 Tailscale / Headscale','完全遵循你自己的访问策略，无 LA AGUJA 账户与中继。'),
@@ -170,21 +170,21 @@ DECK={
 }
 
 IOT_SECTION={
- 'en':{'title':'LA AGUJA IoT · ESP32 family','text':'Flash supported ESP32 microcontrollers directly from Flash Imager (Linux and Windows, zero Python on Windows) into remote Tailscale/Headscale proxy nodes controllable by AI agents.','cards':[('11 ESP32 boards · auto-detect','ESP32-C6, ESP32-S3 (Octal/Std), ESP32-C3, ESP32 and ESP32-S2 with real USB chip detection and 6 prebuilt v1.4.0 firmwares.'),('Multi-Wi-Fi · SoftAP off by default','Up to 8 prioritized Wi-Fi networks, pure-JS ESP-IDF NVS v2 injection, serial boot check and 1-click flash erase.'),('Tailnet proxy & agent REST CLI','Exit node, dynamic upstream subnet router, DNS relay, dual-OTA rollback and remote hardware control via aguja-iot.py.')],'download':'Download Flash Imager 1.2.0','docs':'IoT architecture & boards','skillDocs':'Agent Skill IoT reference'},
- 'es':{'title':'LA AGUJA IoT · Familia ESP32','text':'Flashea microcontroladores ESP32 compatibles desde Flash Imager (Linux y Windows, sin Python en Windows) para desplegar nodos proxy Tailscale/Headscale controlables por agentes IA.','cards':[('11 placas ESP32 · autodetección','ESP32-C6, ESP32-S3 (Octal/Std), ESP32-C3, ESP32 y ESP32-S2 con detección real del chip por USB y 6 firmwares v1.4.0 precompilados.'),('Multi-Wi-Fi · SoftAP desactivado','Hasta 8 redes Wi-Fi con prioridad, generador NVS v2 en JS puro, verificación serie al arrancar y borrado de flash en 1 clic.'),('Proxy tailnet y CLI para agentes','Exit node, subnet router dinámico, DNS relay, doble partición OTA y control remoto de hardware con aguja-iot.py.')],'download':'Descargar Flash Imager 1.2.0','docs':'Arquitectura IoT y placas','skillDocs':'Referencia IoT de la Agent Skill'},
- 'fr':{'title':'LA AGUJA IoT · Famille ESP32','text':'Flashez des microcontrôleurs ESP32 depuis Flash Imager (Linux et Windows, sans Python sous Windows) en nœuds proxy Tailscale/Headscale contrôlables par vos agents IA.','cards':[('11 cartes ESP32 · détection auto','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 et ESP32-S2 avec détection USB réelle de la puce et 6 firmwares v1.4.0 précompilés.'),('Multi-Wi-Fi · SoftAP désactivé','Jusqu’à 8 réseaux Wi-Fi prioritaires, génération NVS v2 en JS pur, vérification série au démarrage et effacement flash en 1 clic.'),('Proxy tailnet et CLI agent','Exit node, routeur de sous-réseau dynamique, relais DNS, double OTA et contrôle matériel distant via aguja-iot.py.')],'download':'Télécharger Flash Imager 1.2.0','docs':'Architecture IoT et cartes','skillDocs':'Référence IoT Agent Skill'},
- 'de':{'title':'LA AGUJA IoT · ESP32-Familie','text':'Flashe unterstützte ESP32-Mikrocontroller direkt mit Flash Imager (Linux und Windows, ohne Python unter Windows) zu Tailscale/Headscale-Proxy-Knoten für KI-Agenten.','cards':[('11 ESP32-Boards · Auto-Erkennung','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 und ESP32-S2 mit echter USB-Chip-Erkennung und 6 fertigen v1.4.0-Firmwares.'),('Multi-WLAN · SoftAP standardmäßig aus','Bis zu 8 priorisierte WLANs, reiner JS-NVS-v2-Generator, serielle Boot-Prüfung und Flash-Löschen per Klick.'),('Tailnet-Proxy & Agent-CLI','Exit-Node, dynamischer Subnetz-Router, DNS-Relay, Dual-OTA und Fernsteuerung per aguja-iot.py.')],'download':'Flash Imager 1.2.0 herunterladen','docs':'IoT-Architektur & Boards','skillDocs':'Agent-Skill IoT-Referenz'},
- 'pt':{'title':'LA AGUJA IoT · Família ESP32','text':'Grave microcontroladores ESP32 diretamente no Flash Imager (Linux e Windows, sem Python no Windows) como nós proxy Tailscale/Headscale controláveis por agentes IA.','cards':[('11 placas ESP32 · deteção automática','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 e ESP32-S2 com deteção real por USB e 6 firmwares v1.4.0 pré-compilados.'),('Multi-Wi-Fi · SoftAP desativado','Até 8 redes Wi-Fi prioritárias, gerador NVS v2 em JS puro, verificação série no arranque e limpeza de flash num clique.'),('Proxy tailnet e CLI para agentes','Exit node, subnet router dinâmico, DNS relay, duplo OTA e controlo remoto de hardware via aguja-iot.py.')],'download':'Descarregar Flash Imager 1.2.0','docs':'Arquitetura IoT e placas','skillDocs':'Referência IoT da Agent Skill'},
- 'it':{'title':'LA AGUJA IoT · Famiglia ESP32','text':'Scrivi il firmware su microcontrollori ESP32 direttamente da Flash Imager (Linux e Windows, senza Python su Windows) per creare nodi proxy Tailscale/Headscale controllabili da agenti IA.','cards':[('11 schede ESP32 · rilevamento auto','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 ed ESP32-S2 con rilevamento USB del chip e 6 firmware v1.4.0 precompilati.'),('Multi-Wi-Fi · SoftAP disattivato','Fino a 8 reti Wi-Fi in ordine di priorità, generatore NVS v2 in JS puro, verifica seriale all’avvio e cancellazione flash in 1 clic.'),('Proxy tailnet e CLI per agenti','Exit node, subnet router dinamico, DNS relay, doppio OTA e controllo remoto hardware con aguja-iot.py.')],'download':'Scarica Flash Imager 1.2.0','docs':'Architettura IoT e schede','skillDocs':'Riferimento IoT Agent Skill'},
- 'nl':{'title':'LA AGUJA IoT · ESP32-familie','text':'Flash ondersteunde ESP32-microcontrollers rechtstreeks met Flash Imager (Linux en Windows, zonder Python op Windows) naar Tailscale/Headscale-proxynodes voor AI-agents.','cards':[('11 ESP32-boards · auto-detectie','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 en ESP32-S2 met echte USB-chipherkenning en 6 voorgebouwde v1.4.0-firmwares.'),('Multi-Wi-Fi · SoftAP standaard uit','Tot 8 geprioriteerde wifi-netwerken, pure JS NVS v2-generator, seriële opstartcheck en flash wissen met 1 klik.'),('Tailnet-proxy en agent-CLI','Exit node, dynamische subnetrouter, DNS-relay, dubbele OTA en afstandsbediening via aguja-iot.py.')],'download':'Flash Imager 1.2.0 downloaden','docs':'IoT-architectuur & boards','skillDocs':'Agent Skill IoT-referentie'},
- 'zh':{'title':'LA AGUJA IoT · ESP32 系列','text':'直接使用 Flash Imager（Linux 与 Windows，Windows 无需 Python）烧录 ESP32 微控制器，将其变为可由 AI 代理控制的 Tailscale/Headscale 代理节点。','cards':[('11 款 ESP32 开发板 · 自动识别','支持 ESP32-C6、ESP32-S3、ESP32-C3、ESP32 与 ESP32-S2，支持真实 USB 芯片探测及 6 套预编译 v1.4.0 固件。'),('多 Wi-Fi · 默认关闭 SoftAP','最多 8 个按优先级排序的 Wi-Fi、纯 JS NVS v2 生成器、串口启动校验与一键清空闪存。'),('Tailnet 代理与代理 REST CLI','出口节点、动态上游子网路由、DNS 中继、双分区 OTA 回滚与 aguja-iot.py 远程硬件控制。')],'download':'下载 Flash Imager 1.2.0','docs':'IoT 架构与开发板','skillDocs':'Agent Skill IoT 参考'},
+ 'en':{'title':'LA AGUJA IoT · ESP32 family','text':'Flash supported ESP32 microcontrollers directly from Flash Imager (Linux and Windows, zero Python on Windows) into remote Tailscale/Headscale proxy nodes controllable by AI agents.','cards':[('11 ESP32 boards · auto-detect','ESP32-C6, ESP32-S3 (Octal/Std), ESP32-C3, ESP32 and ESP32-S2 with real USB chip detection and 6 prebuilt v1.4.0 firmwares.'),('Multi-Wi-Fi · SoftAP off by default','Up to 8 prioritized Wi-Fi networks, pure-JS ESP-IDF NVS v2 injection, serial boot check and 1-click flash erase.'),('Tailnet proxy & agent REST CLI','Exit node, dynamic upstream subnet router, DNS relay, dual-OTA rollback and remote hardware control via aguja-iot.py.')],'download':'Download Flash Imager '+IMAGER_VERSION+'','docs':'IoT architecture & boards','skillDocs':'Agent Skill IoT reference'},
+ 'es':{'title':'LA AGUJA IoT · Familia ESP32','text':'Flashea microcontroladores ESP32 compatibles desde Flash Imager (Linux y Windows, sin Python en Windows) para desplegar nodos proxy Tailscale/Headscale controlables por agentes IA.','cards':[('11 placas ESP32 · autodetección','ESP32-C6, ESP32-S3 (Octal/Std), ESP32-C3, ESP32 y ESP32-S2 con detección real del chip por USB y 6 firmwares v1.4.0 precompilados.'),('Multi-Wi-Fi · SoftAP desactivado','Hasta 8 redes Wi-Fi con prioridad, generador NVS v2 en JS puro, verificación serie al arrancar y borrado de flash en 1 clic.'),('Proxy tailnet y CLI para agentes','Exit node, subnet router dinámico, DNS relay, doble partición OTA y control remoto de hardware con aguja-iot.py.')],'download':'Descargar Flash Imager '+IMAGER_VERSION+'','docs':'Arquitectura IoT y placas','skillDocs':'Referencia IoT de la Agent Skill'},
+ 'fr':{'title':'LA AGUJA IoT · Famille ESP32','text':'Flashez des microcontrôleurs ESP32 depuis Flash Imager (Linux et Windows, sans Python sous Windows) en nœuds proxy Tailscale/Headscale contrôlables par vos agents IA.','cards':[('11 cartes ESP32 · détection auto','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 et ESP32-S2 avec détection USB réelle de la puce et 6 firmwares v1.4.0 précompilés.'),('Multi-Wi-Fi · SoftAP désactivé','Jusqu’à 8 réseaux Wi-Fi prioritaires, génération NVS v2 en JS pur, vérification série au démarrage et effacement flash en 1 clic.'),('Proxy tailnet et CLI agent','Exit node, routeur de sous-réseau dynamique, relais DNS, double OTA et contrôle matériel distant via aguja-iot.py.')],'download':'Télécharger Flash Imager '+IMAGER_VERSION+'','docs':'Architecture IoT et cartes','skillDocs':'Référence IoT Agent Skill'},
+ 'de':{'title':'LA AGUJA IoT · ESP32-Familie','text':'Flashe unterstützte ESP32-Mikrocontroller direkt mit Flash Imager (Linux und Windows, ohne Python unter Windows) zu Tailscale/Headscale-Proxy-Knoten für KI-Agenten.','cards':[('11 ESP32-Boards · Auto-Erkennung','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 und ESP32-S2 mit echter USB-Chip-Erkennung und 6 fertigen v1.4.0-Firmwares.'),('Multi-WLAN · SoftAP standardmäßig aus','Bis zu 8 priorisierte WLANs, reiner JS-NVS-v2-Generator, serielle Boot-Prüfung und Flash-Löschen per Klick.'),('Tailnet-Proxy & Agent-CLI','Exit-Node, dynamischer Subnetz-Router, DNS-Relay, Dual-OTA und Fernsteuerung per aguja-iot.py.')],'download':'Flash Imager '+IMAGER_VERSION+' herunterladen','docs':'IoT-Architektur & Boards','skillDocs':'Agent-Skill IoT-Referenz'},
+ 'pt':{'title':'LA AGUJA IoT · Família ESP32','text':'Grave microcontroladores ESP32 diretamente no Flash Imager (Linux e Windows, sem Python no Windows) como nós proxy Tailscale/Headscale controláveis por agentes IA.','cards':[('11 placas ESP32 · deteção automática','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 e ESP32-S2 com deteção real por USB e 6 firmwares v1.4.0 pré-compilados.'),('Multi-Wi-Fi · SoftAP desativado','Até 8 redes Wi-Fi prioritárias, gerador NVS v2 em JS puro, verificação série no arranque e limpeza de flash num clique.'),('Proxy tailnet e CLI para agentes','Exit node, subnet router dinâmico, DNS relay, duplo OTA e controlo remoto de hardware via aguja-iot.py.')],'download':'Descarregar Flash Imager '+IMAGER_VERSION+'','docs':'Arquitetura IoT e placas','skillDocs':'Referência IoT da Agent Skill'},
+ 'it':{'title':'LA AGUJA IoT · Famiglia ESP32','text':'Scrivi il firmware su microcontrollori ESP32 direttamente da Flash Imager (Linux e Windows, senza Python su Windows) per creare nodi proxy Tailscale/Headscale controllabili da agenti IA.','cards':[('11 schede ESP32 · rilevamento auto','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 ed ESP32-S2 con rilevamento USB del chip e 6 firmware v1.4.0 precompilati.'),('Multi-Wi-Fi · SoftAP disattivato','Fino a 8 reti Wi-Fi in ordine di priorità, generatore NVS v2 in JS puro, verifica seriale all’avvio e cancellazione flash in 1 clic.'),('Proxy tailnet e CLI per agenti','Exit node, subnet router dinamico, DNS relay, doppio OTA e controllo remoto hardware con aguja-iot.py.')],'download':'Scarica Flash Imager '+IMAGER_VERSION+'','docs':'Architettura IoT e schede','skillDocs':'Riferimento IoT Agent Skill'},
+ 'nl':{'title':'LA AGUJA IoT · ESP32-familie','text':'Flash ondersteunde ESP32-microcontrollers rechtstreeks met Flash Imager (Linux en Windows, zonder Python op Windows) naar Tailscale/Headscale-proxynodes voor AI-agents.','cards':[('11 ESP32-boards · auto-detectie','ESP32-C6, ESP32-S3, ESP32-C3, ESP32 en ESP32-S2 met echte USB-chipherkenning en 6 voorgebouwde v1.4.0-firmwares.'),('Multi-Wi-Fi · SoftAP standaard uit','Tot 8 geprioriteerde wifi-netwerken, pure JS NVS v2-generator, seriële opstartcheck en flash wissen met 1 klik.'),('Tailnet-proxy en agent-CLI','Exit node, dynamische subnetrouter, DNS-relay, dubbele OTA en afstandsbediening via aguja-iot.py.')],'download':'Flash Imager '+IMAGER_VERSION+' downloaden','docs':'IoT-architectuur & boards','skillDocs':'Agent Skill IoT-referentie'},
+ 'zh':{'title':'LA AGUJA IoT · ESP32 系列','text':'直接使用 Flash Imager（Linux 与 Windows，Windows 无需 Python）烧录 ESP32 微控制器，将其变为可由 AI 代理控制的 Tailscale/Headscale 代理节点。','cards':[('11 款 ESP32 开发板 · 自动识别','支持 ESP32-C6、ESP32-S3、ESP32-C3、ESP32 与 ESP32-S2，支持真实 USB 芯片探测及 6 套预编译 v1.4.0 固件。'),('多 Wi-Fi · 默认关闭 SoftAP','最多 8 个按优先级排序的 Wi-Fi、纯 JS NVS v2 生成器、串口启动校验与一键清空闪存。'),('Tailnet 代理与代理 REST CLI','出口节点、动态上游子网路由、DNS 中继、双分区 OTA 回滚与 aguja-iot.py 远程硬件控制。')],'download':'下载 Flash Imager '+IMAGER_VERSION+'','docs':'IoT 架构与开发板','skillDocs':'Agent Skill IoT 参考'},
 }
 
 DEMOS={
  'en':{
   'title':'See LA AGUJA in action',
-  'lead':'Real screen recordings and unaltered captures from Flash Imager 1.2.0 (Linux) and Rescue Disk 1.1.2 booted live in a synthetic QA QEMU VM. Zero mock-ups, zero personal credentials.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Real screen recordings and unaltered captures from Flash Imager '+IMAGER_VERSION+' (Linux) and Rescue Disk 1.1.2 booted live in a synthetic QA QEMU VM. Zero mock-ups, zero personal credentials.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Full guided tour across the 8-step USB Rescue wizard (signed catalogue, multi-Wi-Fi, AI tools, Headscale/Tailscale, NAS/cloud, BitLocker/LUKS, encrypted disk) and the parallel 4-step IoT · MCU mode (11 ESP32 boards, SoftAP off by default, NVS v2 flash map).',
   'imagerMeta':'Real Electron 1.2.0 app · 1280×840 · synthetic QA data',
   'rescueTitle':'Rescue Disk 1.1.2 · Boot, Pixel Cockpit & Live Console',
@@ -194,8 +194,8 @@ DEMOS={
  },
  'es':{
   'title':'Mira LA AGUJA en acción',
-  'lead':'Grabaciones reales de pantalla y capturas sin retoques de Flash Imager 1.2.0 (Linux) y Rescue Disk 1.1.2 arrancado en vivo en una VM QA QEMU con datos sintéticos. Sin maquetas ni credenciales privadas.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Grabaciones reales de pantalla y capturas sin retoques de Flash Imager '+IMAGER_VERSION+' (Linux) y Rescue Disk 1.1.2 arrancado en vivo en una VM QA QEMU con datos sintéticos. Sin maquetas ni credenciales privadas.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Recorrido completo por los 8 pasos del modo USB Rescue (catálogo firmado, multi-Wi-Fi, herramientas IA, Headscale/Tailscale, NAS/cloud, BitLocker/LUKS y creación cifrada) y los 4 pasos del modo paralelo IoT · MCU (11 placas ESP32, SoftAP apagado y mapa Flash/NVS v2).',
   'imagerMeta':'App Electron 1.2.0 real · 1280×840 · datos sintéticos de QA',
   'rescueTitle':'Rescue Disk 1.1.2 · Arranque, Cockpit y Consola en vivo',
@@ -205,8 +205,8 @@ DEMOS={
  },
  'fr':{
   'title':'Voir LA AGUJA en action',
-  'lead':'Enregistrements d’écran réels et captures sans retouche de Flash Imager 1.2.0 (Linux) et Rescue Disk 1.1.2 démarré en direct dans une VM QA QEMU synthétique. Aucune maquette ni donnée personnelle.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Enregistrements d’écran réels et captures sans retouche de Flash Imager '+IMAGER_VERSION+' (Linux) et Rescue Disk 1.1.2 démarré en direct dans une VM QA QEMU synthétique. Aucune maquette ni donnée personnelle.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Parcours guidé des 8 étapes USB Rescue et du mode parallèle IoT · MCU en 4 étapes (11 cartes ESP32, SoftAP désactivé par défaut et carte Flash/NVS v2).',
   'imagerMeta':'Application Electron 1.2.0 réelle · 1280×840 · QA synthétique',
   'rescueTitle':'Rescue Disk 1.1.2 · Démarrage, Cockpit et Console',
@@ -216,8 +216,8 @@ DEMOS={
  },
  'de':{
   'title':'LA AGUJA in Aktion',
-  'lead':'Echte Bildschirmaufnahmen und unbearbeitete Screenshots aus Flash Imager 1.2.0 (Linux) und Rescue Disk 1.1.2 live in einer synthetischen QEMU-QA-VM. Keine Mock-ups, keine privaten Zugangsdaten.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Echte Bildschirmaufnahmen und unbearbeitete Screenshots aus Flash Imager '+IMAGER_VERSION+' (Linux) und Rescue Disk 1.1.2 live in einer synthetischen QEMU-QA-VM. Keine Mock-ups, keine privaten Zugangsdaten.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Geführter Rundgang durch den 8-stufigen USB-Assistenten und den parallelen 4-stufigen IoT-·-MCU-Modus (11 ESP32-Boards, SoftAP standardmäßig aus, Flash/NVS-v2-Tabelle).',
   'imagerMeta':'Echte Electron-1.2.0-App · 1280×840 · synthetische QA-Daten',
   'rescueTitle':'Rescue Disk 1.1.2 · Boot, Cockpit und Live-Konsole',
@@ -227,8 +227,8 @@ DEMOS={
  },
  'pt':{
   'title':'Vê LA AGUJA em ação',
-  'lead':'Gravações reais de ecrã e capturas sem retoques do Flash Imager 1.2.0 (Linux) e do Rescue Disk 1.1.2 arrancado ao vivo numa VM QA QEMU com dados sintéticos. Sem maquetas nem credenciais privadas.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Gravações reais de ecrã e capturas sem retoques do Flash Imager '+IMAGER_VERSION+' (Linux) e do Rescue Disk 1.1.2 arrancado ao vivo numa VM QA QEMU com dados sintéticos. Sem maquetas nem credenciais privadas.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Visita guiada pelos 8 passos do modo USB Rescue e pelos 4 passos paralelos IoT · MCU (11 placas ESP32, SoftAP desativado por defeito e mapa Flash/NVS v2).',
   'imagerMeta':'App Electron 1.2.0 real · 1280×840 · dados sintéticos de QA',
   'rescueTitle':'Rescue Disk 1.1.2 · Arranque, Cockpit e Consola ao vivo',
@@ -238,8 +238,8 @@ DEMOS={
  },
  'it':{
   'title':'Guarda LA AGUJA in azione',
-  'lead':'Registrazioni reali dello schermo e schermate autentiche di Flash Imager 1.2.0 (Linux) e Rescue Disk 1.1.2 avviato dal vivo in una VM QA QEMU sintetica. Nessun mock-up né credenziali private.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Registrazioni reali dello schermo e schermate autentiche di Flash Imager '+IMAGER_VERSION+' (Linux) e Rescue Disk 1.1.2 avviato dal vivo in una VM QA QEMU sintetica. Nessun mock-up né credenziali private.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Tour guidato negli 8 passaggi USB Rescue e nella modalità parallela IoT · MCU in 4 passaggi (11 schede ESP32, SoftAP disattivato di default e mappa Flash/NVS v2).',
   'imagerMeta':'App Electron 1.2.0 reale · 1280×840 · dati QA sintetici',
   'rescueTitle':'Rescue Disk 1.1.2 · Avvio, Cockpit e Console dal vivo',
@@ -249,8 +249,8 @@ DEMOS={
  },
  'nl':{
   'title':'Zie LA AGUJA in actie',
-  'lead':'Echte schermopnamen en onbewerkte screenshots van Flash Imager 1.2.0 (Linux) en Rescue Disk 1.1.2 live opgestart in een synthetische QEMU QA-VM. Geen mock-ups en geen privégegevens.',
-  'imagerTitle':'Flash Imager 1.2.0 · USB Rescue + IoT ESP32',
+  'lead':'Echte schermopnamen en onbewerkte screenshots van Flash Imager '+IMAGER_VERSION+' (Linux) en Rescue Disk 1.1.2 live opgestart in een synthetische QEMU QA-VM. Geen mock-ups en geen privégegevens.',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB Rescue + IoT ESP32',
   'imagerDesc':'Rondleiding door de 8 USB-stappen en de parallelle 4-staps IoT · MCU-modus (11 ESP32-boards, SoftAP standaard uit en Flash/NVS v2-tabel).',
   'imagerMeta':'Echte Electron 1.2.0-app · 1280×840 · synthetische QA-data',
   'rescueTitle':'Rescue Disk 1.1.2 · Start, Cockpit en Live-console',
@@ -260,8 +260,8 @@ DEMOS={
  },
  'zh':{
   'title':'直观体验 LA AGUJA 实机演示',
-  'lead':'来自 Flash Imager 1.2.0（Linux）与官方 Rescue Disk 1.1.2 在 QEMU QA 虚拟机中实时启动的未修饰录屏与界面截图。无概念效果图，无任何个人凭据。',
-  'imagerTitle':'Flash Imager 1.2.0 · USB 救援盘 + IoT ESP32',
+  'lead':'来自 Flash Imager '+IMAGER_VERSION+'（Linux）与官方 Rescue Disk 1.1.2 在 QEMU QA 虚拟机中实时启动的未修饰录屏与界面截图。无概念效果图，无任何个人凭据。',
+  'imagerTitle':'Flash Imager '+IMAGER_VERSION+' · USB 救援盘 + IoT ESP32',
   'imagerDesc':'完整演示 8 步 USB 救援盘向导与并行 4 步 IoT · MCU 模式（11 款 ESP32 开发板、默认关闭 SoftAP 与 Flash/NVS v2 分区表）。',
   'imagerMeta':'真实 Electron 1.2.0 应用 · 1280×840 · 模拟 QA 数据',
   'rescueTitle':'Rescue Disk 1.1.2 · 启动、图形驾驶舱与实时控制台',

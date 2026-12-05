@@ -4,7 +4,7 @@
 
 English is primary; Spanish is secondary. The website and 26-chapter operational guide support **eight languages**.
 
-**Current versions:** **Flash Imager 1.2.1** (Linux & Windows, USB + ESP32 IoT) · **Rescue Disk 1.1.2** (x86-64 live Linux + AI) · **LA AGUJA IoT v1.4.0** (11 ESP32-family boards) · **Agent Skill 1.3.0** (headless `.img` + ESP32 NVS v2).
+**Current versions:** **Flash Imager 1.3.0** (Linux & Windows, USB + ESP32 IoT) · **Rescue Disk 1.1.3** (x86-64 live Linux + AI) · **LA AGUJA IoT v1.4.0** (11 ESP32-family boards) · **Agent Skill 1.3.0** (headless `.img` + ESP32 NVS v2).
 
 **A portable operations command, not just a rescue disk:** boot any x86-64 PC from clean hardware ([twenty Linux and Windows missions](PLATFORM.md)), drop pocket ESP32 tailnet nodes into local networks ([LA AGUJA IoT](IOT.md)), or let AI agents prepare verified media ([Agent Skill 1.3.0](../skills/flash-imager/SKILL.md)). [Recovery workflows](SHOWCASE.md) remain a specialist reference, not the whole scope.
 
@@ -23,10 +23,10 @@ The interactive website guides cover 26 workflow stages with instant search, com
 
 ## Current releases & technical references
 
-- **Flash Imager 1.2.1:** [Overview](../desktop/README.md) · [Español](../desktop/README.es.md) · [Release notes](RELEASE-IMAGER-1.2.1.md)
+- **Flash Imager 1.3.0:** [Overview](../desktop/README.md) · [Español](../desktop/README.es.md) · [Release notes](RELEASE-IMAGER-1.3.0.md)
 - **LA AGUJA IoT (ESP32 v1.4.0):** [Overview](IOT.md) · [Español](IOT.es.md) · [Module](../iot/README.md) · [Board registry](../iot/boards.json) · [Imager IoT design](design/iot-imager-integration.md)
 - **Agent Skill 1.3.0:** [SKILL.md](../skills/flash-imager/SKILL.md) · [Interface](../skills/flash-imager/references/interface.md) · [IoT reference](../skills/flash-imager/references/iot.md) · [Harnesses](../skills/flash-imager/references/harnesses.md) · [Release notes](RELEASE-SKILL-1.3.0.md)
-- **Rescue Disk 1.1.2:** [Release notes](RELEASE-1.1.2.md) · [1.1.1](RELEASE-1.1.1.md) · [1.1.0](RELEASE-1.1.0.md) · [Live updates](../runtime/UPDATES.md) · [Disk recovery](DISK-RECOVERY.md) · [Profile compatibility](PROFILE-COMPATIBILITY.md)
+- **Rescue Disk 1.1.3:** [Release notes](RELEASE-1.1.3.md) · [1.1.1](RELEASE-1.1.1.md) · [1.1.0](RELEASE-1.1.0.md) · [Live updates](../runtime/UPDATES.md) · [Disk recovery](DISK-RECOVERY.md) · [Profile compatibility](PROFILE-COMPATIBILITY.md)
 - **Operations & build:** [Development](DEVELOPMENT.md) · [Publishing](PUBLISHING.md) · [Brand language](BRAND-LANGUAGE.md)
 - **Deep technical references (Spanish):** [USB](USB.md) · [Rescue](RESCUE.md) · [Installation](INSTALL.md) · [AI harnesses](HARNESSES.md) · [Activity](ACTIVITY.md)
 - **Historical release evidence:** [1.0.2](RELEASE-1.0.2.md) · [1.0.1](RELEASE-1.0.1.md) · [1.0.0](RELEASE-1.0.0.md) · [0.9.11](RELEASE-0.9.11.md) · [0.9.10](RELEASE-0.9.10.md) · [0.9.9](RELEASE-0.9.9.md)

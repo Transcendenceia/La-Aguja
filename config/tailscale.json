@@ -1,10 +1,10 @@
 {
-  "version": "1.102.5",
+  "version": "1.106.4",
   "architecture": "amd64",
-  "url": "https://pkgs.tailscale.com/stable/tailscale_1.102.5_amd64.tgz",
-  "sha256": "65e6d7f19ad7e1c87d20c2a21e92f38a96795cb897af54b04536590e1c148d12",
+  "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.4_amd64.tgz",
+  "sha256": "b2ed0c7b6109669d690ceef57e9112a0fc24f45c5cafacdc2ae999a91d1050f1",
   "binaries": {
-    "tailscale": "68319a525cbc2f786dff430ba0ae56a609218ed86dd163879df719809c381f36",
-    "tailscaled": "8bd285756b4c6a9f5534a37b6eff078bd4c8533bb7aea97178c50825f72da70f"
+    "tailscale": "b96607410afcb8e8d24d03ae98ab34202879955e5b6742f08db590d73d0a6f88",
+    "tailscaled": "cd3b87de81ef21bc312c0ea16339264593e1f6671df45ddd0e31b82d6c54d6b0"
   }
 }

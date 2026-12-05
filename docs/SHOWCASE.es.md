@@ -13,7 +13,7 @@ Estas son **propuestas prácticas y prompts adaptables**, no intervenciones ejec
 4. Pide al agente hechos observados, hipótesis, comandos propuestos y resultados comprobados por separado.
 5. Evita enviar archivos personales a IA. Proveedores requieren cuenta, red y cuota propias; un diagnóstico local puede hacerse sin nube.
 
-**En Rescue Disk `1.1.2`, Codex Seguro usa un sandbox `workspace-write` sin red con confirmación humana en cada herramienta o salida del sandbox ([política y alcance](HARNESSES.md#corrección-de-codex-seguro--2026-10-10)). La cuenta `aguja` conserva sudo/root fuera del sandbox.** Los prompts son instrucciones, no barreras de acceso. Sustituye nombres y rutas por identidades comprobadas antes de cualquier ejecución.
+**En Rescue Disk `1.1.3`, Codex Seguro usa un sandbox `workspace-write` sin red con confirmación humana en cada herramienta o salida del sandbox ([política y alcance](HARNESSES.md#corrección-de-codex-seguro--2026-10-10)). La cuenta `aguja` conserva sudo/root fuera del sandbox.** Los prompts son instrucciones, no barreras de acceso. Sustituye nombres y rutas por identidades comprobadas antes de cualquier ejecución.
 
 <a id="first-diagnosis"></a>
 
@@ -119,7 +119,7 @@ Estas son **propuestas prácticas y prompts adaptables**, no intervenciones ejec
 
 **Prompt**
 
-> Usa Flash Imager Agent Skill 1.3.0 para preparar una imagen privada nueva de Rescue Disk 1.1.2 (o una partición NVS v2 de 48 KiB para ESP32 mediante `iot-nvs`). Pregunta idioma, teclado, clave pública SSH autorizada, red/NAS/tailnet opcional o placa ESP32 objetivo. Mantén secretos fuera de chat/logs y usa protección cifrada con mi frase. Conserva la base, verifica la salida e informa solo ajustes depurados y hashes. No grabes USB ni puerto serie.
+> Usa Flash Imager Agent Skill 1.3.0 para preparar una imagen privada nueva de Rescue Disk 1.1.3 (o una partición NVS v2 de 48 KiB para ESP32 mediante `iot-nvs`). Pregunta idioma, teclado, clave pública SSH autorizada, red/NAS/tailnet opcional o placa ESP32 objetivo. Mantén secretos fuera de chat/logs y usa protección cifrada con mi frase. Conserva la base, verifica la salida e informa solo ajustes depurados y hashes. No grabes USB ni puerto serie.
 
 **Herramientas:** Flash Imager Agent Skill `1.3.0`, Node.js 22+, arnés con archivos/terminal, IMG base `1.1.2` verificada (o perfil de placa desde `iot-boards`) y espacio suficiente.
 
@@ -133,9 +133,9 @@ Estas son **propuestas prácticas y prompts adaptables**, no intervenciones ejec
 
 **Prompt**
 
-> Prepara un nodo ESP32-S3 o ESP32-C6 autorizado con Flash Imager 1.2.1 (modo `IoT · MCU`) usando mis redes Wi-Fi (SoftAP desactivado por defecto) y mi pre-auth key de Headscale/Tailscale. Una vez en línea y aprobado en mi servidor, verifica conectividad con `aguja-iot.py`, ejecuta un sondeo TCP y resolución DNS no destructivos en la subred autorizada y entrega un informe depurado.
+> Prepara un nodo ESP32-S3 o ESP32-C6 autorizado con Flash Imager 1.3.0 (modo `IoT · MCU`) usando mis redes Wi-Fi (SoftAP desactivado por defecto) y mi pre-auth key de Headscale/Tailscale. Una vez en línea y aprobado en mi servidor, verifica conectividad con `aguja-iot.py`, ejecuta un sondeo TCP y resolución DNS no destructivos en la subred autorizada y entrega un informe depurado.
 
-**Herramientas:** Flash Imager `1.2.0` (`IoT · MCU`), firmware ESP32 `v1.4.0` integrado, `iot/cli/aguja-iot.py` y tu propio plano de control Tailscale/Headscale.
+**Herramientas:** Flash Imager `1.3.0` (`IoT · MCU`), firmware ESP32 `v1.4.0` integrado, `iot/cli/aguja-iot.py` y tu propio plano de control Tailscale/Headscale.
 
 **Entrega esperada y verificación:** Alta confirmada en la tailnet, rutas de exit node y subred aprobadas, salida verificada de `aguja-iot status` / `net ping` / `net probe` y borrado limpio de flash al retirar hardware de prueba.
 

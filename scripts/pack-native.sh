@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 PROJECT=${AGUJA_PROJECT:-$(cd "$(dirname "$0")/.." && pwd)}
-ROOT="$PROJECT/build/rootfs"
+ROOT=${AGUJA_ROOT:-$PROJECT/build/rootfs}
 ARCHIVE=$(mktemp -d "$PROJECT/build/npm-install.XXXXXX")
 mv "$ROOT/usr/local/lib/node_modules" "$ARCHIVE/"
 MODULES="$ARCHIVE/node_modules"

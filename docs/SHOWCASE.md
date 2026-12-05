@@ -13,7 +13,7 @@ These are **practical proposals and adaptable prompts**, not executed interventi
 4. Ask the agent to separate observed facts, hypotheses, proposed commands and verified results.
 5. Avoid sending personal files to AI. Providers require your own account, network and quota; local diagnosis can work without cloud AI.
 
-**In Rescue Disk `1.1.2`, Codex Safe uses a `workspace-write` sandbox with networking disabled and fresh human confirmation for every tool or sandbox escape ([policy and scope](HARNESSES.md#corrección-de-codex-seguro--2026-10-10)). The `aguja` OS account retains full sudo/root outside the sandbox.** Prompts are instructions, not access boundaries. Replace names and paths with verified identities before any execution.
+**In Rescue Disk `1.1.3`, Codex Safe uses a `workspace-write` sandbox with networking disabled and fresh human confirmation for every tool or sandbox escape ([policy and scope](HARNESSES.md#corrección-de-codex-seguro--2026-10-10)). The `aguja` OS account retains full sudo/root outside the sandbox.** Prompts are instructions, not access boundaries. Replace names and paths with verified identities before any execution.
 
 <a id="first-diagnosis"></a>
 
@@ -119,7 +119,7 @@ These are **practical proposals and adaptable prompts**, not executed interventi
 
 **Prompt**
 
-> Use Flash Imager Agent Skill 1.3.0 to prepare a new private Rescue Disk 1.1.2 image (or a 48 KiB ESP32 IoT NVS v2 partition via `iot-nvs`). Ask me for language, keyboard, authorised SSH public key, optional ordered Wi-Fi / NAS / tailnet settings, or target ESP32 board. Keep secrets out of chat/logs and use encrypted protection with my chosen phrase. Leave the base untouched, verify the output and report only redacted settings and hashes. Do not write a USB or serial port.
+> Use Flash Imager Agent Skill 1.3.0 to prepare a new private Rescue Disk 1.1.3 image (or a 48 KiB ESP32 IoT NVS v2 partition via `iot-nvs`). Ask me for language, keyboard, authorised SSH public key, optional ordered Wi-Fi / NAS / tailnet settings, or target ESP32 board. Keep secrets out of chat/logs and use encrypted protection with my chosen phrase. Leave the base untouched, verify the output and report only redacted settings and hashes. Do not write a USB or serial port.
 
 **Tools:** Flash Imager Agent Skill `1.3.0`, Node.js 22+, file/shell-capable harness, verified Rescue `1.1.2` base IMG (or ESP32 board profile from `iot-boards`) and enough working storage.
 
@@ -133,9 +133,9 @@ These are **practical proposals and adaptable prompts**, not executed interventi
 
 **Prompt**
 
-> Prepare an authorised ESP32-S3 or ESP32-C6 node with Flash Imager 1.2.1 (`IoT · MCU` mode) using my Wi-Fi profiles (SoftAP off by default) and my Headscale/Tailscale pre-auth key. Once online and approved on my control plane, verify reachability with `aguja-iot.py`, run a non-destructive TCP port probe and DNS check on the authorised local subnet, and produce a redacted status report.
+> Prepare an authorised ESP32-S3 or ESP32-C6 node with Flash Imager 1.3.0 (`IoT · MCU` mode) using my Wi-Fi profiles (SoftAP off by default) and my Headscale/Tailscale pre-auth key. Once online and approved on my control plane, verify reachability with `aguja-iot.py`, run a non-destructive TCP port probe and DNS check on the authorised local subnet, and produce a redacted status report.
 
-**Tools:** Flash Imager `1.2.0` (`IoT · MCU`), bundled ESP32 `v1.4.0` firmware, `iot/cli/aguja-iot.py`, and your own Tailscale/Headscale control plane.
+**Tools:** Flash Imager `1.3.0` (`IoT · MCU`), bundled ESP32 `v1.4.0` firmware, `iot/cli/aguja-iot.py`, and your own Tailscale/Headscale control plane.
 
 **Expected deliverable and verification:** Confirmed tailnet enrollment, approved exit-node/subnet routes, verified `aguja-iot status` / `net ping` / `net probe` output, and clean flash erase when decommissioning test hardware.
 

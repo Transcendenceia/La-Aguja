@@ -43,11 +43,11 @@ Flashing replaces the selected USB’s contents. Windows has no integrated USB b
 
 [↗](https://aguja.transcendenceia.net/en/docs#preparacion)
 
-## Flash Imager 1.2.1: downloads, USB profiles, ESP32 IoT and Agent Skill 1.3.0
+## Flash Imager 1.3.0: downloads, USB profiles, ESP32 IoT and Agent Skill 1.3.0
 
-Download the Windows portable EXE or Linux AppImage, DEB or portable archive from the official v1.2.1 release. Open it as your normal user; only physical USB operations ask for UAC/Polkit. Windows builds bundle standalone Espressif esptool.exe and need zero Python for ESP32 flashing.
+Download the Windows portable EXE or Linux AppImage, DEB or portable archive from the official v1.3.0 release. Open it as your normal user; only physical USB operations ask for UAC/Polkit. Windows builds bundle standalone Espressif esptool.exe and need zero Python for ESP32 flashing.
 
-In USB mode, Profiles and USB saves/opens encrypted .aguja profiles (including extended imager-profile-v2 Wi-Fi, NAS/cloud, literal env and tailnet settings) and edits an existing USB CFG without reflashing. In IoT · MCU mode, Flash Imager 1.2.1 auto-detects connected ESP32 chips over USB, bundles 6 prebuilt v1.4.0 firmwares for 11 boards, generates pure-JS 48 KiB NVS v2 partitions (SoftAP disabled by default), verifies serial boot and offers 1-click flash erase.
+In USB mode, Profiles and USB saves/opens encrypted .aguja profiles (including extended imager-profile-v2 Wi-Fi, NAS/cloud, literal env and tailnet settings) and edits an existing USB CFG without reflashing. In IoT · MCU mode, Flash Imager 1.3.0 auto-detects connected ESP32 chips over USB, bundles 6 prebuilt v1.4.0 firmwares for 11 boards, generates pure-JS 48 KiB NVS v2 partitions (SoftAP disabled by default), verifies serial boot and offers 1-click flash erase.
 
 For headless automation without Electron, Agent Skill 1.3.0 exposes the same GPT/FAT32 .img engine and ESP32 NVS v2 generator (iot-boards, iot-nvs) under Node 22+, stopping safely at verified files. Imager updates checks the signed catalogue and downloads verified packages only when you choose.
 
@@ -258,9 +258,9 @@ Remove temporary tailnet nodes, revoke no-longer-needed keys and dispose of priv
 
 [↗](https://aguja.transcendenceia.net/en/docs#terminar)
 
-## Validation of Rescue 1.1.2, Imager 1.2.1 and IoT ESP32
+## Validation of Rescue 1.1.3, Imager 1.3.0 and IoT ESP32
 
-Published validation documents cover Rescue Disk 1.1.2 (BIOS/UEFI boots, encrypted LUKS profile unlock, persistent generations, rollback and tailnet identity), Flash Imager 1.2.1 on Linux and Windows (USB profiles, CFG editing and live ESP32-C6 + ESP32-S3-WROOM-1 N16R8 flashing with zero-Python Windows esptool.exe), and Agent Skill 1.3.0 deterministic bundles.
+Published validation documents cover Rescue Disk 1.1.3 (BIOS/UEFI boots, encrypted LUKS profile unlock, persistent generations, rollback and tailnet identity), Flash Imager 1.3.0 on Linux and Windows (USB profiles, CFG editing and live ESP32-C6 + ESP32-S3-WROOM-1 N16R8 flashing with zero-Python Windows esptool.exe), and Agent Skill 1.3.0 deterministic bundles.
 
 Screenshots retain their labelled historical versions and synthetic QA data. Verified ESP32 hardware tests cover Seeed Studio XIAO ESP32-C6 and ESP32-S3-WROOM-1 N16R8; other ESP32 sub-variants ship compiled and packaged v1.4.0 firmwares pending individual field tests. Neither these checks nor client versions guarantee universal hardware, Secure Boot or third-party AI account access.
 

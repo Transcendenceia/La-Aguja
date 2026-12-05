@@ -1,5 +1,7 @@
 'use strict';
 const {app,BrowserWindow,ipcMain,dialog,clipboard,shell}=require('electron');
+// Windows known folders can be redirected to missing paths; never block a save dialog on that.
+function userDir(name){for(const n of [name,'documents','home']){try{const p=app.getPath(n);if(p)return p;}catch{}}return os.tmpdir();}
 const fs=require('node:fs'); const path=require('node:path');const os=require('node:os');const crypto=require('node:crypto');const {spawn}=require('node:child_process');
 const {StringDecoder}=require('node:string_decoder');
 // Preserve local preferences and private images; legacy account/relay files are never read.
@@ -16,6 +18,9 @@ const iotFlash=require('./iot-flash.cjs');
 let availableImagerUpdate=null,usbSession=null,downloadController=null,iotCustomFirmwareDirs={};let lastProgress={time:0,phase:''};
 const fat32=require('./fat32-writer.cjs');
 const provisioning=require('./provisioning.cjs');
+const portableSkills=require('./portable-skills.cjs');
+const selectedSkills=Object.create(null);
+const liveHarnesses=require('./live-harnesses.cjs');
 const nativeImport=require('./windows-native-import.cjs');
 const {importActiveWifi}=require('./windows-wifi.cjs');
 const {withPrivilegedHelper}=require('./linux-privileged.cjs');
@@ -103,8 +108,15 @@ function prepareInput(input,{pendingRemote=false}={}) {
  capsule.remote={enabled:false};
  for(const [p,settings]of Object.entries(capsule.providers))if(settings.mode==='import'){if(!approvedImports[p])throw new Error('Importa primero la autenticación de '+p+'.');}
  const diskRecovery=recovery.normalizeRecovery([...(input.diskRecovery||[]),...(Array.isArray(input.bitlocker)?input.bitlocker.map(k=>({type:'bitlocker',label:'Windows '+bitlocker.cleanMountPoint(k.mountPoint),identifier:String(k.keyProtectorId||''),key:k.recoveryPassword})):[])]);
- const fingerprint=crypto.createHash('sha256').update(JSON.stringify({capsule,protection,image:selectedImage.sha256,diskRecovery})).digest('hex');
- return {capsule,protection,fingerprint,diskRecovery};
+ if(Object.keys(selectedSkills).length){
+  if(protection.mode!=='encrypted')throw Error('Las skills requieren un perfil cifrado.');
+  capsule.skills=structuredClone(selectedSkills);
+  provisioning.validateFeatures(selectedImage.path,capsule);
+ }
+ const stageHarnesses=liveHarnesses.selection(input?.stageHarnesses);
+ if(stageHarnesses.some(name=>capsule.providers[name]?.mode==='import')&&protection.mode!=='encrypted')throw Error('Cifra el perfil para llevar una sesión importada junto con su arnés.');
+ const fingerprint=crypto.createHash('sha256').update(JSON.stringify({capsule,protection,image:selectedImage.sha256,diskRecovery,stageHarnesses})).digest('hex');
+ return {capsule,protection,fingerprint,diskRecovery,stageHarnesses};
 }
 async function prepareImage(settings,output) {
  if(output===selectedImage.path)throw new Error('La imagen privada debe tener otro nombre.');
@@ -112,16 +124,28 @@ async function prepareImage(settings,output) {
  const addonFiles=recovery.recoveryFiles(settings.diskRecovery,settings.protection,path.join(ROOT,'runtime','recovery_keys.py'));
  // Replace legacy plaintext BitLocker metadata in the new copy only.
  addonFiles['bitlocker.json']=Buffer.from(JSON.stringify({schema:1,volumes:[],source:'See aguja-recovery.json'}));
+ const release=settings.stageHarnesses.length?provisioning.releaseMarker(selectedImage.path):null;
+ if(release?.distribution==='public'&&!release.features?.includes('optional-harnesses-v1'))throw Error('Esta imagen pública no admite preparar arneses en el USB.');
+ const staged=release?.distribution==='public'?settings.stageHarnesses:[];
+ const lock=staged.length?await liveHarnesses.loadLock(path.join(ROOT,'config','harnesses.json'),release.harness_lock_sha256):null;
+ const target=staged.length?output+'.providers-'+crypto.randomUUID():output;
+ try {
  if(isWindows){
-  await provisioning.prepareWindows({source:selectedImage.path,output,sha256:selectedImage.sha256,capsule:settings.capsule,protection:settings.protection,approved:approvedImports,addonFiles});
+  await provisioning.prepareWindows({source:selectedImage.path,output:target,sha256:selectedImage.sha256,capsule:settings.capsule,protection:settings.protection,approved:approvedImports,addonFiles});
  }else{
-  const result=await helper('prepare',{image_path:selectedImage.path,output_path:output,image_sha256:selectedImage.sha256,capsule:provisioning.materialize(settings.capsule,approvedImports),protection:settings.protection,recovery_files:Object.fromEntries(Object.entries(addonFiles).map(([name,data])=>[name,data.toString('base64')]))});
+  const result=await helper('prepare',{image_path:selectedImage.path,output_path:target,image_sha256:selectedImage.sha256,capsule:provisioning.materialize(settings.capsule,approvedImports),protection:settings.protection,recovery_files:Object.fromEntries(Object.entries(addonFiles).map(([name,data])=>[name,data.toString('base64')]))});
 
  }
- const checked=await core.hashFile(output,d=>progress('verify',d));
- await fs.promises.chmod(output,0o600).catch(()=>{});
+ if(staged.length){
+  await liveHarnesses.stage(target,staged,lock,name=>progress('prepare',{message:'Descargando arnés oficial para la imagen: '+name}));
+ }
+ const checked=await core.hashFile(target,d=>progress('verify',d));
+ await fs.promises.chmod(target,0o600).catch(()=>{});
+ if(staged.length)await fs.promises.link(target,output);
+
  prepared={path:output,...checked,fingerprint:settings.fingerprint};
  return {name:path.basename(output),...checked};
+ } finally { if(staged.length)await fs.promises.unlink(target).catch(()=>{}); }
 }
 async function privateOutput() {
  let dir=path.join(app.getPath('userData'),'private-images');
@@ -190,7 +214,7 @@ async function importLocale() {
 }
 function installIPC(){
  handle('imager-update-check',async()=>exclusive(async()=>{const pin=JSON.parse(await fs.promises.readFile(path.join(__dirname,'resources','release-key.json'),'utf8'));availableImagerUpdate=await imagerUpdates.check(pin,app.getVersion(),process.platform);return availableImagerUpdate;}));
- handle('imager-update-download',async(index)=>exclusive(async()=>{if(!availableImagerUpdate?.available||!Number.isInteger(index)||!availableImagerUpdate.assets[index])throw Error('Selecciona una versión del catálogo firmado.');const asset=availableImagerUpdate.assets[index];const dest=await chooseSave('Guardar actualización del Imager',path.join(app.getPath('downloads'),asset.name),[asset.name.endsWith('.exe')?'exe':asset.name.endsWith('.AppImage')?'AppImage':asset.name.endsWith('.deb')?'deb':'gz']);if(!dest)return {canceled:true};return imagerUpdates.download({...asset,version:availableImagerUpdate.latest},dest,d=>progress('download',d));}));
+ handle('imager-update-download',async(index)=>exclusive(async()=>{if(!availableImagerUpdate?.available||!Number.isInteger(index)||!availableImagerUpdate.assets[index])throw Error('Selecciona una versión del catálogo firmado.');const asset=availableImagerUpdate.assets[index];const dest=await chooseSave('Guardar actualización del Imager',path.join(userDir('downloads'),asset.name),[asset.name.endsWith('.exe')?'exe':asset.name.endsWith('.AppImage')?'AppImage':asset.name.endsWith('.deb')?'deb':'gz']);if(!dest)return {canceled:true};return imagerUpdates.download({...asset,version:availableImagerUpdate.latest},dest,d=>progress('download',d));}));
  handle('usb-config-disks',async()=>({disks:await usbConfig.devices(process.platform,run)}));
  handle('usb-config-read',async(disk,passphrase='')=>exclusive(async()=>{usbSession=null;if(typeof passphrase!=='string'||passphrase.length>1024)throw Error('Perfil cifrado no válido.');const loaded=await usbConfig.operation({...disk,operation:'read'},{run,root:ROOT});const decoded=capsuleEdit.decode(loaded.files,passphrase);usbSession={disk,files:loaded.files,snapshot:loaded.snapshot,passphrase};return {...decoded,device:disk.device};}));
  handle('usb-config-write',async(input)=>exclusive(async()=>{if(!usbSession)throw Error('Primero lee la configuración del USB.');const session=usbSession;const diskRecovery=recovery.normalizeRecovery([...(input.diskRecovery||[]),...(Array.isArray(input.bitlocker)?input.bitlocker.map(k=>({type:'bitlocker',label:'Windows '+bitlocker.cleanMountPoint(k.mountPoint),identifier:String(k.keyProtectorId||''),key:k.recoveryPassword})):[])]);const files=capsuleEdit.encode({...input,diskRecovery},session.files,session.passphrase);const answer=await showMessageBox(win,{type:'warning',title:'Guardar configuración del USB',message:'Se actualizará solo la configuración del USB seleccionado.',detail:session.disk.model+' · '+session.disk.serial,buttons:['Cancelar','Guardar cambios'],defaultId:0,cancelId:0});if(answer.response!==1)return {canceled:true};const result=await usbConfig.operation({...session.disk,operation:'write',snapshot:session.snapshot,files},{run,root:ROOT});usbSession=null;return {verified:result.verified,backup:result.backup};}));
@@ -199,7 +223,7 @@ function installIPC(){
  handle('i18n-language',async(value)=>{if(typeof value!=='string'||!['es',...Object.keys(core.LOCALE_CATALOG.translations)].includes(value))throw new Error('Idioma no compatible.');uiLanguage=value;await fs.promises.writeFile(path.join(app.getPath('userData'),'ui-language.json'),JSON.stringify({language:value}),{mode:0o600});return {language:value};});
  handle('cancel-download',async()=>{if(downloadController){downloadController.abort();return {canceled:true};}return {canceled:false};});
  handle('catalog',async()=>{releases=await loadVerifiedCatalog({refresh:true});return {releases};});
- handle('download',async(index)=>exclusive(async()=>{if(!Number.isInteger(index)||!releases[index])throw new Error('Selecciona una versión del catálogo firmado.');const r=releases[index];const dest=await chooseSave('Guardar imagen pública',path.join(app.getPath('downloads'),'aguja-'+r.version+'.img'),['img']);if(!dest)return {canceled:true};progress('download',{done:0,total:r.bytes});let verified;downloadController=new AbortController();try{verified=await core.downloadImage(r,dest,d=>progress('download',{...d,cancellable:true}),downloadController.signal);}finally{downloadController=null;}selectedImage={path:dest,...verified,version:r.version,trusted:true,verification:'verified-catalog'};prepared=null;return {image:{name:path.basename(dest),...verified,version:r.version,trusted:true,verification:'verified-catalog'}};}));
+ handle('download',async(index)=>exclusive(async()=>{if(!Number.isInteger(index)||!releases[index])throw new Error('Selecciona una versión del catálogo firmado.');const r=releases[index];const dest=await chooseSave('Guardar imagen pública',path.join(userDir('downloads'),'aguja-'+r.version+'.img'),['img']);if(!dest)return {canceled:true};progress('download',{done:0,total:r.bytes});let verified;downloadController=new AbortController();try{verified=await core.downloadImage(r,dest,d=>progress('download',{...d,cancellable:true}),downloadController.signal);}finally{downloadController=null;}selectedImage={path:dest,...verified,version:r.version,trusted:true,verification:'verified-catalog'};prepared=null;return {image:{name:path.basename(dest),...verified,version:r.version,trusted:true,verification:'verified-catalog'}};}));
  handle('import-image',async(expected='')=>exclusive(async()=>{
   expected=core.normalizeImageSHA(expected);
   const pick=await showOpenDialog(win,{title:'Importar imagen de LA AGUJA',properties:['openFile'],filters:[{name:'Imagen sin comprimir',extensions:['img']}]});
@@ -249,7 +273,7 @@ function installIPC(){
  handle('bitlocker-export-text',async(mountPoint)=>exclusive(async()=>{
   const keyInfo=await bitlocker.getRecoveryKey(mountPoint);
   const clean=keyInfo.mountPoint.replace(/[^A-Z]/gi,'');
-  const dest=await chooseSave('Guardar clave de respaldo de BitLocker',path.join(app.getPath('documents'),`bitlocker-recovery-${clean}.txt`),['txt']);
+  const dest=await chooseSave('Guardar clave de respaldo de BitLocker',path.join(userDir('documents'),`bitlocker-recovery-${clean}.txt`),['txt']);
   if(!dest)return {canceled:true};
   const textContent=[
    '================================================================================',
@@ -289,9 +313,24 @@ function installIPC(){
   if(!response.portable)throw new Error('No se encontró una sesión válida en los archivos ni en el almacén nativo seleccionado de este usuario. Selecciona la carpeta si el perfil está en otra ubicación o en WSL.');
   approvedImports[id]=response.paths;return {portable:true,summary:String(response.summary||'Perfil local disponible para la imagen.').slice(0,250)};
  }));
+ handle('select-skills',async(id)=>exclusive(async()=>{
+  validateProvider(id);
+  const preferred=path.join(os.homedir(),portableSkills.roots[id]);
+  const pick=await showOpenDialog(win,{title:'Seleccionar SKILL.md para '+provider(id).name,
+   defaultPath:fs.existsSync(preferred)?preferred:os.homedir(),
+   properties:['openFile','multiSelections'],filters:[{name:'Skills (SKILL.md)',extensions:['md']}]});
+  if(pick.canceled)return {canceled:true};
+  const items={...selectedSkills[id],...await portableSkills.select(pick.filePaths)};
+  portableSkills.checkBudget({...selectedSkills,[id]:items});
+  selectedSkills[id]=items;prepared=null;
+  return {names:Object.keys(items)};
+ }));
+ handle('clear-skills',async(id)=>exclusive(async()=>{
+  validateProvider(id);delete selectedSkills[id];prepared=null;return {names:[]};
+ }));
  handle('invalidate-prepared',async()=>{if(working)throw new Error('Espera a que termine la operación actual.');prepared=null;return {invalidated:true};});
- handle('prepare',async(input)=>exclusive(async()=>{prepareInput(input,{pendingRemote:true});const output=await chooseSave('Guardar imagen privada configurada',path.join(app.getPath('downloads'),'aguja-personal.img'),['img']);if(!output)return {canceled:true};const settings=prepareInput(input);return {prepared:await prepareImage(settings,output)};}));
- handle('export-profile',async(input)=>{const capsule=core.validateCapsule(input.capsule);capsule.remote={enabled:false};const diskRecovery=recovery.normalizeRecovery([...(input.diskRecovery||[]),...(Array.isArray(input.bitlocker)?input.bitlocker.map(k=>({type:'bitlocker',label:'Windows '+bitlocker.cleanMountPoint(k.mountPoint),identifier:String(k.keyProtectorId||''),key:k.recoveryPassword})):[])]);const encrypted=profileEncrypt(capsule,input.passphrase,diskRecovery);const file=await chooseSave('Guardar perfil cifrado',path.join(app.getPath('documents'),'aguja-perfil.aguja'),['aguja']);if(!file)return {canceled:true};return reusableProfile.save(file,encrypted);});
+ handle('prepare',async(input)=>exclusive(async()=>{prepareInput(input,{pendingRemote:true});const output=await chooseSave('Guardar imagen privada configurada',path.join(userDir('downloads'),'aguja-personal.img'),['img']);if(!output)return {canceled:true};const settings=prepareInput(input);return {prepared:await prepareImage(settings,output)};}));
+ handle('export-profile',async(input)=>{const capsule=core.validateCapsule(input.capsule);capsule.remote={enabled:false};const diskRecovery=recovery.normalizeRecovery([...(input.diskRecovery||[]),...(Array.isArray(input.bitlocker)?input.bitlocker.map(k=>({type:'bitlocker',label:'Windows '+bitlocker.cleanMountPoint(k.mountPoint),identifier:String(k.keyProtectorId||''),key:k.recoveryPassword})):[])]);const encrypted=profileEncrypt(capsule,input.passphrase,diskRecovery);const file=await chooseSave('Guardar perfil cifrado',path.join(userDir('documents'),'aguja-perfil.aguja'),['aguja']);if(!file)return {canceled:true};return reusableProfile.save(file,encrypted);});
  handle('import-profile',async(passphrase)=>{const pick=await showOpenDialog(win,{title:'Abrir perfil cifrado',properties:['openFile'],filters:[{name:'Perfil de LA AGUJA',extensions:['aguja']}]});if(pick.canceled)return {canceled:true};const st=await fs.promises.stat(pick.filePaths[0]);if(st.size>1048576)throw new Error('El perfil es demasiado grande.');const capsule=profileDecrypt(JSON.parse(await fs.promises.readFile(pick.filePaths[0],'utf8')),passphrase),diskRecovery=capsule.disk_recovery||[];delete capsule.disk_recovery;return {capsule,diskRecovery};});
  handle('disks',async()=>({disks:await availableDisks()}));
  handle('iot-boards',async()=>{const catalog=iotFlash.loadBoards({rootDir:ROOT,userDataDir:app.getPath('userData'),customFirmwareDirs:iotCustomFirmwareDirs});return {available:['linux','win32'].includes(process.platform),platform:process.platform,...catalog};});
@@ -299,7 +338,7 @@ function installIPC(){
   const catalog=iotFlash.loadBoards({rootDir:ROOT,userDataDir:app.getPath('userData'),customFirmwareDirs:iotCustomFirmwareDirs});
   const board=catalog.boards.find(b=>b.id===boardId);
   if(!board)throw new Error('Selecciona una placa de desarrollo compatible.');
-  const pick=await showOpenDialog(win,{title:'Seleccionar carpeta de firmware para '+board.name,properties:['openDirectory'],defaultPath:app.getPath('downloads')});
+  const pick=await showOpenDialog(win,{title:'Seleccionar carpeta de firmware para '+board.name,properties:['openDirectory'],defaultPath:userDir('downloads')});
   if(pick.canceled)return {canceled:true};
   const dir=pick.filePaths[0];
   const bundle=iotFlash.inspectFirmwareDir(dir,board);
@@ -330,7 +369,7 @@ function installIPC(){
   if(answer.response!==1)return {canceled:true};
   let backupPath='';
   if(input?.backup===true){
-   const dest=await chooseSave('Guardar respaldo de flash del microcontrolador',path.join(app.getPath('downloads'),`${board.id}-backup.bin`),['bin']);
+   const dest=await chooseSave('Guardar respaldo de flash del microcontrolador',path.join(userDir('downloads'),`${board.id}-backup.bin`),['bin']);
    if(!dest)return {canceled:true};
    backupPath=dest;
   }

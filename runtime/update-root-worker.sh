@@ -80,6 +80,10 @@ print(json.dumps(actual))
 PYVERSIONS
 else
  for name in codex agy claude opencode; do
+  if [[ $name == agy || $name == claude ]] && [[ $(cat "$root/usr/share/aguja/distribution" 2>/dev/null || true) == public ]] &&
+     [[ ! -e "$root/usr/local/bin/$name" && ! -L "$root/usr/local/bin/$name" ]]; then
+   continue
+  fi
   chroot "$root" /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/root AGY_CLI_DISABLE_AUTO_UPDATE=true "$name" --version
  done
 fi

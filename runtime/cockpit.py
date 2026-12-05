@@ -460,6 +460,12 @@ def menu(auto_setup=False):
             'tools':('Herramientas y respaldo', [('Misiones y herramientas','guide'),('Planificar respaldo','backup'),('Diagnóstico de Rescue','doctor')]),
             'settings':('Ajustes', [('Idioma y teclado','locale'),('Contraseña SSH','password'),('Apoyar LA AGUJA','donate')]),
         }
+        if action == 'agents':
+            from shutil import which
+            for name, binary, label in [('claude','claude','Claude Code'),('antigravity','agy','Antigravity')]:
+                if not which(binary):
+                    title, items = groups['agents']
+                    groups['agents'] = title, [(f'{label} · instalar e iniciar sesión' if value == name else text, value) for text, value in items if value != 'login-'+name]
         if action in groups:
             title,options=groups[action]
             action=option_dialog(t(title),[(t(label),value) for label,value in options])

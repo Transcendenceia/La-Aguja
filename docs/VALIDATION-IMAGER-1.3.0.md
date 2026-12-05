@@ -1,0 +1,21 @@
+# Validation · LA AGUJA Flash Imager 1.3.0
+
+- **Build date:** 2026-12-05
+- **Paired Rescue Disk release:** `1.1.3` (`sha256 55bac29b332f60ea54f8619501cb002c0e33fd68dc9da94d57c1a26fed675453`, advertised together in signed `catalog.json`)
+- **Unit tests:**
+  - `desktop npm test`: **166 tests** — **155 passed**, **11 skipped**, **0 failed** (including `live-harnesses.test.cjs`, `portable-skills.test.cjs`, `i18n.test.cjs`, and Windows import/portability suites).
+  - `server npm test`: **14/14 passed**.
+  - Python runtime tests (`tests/`): **320 tests** — **319 passed**, **1 skipped**, **0 failed**.
+- **Linux packaged E2E + UEFI/KVM boot:**
+  - Packaged Linux Flash Imager prepared the canonical Rescue Disk 1.1.3 public IMG (`55bac29b…`) with both official harnesses (SHA-512 verified), synthetic sessions, encrypted AES-GCM profile, and synthetic `SKILL.md`.
+  - FAT readback confirmed encrypted capsule, skill entry, exact SHA-512 of staged vendor archives, and intact factory IMG.
+  - Unmodified `prepared.img` booted in UEFI/KVM (`restrict=on`), passed visual unlock gate before SSH on first boot and reboot, restored synthetic sessions and `SKILL.md` with mode `0600`, and passed `codex_safe` + offline CLI checks.
+- **Windows-native packaged E2E + UEFI/KVM boot:**
+  - Executed as an unprivileged standard user on Windows 11 Pro (`22631`, where `Downloads` pointed to a non-existent systemprofile path, exercising the `userDir()` fallback).
+  - Prepared the canonical Rescue Disk 1.1.3 public IMG (`55bac29b…`) with both official harnesses (SHA-512 verified), synthetic SSH key, synthetic sessions, encrypted profile, and synthetic `SKILL.md` (`ok: true`, `originalUnchanged: true`, `physicalMedia: false`).
+  - Transferred `prepared.img` (`sha256 f3531761d06a5d85006468b95bc626c9494b14bcd983a080bdfc3ae39a076149`) and booted unmodified in UEFI/KVM (`restrict=on`): visual unlock gate verified before SSH on both boots, all four CLIs ran offline, synthetic sessions and `SKILL.md` restored at `0600`, and `codex_safe` + reboot persistence passed (`boot_and_checks_seconds: 85.6`).
+- **Signed catalog & hygiene checks:**
+  - `desktop/core.cjs::verifyManifest` and `desktop/imager-updates.cjs::releases` passed for both `win32` and `linux` against the pinned Ed25519 key (`aguja-public-2026-10-09`).
+  - `python3 scripts/audit-public.py` returned `ok: true`, `findings: []`.
+- **Non-claims:**
+  - No physical USB drive was written during QA; Windows Authenticode signing and real third-party provider logins / model turns are not claimed.

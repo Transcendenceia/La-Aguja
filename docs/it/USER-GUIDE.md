@@ -37,11 +37,11 @@ Verifica x86-64, USB e firmware. BIOS/UEFI sono previsti; ARM, tutti i chip Wi-F
 
 [↗](https://aguja.transcendenceia.net/it/docs#preparacion)
 
-## Flash Imager 1.2.1: download, profili USB, IoT ESP32 e Agent Skill 1.3.0
+## Flash Imager 1.3.0: download, profili USB, IoT ESP32 e Agent Skill 1.3.0
 
-Scarica l’EXE Windows o AppImage, DEB o archivio Linux dalla release ufficiale v1.2.1. Avvialo come utente normale; solo le scritture USB richiedono UAC/Polkit. Windows integra esptool.exe autonomo senza Python.
+Scarica l’EXE Windows o AppImage, DEB o archivio Linux dalla release ufficiale v1.3.0. Avvialo come utente normale; solo le scritture USB richiedono UAC/Polkit. Windows integra esptool.exe autonomo senza Python.
 
-In modalità USB, Profili/USB salva/apre modelli cifrati .aguja (imager-profile-v2) e modifica il CFG senza riscrivere DATA. In modalità IoT · MCU, Flash Imager 1.2.1 rileva automaticamente il chip ESP32 via USB, integra 6 firmware v1.4.0 per 11 schede, genera partizioni NVS v2 da 48 KiB in JS puro (SoftAP disattivato), verifica l’avvio seriale e cancella la flash in 1 clic.
+In modalità USB, Profili/USB salva/apre modelli cifrati .aguja (imager-profile-v2) e modifica il CFG senza riscrivere DATA. In modalità IoT · MCU, Flash Imager 1.3.0 rileva automaticamente il chip ESP32 via USB, integra 6 firmware v1.4.0 per 11 schede, genera partizioni NVS v2 da 48 KiB in JS puro (SoftAP disattivato), verifica l’avvio seriale e cancella la flash in 1 clic.
 
 Per automazione headless senza Electron, Agent Skill 1.3.0 offre lo stesso motore .img e generatore NVS v2 (iot-boards, iot-nvs) con Node 22+, fermandosi ai file verificati. Gli aggiornamenti Imager controllano il catalogo firmato su richiesta.
 
@@ -220,9 +220,9 @@ Riassumi osservazioni, cambiamenti e verifiche. Chiudi sessioni, completa scritt
 
 [↗](https://aguja.transcendenceia.net/it/docs#terminar)
 
-## Validazione di Rescue 1.1.2, Imager 1.2.1 e IoT ESP32
+## Validazione di Rescue 1.1.3, Imager 1.3.0 e IoT ESP32
 
-I documenti di validazione coprono Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, generazioni persistenti, rollback e identità tailnet), Flash Imager 1.2.1 su Linux e Windows (profili USB, modifica CFG e scrittura reale su ESP32-C6 e ESP32-S3-WROOM-1 N16R8 senza Python su Windows) e Agent Skill 1.3.0.
+I documenti di validazione coprono Rescue Disk 1.1.3 (BIOS/UEFI, LUKS, generazioni persistenti, rollback e identità tailnet), Flash Imager 1.3.0 su Linux e Windows (profili USB, modifica CFG e scrittura reale su ESP32-C6 e ESP32-S3-WROOM-1 N16R8 senza Python su Windows) e Agent Skill 1.3.0.
 
 Le schermate mantengono versioni storiche e dati sintetici. I test hardware IoT coprono XIAO ESP32-C6 ed ESP32-S3-WROOM-1 N16R8; le altre varianti ESP32 includono firmware v1.4.0 compilati. Non garantiscono hardware universale, Secure Boot o account IA esterni.
 

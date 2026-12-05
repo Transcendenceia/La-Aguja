@@ -1,9 +1,9 @@
 {
   "helium": {
-    "version": "0.20.1.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.20.1.1/helium-bin_0.20.1.1-1_amd64.deb",
-    "sha256": "1cba59a53031b866216d85780c9068d71e318a25e19602752d9e3a45e193fa5e",
-    "bytes": 126164740
+    "version": "0.22.6.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-bin_0.22.6.1-1_amd64.deb",
+    "sha256": "712e6179719474e86b23e5d74e52d81b4bd7564500f28dd1ca24ce6f387cbebc",
+    "bytes": 136708556
   },
   "yazi": {
     "version": "v26.9.1",

@@ -28,6 +28,7 @@ function encode(input,oldFiles,oldPassphrase){
  for(const [id,p]of Object.entries(capsule.providers)){if(p.mode==='import'){
   const old=original.providers?.[id];if(!old?.files)throw Error('Importa primero la autenticación de '+id+'.');const files={};for(const [name,value]of Object.entries(old.files)){if(!Object.hasOwn(provisioning.IMPORTS[id],name)||typeof value!=='string')throw Error('Configuración privada no válida.');files[name]=provisioning.sanitize(id,name,Buffer.from(value,'base64url')).toString('base64url');}capsule.providers[id]={...p,files};
  }}
+ if(original.skills&&Object.keys(original.skills).length)capsule.skills=original.skills;
  const diskRecovery=recovery.normalizeRecovery(input.diskRecovery||[]);const files={'aguja-profile.json':provisioning.seal(capsule,input.protection),'aguja-recovery.json':recovery.sealRecovery(diskRecovery,input.protection)};
  // Encrypted profile's public pre-unlock locale must follow a configuration edit.
  files['aguja-locale.json']=Buffer.from(JSON.stringify(capsule.locale||core.LOCALE_CATALOG.default));

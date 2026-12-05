@@ -42,7 +42,14 @@ En Flash Imager 0.9.5, selecciona **Mi sesión de este equipo**, pulsa **Iniciar
 este PC**, completa el CLI oficial y vuelve para **Comprobar e importar**. Abrir el terminal
 no importa una sesión. Solo se admiten archivos portables validados; un llavero ligado al
 PC no se vuelve portable por copiarlo. Alternativas: **Clave API** o **Configurar después**.
-La instalación local del CLI es opcional para importar; el Rescue Disk ya incluye los cuatro.
+La instalación local del CLI es opcional para importar. En una imagen pública
+compatible, marca **Descargar el CLI oficial y dejarlo listo en el USB** para
+Claude Code y/o Antigravity durante la preparación. El Imager descarga el paquete
+Linux x86-64 desde el proveedor, comprueba el SHA-512 fijado por esa imagen y lo
+escribe solo en tu copia privada. El live vuelve a verificarlo tras desbloquear
+el perfil y lo instala sin descarga adicional. No se copia el ejecutable del
+equipo anfitrión; los ajustes portables reconocidos se importan por separado y
+la sesión elegida se protege con el perfil cifrado.
 
 En Rescue Disk, `aguja login claude|antigravity|codex` abre el mini navegador local
 compatible y mantiene el callback oficial y la misma PTY. Autoriza tú en el dominio oficial.
@@ -74,8 +81,12 @@ por `config/harnesses.json`. Ninguna selección «Configurar después», perfil 
 cifrado elimina un CLI. Los binarios están en la raíz inmutable: no requieren Internet para
 instalarse durante el arranque ni HOME persistente para sobrevivir al reinicio.
 
-`aguja doctor` falla si falta cualquiera de los cuatro CLI. La construcción comprueba
-`--version` con un HOME vacío, y el smoke BIOS/UEFI ejecuta los cuatro sin autenticar.
+En la imagen personal se requieren los cuatro CLI. En la fábrica pública,
+`aguja doctor` muestra Claude Code y Antigravity como instalables, no como fallo.
+El constructor comprueba los CLI incluidos con un HOME vacío.
+Si no preparaste un arnés, en **Agentes IA** elígelo y confirma **Instalar e iniciar
+sesión**. Elige guardar los cambios cifrados en el USB, si hay espacio suficiente,
+o dejar la instalación en RAM. Una ISO de solo lectura no ofrece el guardado.
 
 Construcción de uso propio: `sudo scripts/build-rootfs.sh`, seguida de
 `sudo scripts/build-image.sh --personal`. El artefacto se llama `aguja-personal-VERSION-amd64.img`

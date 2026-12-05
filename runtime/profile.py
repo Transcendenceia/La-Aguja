@@ -79,12 +79,15 @@ def validate(capsule):
     """Validate typed literal values, before any writes or process launch."""
     if not isinstance(capsule, dict) or capsule.get('schema') != SCHEMA:
         raise ValueError('Versión de perfil no compatible')
-    if set(capsule) - {'schema', 'hostname', 'network', 'ssh', 'providers', 'remote', 'locale', 'tailscale', 'extensions'}:
+    if set(capsule) - {'schema', 'hostname', 'network', 'ssh', 'providers', 'remote', 'locale', 'tailscale', 'extensions', 'skills'}:
         raise ValueError('Campo de perfil desconocido')
     c = json.loads(json.dumps(capsule))
     if 'extensions' in c:
         from profile_extensions import validate as validate_extensions
         c['extensions'] = validate_extensions(c['extensions'])
+    if 'skills' in c:
+        from portable_skills import validate as validate_skills
+        c['skills'] = validate_skills(c['skills'])
     # Keep locale absent in old capsules, so they remain consumable by 0.4.1.
     if 'locale' in c:
         c['locale'] = validate_locale(c['locale'])
@@ -358,6 +361,8 @@ def seal(capsule, protection):
     raw = json.dumps(validate(capsule), separators=(',', ':')).encode()
     mode = protection.get('mode', 'plain')
     if mode == 'plain':
+        if capsule.get('skills'):
+            raise ValueError('Las skills requieren un perfil cifrado')
         return json.dumps({'format': 'aguja-profile', 'schema': SCHEMA, 'protection': 'plain', 'capsule': json.loads(raw)}).encode()
     if mode != 'encrypted':
         raise ValueError('Protección no válida')
@@ -380,6 +385,8 @@ def open_capsule(raw, passphrase=None):
     if envelope.get('format') != 'aguja-profile' or envelope.get('schema') != SCHEMA:
         raise ValueError('Perfil no compatible')
     if envelope.get('protection') == 'plain':
+        if isinstance(envelope.get('capsule'), dict) and envelope['capsule'].get('skills'):
+            raise ValueError('Las skills requieren un perfil cifrado')
         return validate(envelope['capsule'])
     if envelope.get('protection') != 'encrypted' or envelope.get('kdf') != 'scrypt-32768-8-1':
         raise ValueError('Protección no compatible')
@@ -478,6 +485,9 @@ def apply(capsule, home='/home/aguja', state='/run/aguja-platform', tailnet_stat
     c = validate(capsule)
     home, state = Path(home), Path(state)
     env = {}
+    if c.get('skills') and not preserve_native:
+        from portable_skills import install as install_skills
+        install_skills(c['skills'], home)
     if preserve_native:
         saved = home / '.config/aguja/provider-env.json'
         if saved.is_file():

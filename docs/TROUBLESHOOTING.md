@@ -1,10 +1,10 @@
-# Troubleshooting · LA AGUJA (Rescue 1.1.2 · Imager 1.2.1 · IoT ESP32 v1.4.0)
+# Troubleshooting · LA AGUJA (Rescue 1.1.3 · Imager 1.3.0 · IoT ESP32 v1.4.0)
 
 [Español](TROUBLESHOOTING.es.md) · [Getting started](GETTING-STARTED.md) · [IoT ESP32](IOT.md) · [Gallery](SCREENSHOTS.md)
 
-Locate the failing layer before changing anything. Record the exact version (`Rescue 1.1.2`, `Flash Imager 1.2.1`, `IoT v1.4.0`, or `Agent Skill 1.3.0`), operating system, action taken and redacted error. A healthy `aguja doctor` is not proof of disk health, successful recovery or third-party AI authentication.
+Locate the failing layer before changing anything. Record the exact version (`Rescue 1.1.3`, `Flash Imager 1.3.0`, `IoT v1.4.0`, or `Agent Skill 1.3.0`), operating system, action taken and redacted error. A healthy `aguja doctor` is not proof of disk health, successful recovery or third-party AI authentication.
 
-## USB Rescue Disk & Flash Imager 1.2.1
+## USB Rescue Disk & Flash Imager 1.3.0
 
 | Symptom | Check first | Next action |
 | --- | --- | --- |
@@ -34,15 +34,15 @@ Encrypted profiles force `persistent_home=no` at boot. Legacy plaintext configur
 | Symptom | Check first | Next action |
 | --- | --- | --- |
 | Board not detected on USB | Charge-only cable vs. data cable, USB-UART driver (CP210x / CH340 / native USB-JTAG), or Linux `dialout`/`uucp` group | Swap to a known data cable; click **Auto-detect** or hold `BOOT` while tapping `RESET` to enter ROM bootloader mode |
-| Flash fails on Windows (`COM*`) | Another serial monitor (Arduino IDE, PuTTY, PlatformIO) holding the COM port open | Close serial monitors and retry; Flash Imager `1.2.0` bundles `esptool.exe` (no Python required) |
+| Flash fails on Windows (`COM*`) | Another serial monitor (Arduino IDE, PuTTY, PlatformIO) holding the COM port open | Close serial monitors and retry; Flash Imager `1.3.0` bundles `esptool.exe` (no Python required) |
 | Wrong ESP32 variant / boot loop after flash | Octal PSRAM (`esp32s3-oct`) vs. Standard (`esp32s3-std`) or wrong flash mode | Run **Auto-detect** in Step 01 so `esptool` probes real chip/PSRAM metadata, or click **Erase flash** before reflashing |
 | Board does not join Headscale | HTTPS control URL, **64-hex Headscale Noise public key**, DERP region ID and valid pre-auth key | Double-check `ctrlHost`, `noisePubKey` and pre-auth key expiry/reusability; inspect live boot output over 115200 baud USB serial |
 | Exit node or subnet routes do not route traffic | Routes must be approved on your Tailscale admin console or Headscale server | Approve advertised `0.0.0.0/0`, `::/0` and upstream Wi-Fi CIDR routes in your control plane |
-| No local SoftAP Wi-Fi network visible | SoftAP (`aguja-iot-ap`) is **disabled by default** in Flash Imager `1.2.0` | Expected security default: enable SoftAP explicitly in Step 02 or via `aguja-iot` REST API if needed |
-| Need to wipe a test ESP32 completely | Stored Wi-Fi credentials, tailnet keys or NVS config on flash | Use **Erase flash** in Flash Imager `1.2.0` Step 04 or `factory-reset` over the 115200 baud USB-serial CLI |
+| No local SoftAP Wi-Fi network visible | SoftAP (`aguja-iot-ap`) is **disabled by default** in Flash Imager `1.3.0` | Expected security default: enable SoftAP explicitly in Step 02 or via `aguja-iot` REST API if needed |
+| Need to wipe a test ESP32 completely | Stored Wi-Fi credentials, tailnet keys or NVS config on flash | Use **Erase flash** in Flash Imager `1.3.0` Step 04 or `factory-reset` over the 115200 baud USB-serial CLI |
 
 ## Report a reproducible problem
 
-Open an issue on the [GitHub issue tracker](https://github.com/Transcendenceia/La-Aguja/issues) with exact versions (`Rescue 1.1.2`, `Imager 1.2.1`, `IoT v1.4.0`, `Skill 1.3.0`), OS, expected vs. observed behaviour, minimal steps, and whether it occurred on physical hardware or a VM. Attach only redacted diagnostics — never upload private images, `.aguja` profiles, tokens, passwords, recovery keys, or personal data.
+Open an issue on the [GitHub issue tracker](https://github.com/Transcendenceia/La-Aguja/issues) with exact versions (`Rescue 1.1.3`, `Imager 1.3.0`, `IoT v1.4.0`, `Skill 1.3.0`), OS, expected vs. observed behaviour, minimal steps, and whether it occurred on physical hardware or a VM. Attach only redacted diagnostics — never upload private images, `.aguja` profiles, tokens, passwords, recovery keys, or personal data.
 
-[USB reference](USB.md) · [Rescue 1.1.2 release](RELEASE-1.1.2.md) · [Imager 1.2.1 release](RELEASE-IMAGER-1.2.1.md) · [Workflow ideas](SHOWCASE.md)
+[USB reference](USB.md) · [Rescue 1.1.3 release](RELEASE-1.1.3.md) · [Imager 1.3.0 release](RELEASE-IMAGER-1.3.0.md) · [Workflow ideas](SHOWCASE.md)

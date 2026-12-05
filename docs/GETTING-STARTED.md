@@ -1,8 +1,8 @@
-# Getting started · LA AGUJA (Rescue 1.1.2 · Imager 1.2.1 · IoT ESP32 v1.4.0)
+# Getting started · LA AGUJA (Rescue 1.1.3 · Imager 1.3.0 · IoT ESP32 v1.4.0)
 
 [Español](GETTING-STARTED.es.md) · [Documentation](README.md) · [IoT ESP32](IOT.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Workflow ideas](SHOWCASE.md)
 
-**Goal:** prepare your portable operations command — either a bootable **Rescue Disk 1.1.2** USB drive for x86-64 PCs, a pocket **ESP32 IoT v1.4.0** tailnet node, or both — using **Flash Imager 1.2.1** (Linux/Windows) or **Agent Skill 1.3.0** (headless). No LA AGUJA account or proprietary relay is needed. [Explore 20 platform missions](PLATFORM.md).
+**Goal:** prepare your portable operations command — either a bootable **Rescue Disk 1.1.3** USB drive for x86-64 PCs, a pocket **ESP32 IoT v1.4.0** tailnet node, or both — using **Flash Imager 1.3.0** (Linux/Windows) or **Agent Skill 1.3.0** (headless). No LA AGUJA account or proprietary relay is needed. [Explore 20 platform missions](PLATFORM.md).
 
 ## 1. Gather the right things
 
@@ -11,29 +11,29 @@
 - **For LA AGUJA IoT (ESP32):** any of the **11 supported ESP32-family boards** (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`), a USB data cable, Wi-Fi credentials and an authorised Tailscale or Headscale pre-auth key.
 - **Permission & backups:** explicit authorisation for the target machine/network, a separate healthy destination before recovering data, and the owner's BitLocker/LUKS keys where applicable. LA AGUJA never bypasses disk encryption.
 
-## 2. Download Flash Imager 1.2.1 and media
+## 2. Download Flash Imager 1.3.0 and media
 
-[Official download page](https://aguja.transcendenceia.net/en) · [Flash Imager 1.2.1 release](https://github.com/Transcendenceia/La-Aguja/releases/tag/v1.2.1) · [Rescue Disk 1.1.2 release](https://github.com/Transcendenceia/La-Aguja/releases/tag/v1.1.2) · [Agent Skill 1.3.0](https://github.com/Transcendenceia/La-Aguja/releases/tag/flash-imager-skill-v1.3.0)
+[Official download page](https://aguja.transcendenceia.net/en) · [Flash Imager 1.3.0 release](https://github.com/Transcendenceia/La-Aguja/releases/tag/v1.3.0) · [Rescue Disk 1.1.3 release](https://github.com/Transcendenceia/La-Aguja/releases/tag/v1.1.3) · [Agent Skill 1.3.0](https://github.com/Transcendenceia/La-Aguja/releases/tag/flash-imager-skill-v1.3.0)
 
 | File | Purpose |
 | --- | --- |
-| `aguja-flash-imager-1.2.1-win-x64.exe` / AppImage / DEB / `.tar.gz` | Runs Flash Imager (both USB Rescue & ESP32 IoT modes; bundles 6 ESP32 v1.4.0 firmwares + Windows `esptool.exe`) |
-| `aguja-1.1.2-amd64.img.zst` | Compressed x86-64 Rescue Disk USB image; decompress before manual import |
-| `aguja-1.1.2-amd64.iso` | BIOS/UEFI ISO for VM/optical boot tests (not a configurable IMG) |
+| `aguja-flash-imager-1.3.0-win-x64.exe` / AppImage / DEB / `.tar.gz` | Runs Flash Imager (both USB Rescue & ESP32 IoT modes; bundles 6 ESP32 v1.4.0 firmwares + Windows `esptool.exe`) |
+| `aguja-1.1.3-amd64.img.zst` | Compressed x86-64 Rescue Disk USB image; decompress before manual import |
+| `aguja-1.1.3-amd64.iso` | BIOS/UEFI ISO for VM/optical boot tests (not a configurable IMG) |
 | `.aguja` | Reusable encrypted configuration profile for USB preparation |
 | `aguja-flash-imager-skill-1.3.0.zip` | Standalone Agent Skills bundle (Node 22+, zero Electron/Python) for headless `.img` & ESP32 NVS v2 generation |
 
-Prefer Flash Imager's signed catalogue: it verifies the Ed25519 signature, multipart chunks and complete SHA-256 automatically. For manual downloads use [Rescue 1.1.2 `.img.zst`](https://aguja.transcendenceia.net/releases/aguja-1.1.2-amd64.img.zst), [ISO](https://aguja.transcendenceia.net/releases/aguja-1.1.2-amd64.iso) and [GitHub SHA256SUMS](https://github.com/Transcendenceia/La-Aguja/releases/download/v1.1.2/SHA256SUMS).
+Prefer Flash Imager's signed catalogue: it verifies the Ed25519 signature, multipart chunks and complete SHA-256 automatically. For manual downloads use [Rescue 1.1.3 `.img.zst`](https://github.com/Transcendenceia/La-Aguja/releases/download/v1.1.3/aguja-1.1.3-amd64.img.zst), [ISO](https://github.com/Transcendenceia/La-Aguja/releases/download/v1.1.3/aguja-1.1.3-amd64.iso) and [GitHub SHA256SUMS](https://github.com/Transcendenceia/La-Aguja/releases/download/v1.1.3/SHA256SUMS).
 
 Launch Flash Imager as your normal user; only physical USB writing (or Linux Wi-Fi import) asks for UAC/Polkit elevation. Windows builds are portable and require zero Node.js or Python. See [desktop/README.md](../desktop/README.md).
 
-## 3. Path A — Prepare a Rescue Disk 1.1.2 USB
+## 3. Path A — Prepare a Rescue Disk 1.1.3 USB
 
-Follow the 8-step USB wizard in Flash Imager 1.2.1:
+Follow the 8-step USB wizard in Flash Imager 1.3.0:
 
-![Flash Imager 1.2.1 USB Rescue wizard in English](../server/public/docs-images/120/imager-120-usb.png)
+![Flash Imager 1.3.0 USB Rescue wizard in English](../server/public/docs-images/120/imager-120-usb.png)
 
-1. **01 · Image:** select Rescue Disk `1.1.2` from the signed catalogue (or a decompressed local `.img`).
+1. **01 · Image:** select Rescue Disk `1.1.3` from the signed catalogue (or a decompressed local `.img`).
 2. **02 · Connectivity:** set live language, keyboard layout/variant, Ethernet DHCP/static and up to 16 prioritized Wi-Fi networks (`imager-profile-v2`).
 3. **03 · Access:** choose a hostname and your own SSH password or public key (never paste a private key). Replace factory credentials `aguja`/`aguja` immediately.
 4. **04 · AI tools:** optionally prepare Codex CLI, Claude Code, Antigravity or OpenCode credentials and literal environment variables.
@@ -62,9 +62,9 @@ findmnt
 
 ## 5. Path B — Flash your first ESP32 IoT node
 
-Switch the sidebar toggle in **Flash Imager 1.2.1** to **IoT · MCU** and follow the 4 steps:
+Switch the sidebar toggle in **Flash Imager 1.3.0** to **IoT · MCU** and follow the 4 steps:
 
-![Flash Imager 1.2.1 IoT MCU mode in English](../server/public/docs-images/120/imager-120-iot-boards.png)
+![Flash Imager 1.3.0 IoT MCU mode in English](../server/public/docs-images/120/imager-120-iot-boards.png)
 
 1. **Board & USB detection:** plug in any supported ESP32 board (`ESP32-C6`, `ESP32-S3`, `ESP32-C3`, `ESP32`, `ESP32-S2`) and click **Auto-detect** — Flash Imager probes the chip over USB (`esptool`), identifies flash/PSRAM and picks the matching prebuilt `v1.4.0` firmware automatically.
 2. **Wi-Fi profiles:** add 1 to 8 prioritized Wi-Fi SSIDs/passwords. **SoftAP is disabled by default** (can be enabled explicitly if you want a local NAT fallback AP).
@@ -86,4 +86,4 @@ node /path/to/flash-imager/scripts/imager.cjs prepare < /private/usb-request.jso
 
 The skill stops at verified local `.img` / `.bin` artifacts (`device_written: false`) and never flashes physical USB or serial ports automatically. See [harnesses.md](../skills/flash-imager/references/harnesses.md) and [iot.md](../skills/flash-imager/references/iot.md).
 
-Next: [20 platform missions](PLATFORM.md) · [IoT architecture](IOT.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Imager 1.2.1 notes](RELEASE-IMAGER-1.2.1.md).
+Next: [20 platform missions](PLATFORM.md) · [IoT architecture](IOT.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Imager 1.3.0 notes](RELEASE-IMAGER-1.3.0.md).

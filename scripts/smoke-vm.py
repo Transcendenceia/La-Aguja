@@ -18,6 +18,29 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
 
+def ppm(path):
+    header, size, depth, pixels = path.read_bytes().split(b'\n', 3)
+    width, height = map(int, size.split())
+    if header != b'P6' or depth != b'255' or len(pixels) != width * height * 3:
+        raise ValueError('Formato PPM no válido para la referencia VGA')
+    return width * 3, height, pixels
+
+
+def visible_prompt(frame, reference):
+    # A left-aligned text crop, excluding cursor and any dynamic lines.
+    stride, height, pixels = ppm(frame)
+    width, rows, template = reference
+    if width > stride:
+        return False
+    first = template[:width]
+    return any(
+        pixels[y * stride:y * stride + width] == first
+        and all(pixels[(y+i)*stride:(y+i)*stride+width] == template[i*width:(i+1)*width]
+                for i in range(1, rows))
+        for y in range(height - rows + 1)
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("image", type=Path)
@@ -30,16 +53,46 @@ def main():
     p.add_argument("--screenshots", action="store_true", help="Capture real VGA frames over QMP during boot")
     p.add_argument("--activity", action="store_true", help="Verify live SSH activity, framebuffer, binary streams and file transfers")
     p.add_argument("--restart-check", action="store_true", help="Reboot the QA clone and verify all CLI remain available")
+    p.add_argument("--optional-mode", choices=["factory", "prepared", "download"], help="Public image expectations; default is historical all-bundled")
+    p.add_argument("--persist-installed", action="store_true", help="Save newly downloaded clients in a LUKS snapshot, then unlock and verify the restarted clone")
+    p.add_argument("--snapshot-prompt-reference", type=Path,
+                   help="Binary RGB PPM crop of the left-aligned VGA unlock prompt (without cursor)")
+    p.add_argument("--prepared-profile-fixture", action="store_true",
+                   help="Boot the Imager E2E synthetic capsule; observe VGA and signal unlock-first/next in the private workdir")
+    p.add_argument('--prepared-skill-fixture', action='store_true', help='Verify selected SKILL.md from the encrypted fixture')
     a = p.parse_args()
+    fixture_profile = a.prepared_profile_fixture
+    if a.prepared_skill_fixture and not fixture_profile:
+        p.error('--prepared-skill-fixture requiere --prepared-profile-fixture')
+    if fixture_profile and (a.optional_mode != 'prepared' or not a.restart_check or a.config_mode != 'custom' or a.screenshots):
+        p.error('--prepared-profile-fixture requiere --optional-mode prepared --restart-check')
+
+    if a.optional_mode == 'download' and a.restart_check and not a.persist_installed:
+        p.error('La instalación en RAM no es una prueba de persistencia')
+    if a.persist_installed and (a.optional_mode != 'download' or not a.restart_check or a.screenshots):
+        p.error('Usa --optional-mode download --restart-check sin --screenshots para probar el guardado')
+    if a.persist_installed and a.snapshot_prompt_reference is None:
+        p.error('--persist-installed requiere --snapshot-prompt-reference')
+    reference = ppm(a.snapshot_prompt_reference) if a.snapshot_prompt_reference else None
     a.workdir.mkdir(parents=True, exist_ok=True, mode=0o700)
     key = a.workdir / "test-key"
+    if fixture_profile and not key.is_file():
+        p.error('Copia la clave SSH sintética del E2E como test-key al directorio privado')
     if not key.exists():
         run("ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", str(key))
     image = a.workdir / "vm.img"
+    if image.exists():
+        p.error('El directorio ya contiene un clon de QA; usa otro para conservar la evidencia')
     run("cp", "--sparse=always", "--reflink=auto", str(a.image.resolve()), str(image))
+    if a.persist_installed:
+        # Keep the canonical image unchanged. The real live expands DATA on its
+        # own removable USB bus, as it would on a larger pendrive.
+        with image.open('r+b') as writable:
+            writable.truncate(20 * 1024**3)
+        run(shutil.which("sgdisk") or "/usr/sbin/sgdisk", "-e", str(image), capture_output=True)
     info = subprocess.check_output([shutil.which("sgdisk") or "/usr/sbin/sgdisk", "-i", "4", str(image)], text=True)
     offset = 512 * int(next(line.split(":", 1)[1].split()[0] for line in info.splitlines() if line.startswith("First sector:")))
-    password = secrets.token_urlsafe(24) + ":#%$;"
+    password = "b8ed45e0631e4fd7" if fixture_profile else secrets.token_urlsafe(24) + ":#%$;"
     conf = configparser.ConfigParser(interpolation=None)
     conf["aguja"] = {"ssh_public_key": Path(str(key) + ".pub").read_text().strip(),
                      "ssh_password": "" if a.config_mode == "key-only" else password,
@@ -48,7 +101,7 @@ def main():
     with config.open("w") as f:
         conf.write(f)
     config.chmod(0o600)
-    if a.config_mode != "default":
+    if a.config_mode != "default" and not fixture_profile:
         run("mcopy", "-o", "-i", str(image) + "@@" + str(offset), str(config), "::aguja.conf")
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -61,7 +114,7 @@ def main():
            "-display", "none", "-monitor", "none", "-serial", "file:" + str(serial),
            "-drive", f"if=none,id=stick,file={image},format=raw", "-device", "qemu-xhci",
            "-device", "usb-storage,drive=stick,removable=true", "-boot", "order=c",
-           "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{port}-:22", "-device", "e1000,netdev=net0"]
+           "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{port}-:22" + (",restrict=on" if fixture_profile else ""), "-device", "e1000,netdev=net0"]
     if a.firmware == "uefi":
         code = next((x for x in (Path("/usr/share/OVMF/OVMF_CODE_4M.fd"), Path("/usr/share/edk2-ovmf/x64/OVMF_CODE.4m.fd")) if x.exists()), None)
         varsrc = next((x for x in (Path("/usr/share/OVMF/OVMF_VARS_4M.fd"), Path("/usr/share/edk2-ovmf/x64/OVMF_VARS.4m.fd")) if x.exists()), None)
@@ -71,6 +124,8 @@ def main():
         shutil.copyfile(varsrc, varfile)
         cmd += ["-drive", f"if=pflash,format=raw,readonly=on,file={code}", "-drive", f"if=pflash,format=raw,file={varfile}"]
     qmp_path = a.workdir / "qmp.sock"
+    if a.persist_installed or fixture_profile:
+        cmd += ["-vga", "std", "-qmp", f"unix:{qmp_path},server=on,wait=off"]
     if a.screenshots:
         (a.workdir / "screenshots").mkdir(exist_ok=True)
         cmd += ["-vga", "std", "-qmp", f"unix:{qmp_path},server=on,wait=off"]
@@ -106,6 +161,63 @@ def main():
                 if "error" in response:
                     raise ValueError("QMP screenshot failed: " + response["error"]["desc"])
 
+        def connect_qmp():
+            nonlocal qmp, qmp_file
+            qmp = socket.socket(socket.AF_UNIX)
+            qmp.settimeout(5)
+            qmp.connect(str(qmp_path))
+            qmp_file = qmp.makefile('rwb')
+            json.loads(qmp_file.readline())
+            qmp_command('qmp_capabilities')
+
+        def type_fixture(value):
+            for char in value:
+                qmp_command('send-key', {'keys':[{'type':'qcode','data':char}], 'hold-time':40})
+                time.sleep(0.08)
+            qmp_command('send-key', {'keys':[{'type':'qcode','data':'ret'}]})
+
+        fixture_probe = """
+import json, stat
+from pathlib import Path
+home = Path.home()
+def private_json(name):
+    p = home / name
+    assert stat.S_IMODE(p.stat().st_mode) == 0o600
+    assert p.stat().st_uid == home.stat().st_uid
+    return json.loads(p.read_bytes())
+assert private_json('.claude/.credentials.json')['claudeAiOauth']['accessToken'] == 'FIXTURE-CLAUDE'
+assert private_json('.claude/settings.json') == {'model':'fixture-model'}
+assert private_json('.gemini/antigravity-cli/antigravity-oauth-token')['token']['access_token'] == 'FIXTURE-AGY'
+assert private_json('.gemini/antigravity-cli/settings.json')['model'] == 'fixture-agy-model'
+gate = json.loads(Path('/run/aguja-profile-status.json').read_bytes())
+assert gate['early_gate'] and gate['protection'] == 'legacy-aes' and gate['loaded'] and not gate['locked']
+"""
+        if a.prepared_skill_fixture:
+            fixture_probe += """
+skill = home / '.claude/skills/qa-fixture/SKILL.md'
+assert stat.S_IMODE(skill.stat().st_mode) == 0o600
+assert skill.stat().st_uid == home.stat().st_uid
+assert skill.read_text().splitlines()[-1] == 'FIXTURE-SKILL'
+"""
+        def check_profile():
+            result = subprocess.run(remote + ['python3 -'], env=remote_env, input=fixture_probe,
+                                    capture_output=True, text=True, timeout=30)
+            if result.returncode:
+                raise ValueError('La cápsula sintética no se aplicó como se esperaba')
+            return True
+
+        def profile_gate(phase):
+            qmp_command('screendump', {'filename': str((a.workdir / ('profile-'+phase+'.png')).resolve()), 'format':'png'})
+            marker = a.workdir / ('unlock-'+phase)
+            if not marker.is_file():
+                return False
+            marker.unlink()
+            result = subprocess.run(remote + ['true'], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, timeout=10)
+            if result.returncode != 255:
+                raise ValueError('SSH respondió antes de desbloquear el perfil')
+            type_fixture(password)
+            return True
+
         def capture_screen():
             nonlocal qmp, qmp_file, screenshot_count
             if not a.screenshots:
@@ -123,7 +235,12 @@ def main():
             qmp_command("screendump", {"filename": str(dest), "format": "png"})
             screenshot_count += 1
         try:
+            fixture_unlocked = False
             while time.monotonic() - start < a.timeout:
+                if fixture_profile and not fixture_unlocked and qmp_path.exists():
+                    if qmp is None:
+                        connect_qmp()
+                    fixture_unlocked = profile_gate('first')
                 capture_screen()
                 if proc.poll() is not None:
                     raise ValueError("QEMU terminó antes de SSH")
@@ -136,6 +253,16 @@ def main():
             else:
                 raise ValueError("SSH no disponible dentro del plazo; consulta serial.log")
             check = "set -e; id; sudo -n id; systemctl is-active NetworkManager ssh aguja-boot; mountpoint -q /config; mountpoint -q /data; ip -brief address; codex --version; agy --version; claude --version; test ! -e /usr/lib/aguja/tunnel.py; test ! -e /etc/systemd/system/aguja-tunnel.service; opencode --version; test -f /data/workspace/AGENTS.md; test -f /run/aguja-hostkey.pub; sudo -n test -f /data/ssh/ssh_host_ed25519_key; test $(stat -c %a /home/aguja/.ssh/authorized_keys) = 600; aguja doctor; test $(/usr/sbin/plymouth-set-default-theme) = aguja; test -f /usr/share/plymouth/themes/aguja/frame-095.png; cat /usr/share/aguja/VERSION"
+            if a.optional_mode in ('factory', 'download'):
+                check = check.replace('agy --version; claude --version;', 'if command -v agy >/dev/null || command -v claude >/dev/null; then exit 1; fi;')
+            if fixture_profile:
+                isolated_doctor = (
+                    "import json,sys; d=json.load(sys.stdin); "
+                    "assert d['configuration_valid'] and d['usb_configuration_mounted'] "
+                    "and d['network_connected'] and d['dns_ok'] is False "
+                    "and all(d['tools'].values()) and all(d['services'].values()); print(json.dumps(d))"
+                )
+                check = check.replace('aguja doctor;', 'aguja doctor --json | python3 -c ' + shlex.quote(isolated_doctor) + ';')
             result = subprocess.run(remote + [check], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
             (a.workdir / "checks.txt").write_text(result.stdout)
             (a.workdir / "checks.err").write_text(result.stderr)
@@ -146,6 +273,13 @@ def main():
                       "config_mode": a.config_mode,
                       "key_auth": a.config_mode != "default", "sudo_root": True, "harness_versions": True,
                       "dhcp": True, "configuration_partition": True, "data_partition": True}
+            if fixture_profile:
+                if not fixture_unlocked:
+                    raise ValueError('SSH inició sin pasar por el desbloqueo visual')
+                report['synthetic_profile_applied'] = check_profile()
+                report['vm_provider_network_blocked'] = True
+                if a.prepared_skill_fixture:
+                    report['synthetic_skill_applied'] = True
             safe_probe = (Path(__file__).with_name('verify-codex-safe.py')).read_bytes()
             safe_result = subprocess.run(remote + ["python3 -"], env=remote_env,
                 input=safe_probe, capture_output=True, timeout=60)
@@ -193,7 +327,7 @@ def main():
             login = list(remote)
             login.insert(len(login) - 1, "-tt")
             greeted = subprocess.run(login, env=remote_env, input="exit\n", capture_output=True, text=True, timeout=30)
-            if greeted.returncode or "Agente remoto: aguja context" not in greeted.stdout:
+            if greeted.returncode or not any(label in greeted.stdout for label in ("Agente remoto: aguja context", "Remote agent: aguja context")):
                 raise ValueError("La bienvenida SSH interactiva no muestra handover al agente")
             report["ssh_interactive_handover"] = True
             if a.activity:
@@ -279,25 +413,73 @@ def main():
             else:
                 report["password_auth"] = "not tested (sshpass missing)"
             offline = "sudo -n unshare -n runuser -u aguja -- env -i HOME=/home/aguja PATH=/usr/local/bin:/usr/bin:/bin TERM=dumb sh -c 'set -e; codex --version; agy --version; claude --version; opencode --version'"
+            if a.optional_mode == 'download':
+                for provider in ('claude', 'antigravity'):
+                    result = subprocess.run(remote + ['aguja install-agent '+provider], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, timeout=300)
+                    (a.workdir / ('install-'+provider+'.log')).write_bytes(result.stdout+result.stderr)
+                    if result.returncode:
+                        raise ValueError('Falló la instalación oficial: '+provider)
+            if a.optional_mode == 'factory':
+                offline = offline.replace('agy --version; claude --version;', 'if command -v agy >/dev/null || command -v claude >/dev/null; then exit 1; fi;')
             result = subprocess.run(remote + [offline], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
             (a.workdir / "offline-cli-versions.txt").write_text(result.stdout)
             if result.returncode:
                 raise ValueError("Un CLI no ejecuta su versión sin red")
-            report['all_four_clis_without_network'] = True
+            report['core_clis_without_network' if a.optional_mode == 'factory' else 'all_four_clis_without_network'] = True
+            report['optional_mode'] = a.optional_mode
+            if a.persist_installed:
+                # A fixture password goes to the isolated worker's stdin only.
+                # Hex digits are supported by the boot keyboard layout.
+                password_fixture = secrets.token_hex(8)
+                # The boot-time update inventory can briefly hold the shared
+                # update lock. Retry only this pre-transaction failure.
+                save_deadline = time.monotonic() + 180
+                with (a.workdir / 'persist.log').open('w') as persist_log:
+                    while True:
+                        save = subprocess.run(remote + ['sudo -n unshare --mount --propagation private /usr/bin/python3 /usr/lib/aguja/persistence.py worker'],
+                            env=remote_env, input=json.dumps({'password':password_fixture}), capture_output=True, text=True, timeout=1000)
+                        persist_log.write(save.stdout + save.stderr)
+                        persist_log.flush()
+                        try:
+                            events = [json.loads(line) for line in save.stdout.splitlines() if line.strip()]
+                        except ValueError:
+                            events = []
+                        busy = events == [{'stage': 'failed', 'error': 'Ya hay una operación de actualización en curso; espera a que termine.'}]
+                        if save.returncode != 1 or not busy or time.monotonic() >= save_deadline:
+                            break
+                        time.sleep(5)
+                if save.returncode:
+                    raise ValueError('Falló el guardado cifrado; consulta persist.log')
+                report['encrypted_snapshot_saved'] = True
+                connect_qmp()
             if a.restart_check:
                 old_boot = subprocess.check_output(remote + ['cat /proc/sys/kernel/random/boot_id'], env=remote_env, stdin=subprocess.DEVNULL, text=True).strip()
                 subprocess.run(remote + ['sudo -n systemctl reboot'], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
                 restart_deadline = time.monotonic() + a.timeout
+                sent_password = False
                 while time.monotonic() < restart_deadline:
                     if proc.poll() is not None:
                         raise ValueError('QEMU terminó antes de reiniciar el clon')
+                    if a.persist_installed and not sent_password:
+                        frame = (a.workdir / 'snapshot-prompt.ppm').resolve()
+                        qmp_command('screendump', {'filename': str(frame)})
+                        if visible_prompt(frame, reference):
+                            type_fixture(password_fixture)
+                            sent_password = True
+                    elif fixture_profile and not sent_password:
+                        sent_password = profile_gate('next')
                     result = subprocess.run(remote + ['test -f /run/aguja-ready && cat /proc/sys/kernel/random/boot_id'], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
                     if result.returncode == 0 and result.stdout.strip() != old_boot:
                         break
                     time.sleep(3)
                 else:
-                    raise ValueError('El clon no volvió tras el reinicio')
-                result = subprocess.run(remote + [check + '; ' + offline], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=180)
+                    raise ValueError('El clon no volvió tras el reinicio' + (' tras enviar la frase a VGA' if sent_password else ' (no se reconoció el aviso VGA)' if a.persist_installed else ''))
+                after_check = check
+                if a.persist_installed:
+                    if not sent_password:
+                        raise ValueError('El reinicio no observó el desbloqueo cifrado')
+                    after_check = 'set -e; sudo -n cryptsetup status aguja-snapshot-root; aguja doctor'
+                result = subprocess.run(remote + [after_check + ' && ' + offline], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=180)
                 (a.workdir / 'restart-checks.txt').write_text(result.stdout)
                 (a.workdir / 'restart-checks.err').write_text(result.stderr)
                 if result.returncode:
@@ -309,7 +491,15 @@ def main():
                 if safe_restarted.returncode:
                     raise ValueError('Codex Safe policy/sandbox did not survive reboot')
                 report['codex_safe_after_restart'] = json.loads(safe_restarted.stdout)
+                if fixture_profile:
+                    if not sent_password:
+                        raise ValueError('El reinicio se saltó el gate de la cápsula')
+                    report['synthetic_profile_applied_after_restart'] = check_profile()
+                    if a.prepared_skill_fixture:
+                        report['synthetic_skill_applied_after_restart'] = True
                 report['restart_and_cli_persistence'] = True
+                if a.persist_installed:
+                    report['both_downloaded_clients_survived_encrypted_reboot'] = True
             (a.workdir / "result.json").write_text(json.dumps(report, indent=2))
             print(json.dumps(report), flush=True)
             subprocess.run(remote + ["sudo -n poweroff"], env=remote_env, stdin=subprocess.DEVNULL, capture_output=True)

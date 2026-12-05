@@ -58,8 +58,10 @@ def doctor(args=()):
     import network_health
     dns_ok = network_health.resolves()
     connected = network.state()['connected']
-    result={'healthy':all(tools.values()) and all(services.values()),'configuration_valid':True,
-            'ssh_auth_mode':auth,'tools':tools,'services':services,
+    edition = Path('/usr/share/aguja/distribution')
+    optional = {'claude', 'agy'} if edition.is_file() and edition.read_text().strip() == 'public' else set()
+    result={'healthy':all(value for binary,value in tools.items() if binary not in optional) and all(services.values()),'configuration_valid':True,
+            'ssh_auth_mode':auth,'tools':tools,'services':services,'optional_tools':sorted(optional),
             'usb_configuration_mounted':os.path.ismount('/config'),'network_connected':connected,
             'dns_ok':dns_ok}
     result['healthy'] = result['healthy'] and (dns_ok or not connected)
@@ -67,7 +69,7 @@ def doctor(args=()):
         print(json.dumps(result))
     else:
         print('Configuración: válida · acceso SSH: '+auth)
-        for binary,available in tools.items(): print(f"{binary}: {'OK' if available else 'FALTA'}")
+        for binary,available in tools.items(): print(f"{binary}: {'OK' if available else ('instalable' if binary in optional else 'FALTA')}")
         for name,active in services.items(): print(f"{name}: {'activo' if active else 'REVISAR'}")
         print('Red: '+('conectada' if result['network_connected'] else 'sin IP; usa aguja wifi'))
         print('DNS: '+('resuelve' if dns_ok else 'sin resolución; revisar red'))
@@ -103,8 +105,12 @@ def launch(name, extras):
         os.execvp(shell, [shell])
     import harness
     if not shutil.which(harness.BINS[name]):
-        print(f"{name} no está instalado. Consulta aguja doctor.", file=sys.stderr)
-        return 127
+        import optional_harness
+        if name not in optional_harness.APPS:
+            return 127
+        code = optional_harness.offer(name)
+        if code:
+            return code
     mode = harness.choose_mode(name)
     if mode is None:
         return 130
@@ -175,7 +181,7 @@ def tools():
 
 def main():
     p = argparse.ArgumentParser(description="LA AGUJA Rescue Disk · AI-first rescue Linux")
-    p.add_argument("command", nargs="?", default="menu", choices=["menu", "welcome", "status", "activity", "run", "login", "browser", "web", "files", "desk", "network", "wifi", "password", "help", "tools", "doctor", "agent", "mount-ro", "config", "context", "profile", "update", "persist", "power", "recovery", "secrets", "tailscale", "locale", "donate", "hardware", "plan", "storage"])
+    p.add_argument("command", nargs="?", default="menu", choices=["menu", "welcome", "status", "activity", "run", "login", "browser", "web", "files", "desk", "network", "wifi", "password", "help", "tools", "doctor", "agent", "install-agent", "mount-ro", "config", "context", "profile", "update", "persist", "power", "recovery", "secrets", "tailscale", "locale", "donate", "hardware", "plan", "storage"])
     p.add_argument("args", nargs=argparse.REMAINDER, help="tailscale: status [--json]")
     arguments=sys.argv[1:]
     if arguments[:1]==['qr']:arguments[0]='browser'  # hidden legacy alias; no QR UI
@@ -190,6 +196,15 @@ def main():
         return status(a.args)
     elif a.command == "run":
         return run_task(a.args)
+    elif a.command == "install-agent":
+        import optional_harness
+        if not a.args or a.args[0] not in optional_harness.APPS or a.args[1:] not in ([], ['--prepared-only']):
+            p.error('install-agent requiere claude|antigravity')
+        try:
+            return optional_harness.install(a.args[0], bool(a.args[1:]))
+        except (OSError, ValueError, subprocess.SubprocessError, KeyError, optional_harness.tarfile.TarError) as error:
+            print(f'No se completó la instalación oficial: {error}', file=sys.stderr)
+            return 1
     elif a.command == "login":
         if not a.args or a.args[0] not in ('claude','antigravity','codex'):
             p.error('login requiere claude|antigravity|codex')
@@ -201,8 +216,12 @@ def main():
         import auth_pty
         argv={'claude':['claude','auth','login'],'antigravity':['agy'],'codex':['codex','login']}[name]+a.args[1:]
         if not shutil.which(argv[0]):
-            print('Proveedor opcional no instalado; consulta aguja help.', file=sys.stderr)
+            import optional_harness
+            if name in optional_harness.APPS:
+                return optional_harness.offer(name)
             return 127
+        from profile import provider_environment
+        os.environ.update(provider_environment(name))
         if auth_pty.interactive(argv):
             code=auth_pty.run(argv,name,login=True)
             return code if code>=0 else 128-code
@@ -298,7 +317,7 @@ def main():
     elif a.command == "agent":
         if not a.args or a.args[0] not in ("codex", "antigravity", "claude", "opencode", "shell"):
             p.error("agent requiere codex|antigravity|claude|opencode|shell")
-        launch(a.args[0], a.args[1:])
+        return launch(a.args[0], a.args[1:])
     elif a.command == "context":
         print(Path("/usr/share/aguja/AGENT-CONTEXT.md").read_text())
     elif a.command == "mount-ro":

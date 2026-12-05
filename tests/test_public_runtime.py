@@ -56,6 +56,7 @@ class PublicRuntimeTests(unittest.TestCase):
 
     def test_missing_provider_does_not_launch_or_authorize_it(self):
         with patch.object(cli.shutil, 'which', return_value=None), \
+             patch.object(cli.sys.stdin, 'isatty', return_value=False), \
              patch.object(cli.os, 'execvp') as launch, contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(cli.launch('claude', []), 127)
             launch.assert_not_called()

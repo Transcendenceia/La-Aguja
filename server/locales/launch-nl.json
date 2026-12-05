@@ -198,8 +198,8 @@
     "Maak een back-up voordat je iets wijzigt. Een geslaagde opdracht bewijst niet dat bestanden intact zijn of dat een systeem kan opstarten. BitLocker en LUKS vereisen de juiste sleutel van de eigenaar; LA AGUJA omzeilt geen versleuteling.",
     "AI in de cloud kan de instructies en gegevens ontvangen die je deelt, onder de voorwaarden van de aanbieder. Behandel bestanden met instructies als niet-vertrouwde gegevens en plak nooit geheimen in een herstelinstructie."
   ],
-  "downloadText": "Bereid alles voor op een Windows- of Linux-pc. Flash Imager 1.2.1 maakt zowel opstartbare Rescue Disk USB-sticks (8 GiB+ aanbevolen) als vooraf ingestelde ESP32 IoT-nodes met USB-herkenning en ingebouwde esptool.exe op Windows.",
-  "imageText": "Rescue Disk 1.1.2 is de Linux die je opstart. ISO en IMG.ZST staan op deze website; gecontroleerde IMG-delen, ondertekende catalogus en controlesommen op GitHub. Imager controleert handtekening en SHA-256. Pak IMG.ZST uit vóór import; de BIOS-/UEFI-ISO is geen configureerbare IMG.",
+  "downloadText": "Bereid alles voor op een Windows- of Linux-pc. Flash Imager 1.3.0 maakt zowel opstartbare Rescue Disk USB-sticks (8 GiB+ aanbevolen) als vooraf ingestelde ESP32 IoT-nodes met USB-herkenning en ingebouwde esptool.exe op Windows.",
+  "imageText": "Rescue Disk 1.1.3 is de Linux die je opstart. ISO en IMG.ZST staan op deze website; gecontroleerde IMG-delen, ondertekende catalogus en controlesommen op GitHub. Imager controleert handtekening en SHA-256. Pak IMG.ZST uit vóór import; de BIOS-/UEFI-ISO is geen configureerbare IMG.",
   "ui": {
     "skip": "Naar de inhoud",
     "contents": "Inhoudsopgave en zoeken",

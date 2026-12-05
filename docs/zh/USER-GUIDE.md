@@ -37,11 +37,11 @@ Live 系统无需安装即可启动。可配置 IMG 和启动 ISO 在 Imager 中
 
 [↗](https://aguja.transcendenceia.net/zh/docs#preparacion)
 
-## Flash Imager 1.2.1：下载、USB 配置、ESP32 IoT 与 Agent Skill 1.3.0
+## Flash Imager 1.3.0：下载、USB 配置、ESP32 IoT 与 Agent Skill 1.3.0
 
-从官方 v1.2.1 发布页下载 Windows 便携 EXE 或 Linux AppImage、DEB、便携压缩包。以普通用户身份运行，仅物理 USB 写入请求 UAC/Polkit。Windows 版本内置独立 esptool.exe，烧录 ESP32 无需安装 Python。
+从官方 v1.3.0 发布页下载 Windows 便携 EXE 或 Linux AppImage、DEB、便携压缩包。以普通用户身份运行，仅物理 USB 写入请求 UAC/Polkit。Windows 版本内置独立 esptool.exe，烧录 ESP32 无需安装 Python。
 
-在 USB 模式下，“配置与 USB”可保存/打开加密 .aguja 模板（支持 imager-profile-v2 扩展项）并直接编辑现有 U 盘 CFG 而不覆盖 DATA。在 IoT · MCU 模式下，Flash Imager 1.2.1 自动识别 USB 连接的 ESP32 芯片，内置覆盖 11 款开发板的 6 套 v1.4.0 固件，纯 JS 生成 48 KiB NVS v2 分区（默认关闭 SoftAP），支持串口启动验证与一键清空闪存。
+在 USB 模式下，“配置与 USB”可保存/打开加密 .aguja 模板（支持 imager-profile-v2 扩展项）并直接编辑现有 U 盘 CFG 而不覆盖 DATA。在 IoT · MCU 模式下，Flash Imager 1.3.0 自动识别 USB 连接的 ESP32 芯片，内置覆盖 11 款开发板的 6 套 v1.4.0 固件，纯 JS 生成 48 KiB NVS v2 分区（默认关闭 SoftAP），支持串口启动验证与一键清空闪存。
 
 如需无界面自动化，Agent Skill 1.3.0 在 Node 22+ 下提供相同的 .img 引擎与 ESP32 NVS v2 生成器（iot-boards、iot-nvs），仅生成校验文件而不自动烧录设备。Imager 更新仅在你选择时校验签名目录并下载。
 
@@ -220,9 +220,9 @@ aguja help
 
 [↗](https://aguja.transcendenceia.net/zh/docs#terminar)
 
-## Rescue 1.1.2、Imager 1.2.1 与 IoT ESP32 验证范围
+## Rescue 1.1.3、Imager 1.3.0 与 IoT ESP32 验证范围
 
-发布验证文档涵盖 Rescue Disk 1.1.2（BIOS/UEFI 启动、LUKS 解锁、持久化代次、回滚与 tailnet 身份）、Linux 与 Windows 下的 Flash Imager 1.2.1（USB 配置、CFG 编辑以及 ESP32-C6 与 ESP32-S3-WROOM-1 N16R8 实机烧录，Windows 免 Python）以及 Agent Skill 1.3.0 确定性压缩包。
+发布验证文档涵盖 Rescue Disk 1.1.3（BIOS/UEFI 启动、LUKS 解锁、持久化代次、回滚与 tailnet 身份）、Linux 与 Windows 下的 Flash Imager 1.3.0（USB 配置、CFG 编辑以及 ESP32-C6 与 ESP32-S3-WROOM-1 N16R8 实机烧录，Windows 免 Python）以及 Agent Skill 1.3.0 确定性压缩包。
 
 截图保留其标注的历史版本与合成测试数据。IoT 实机验证覆盖 Seeed Studio XIAO ESP32-C6 与 ESP32-S3-WROOM-1 N16R8，其余 ESP32 子系列随附已编译打包的 v1.4.0 固件。测试结果不代表对所有硬件、Secure Boot 或第三方 AI 账户的通用保证。
 

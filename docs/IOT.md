@@ -1,12 +1,12 @@
 # LA AGUJA IoT — Tailnet-Native ESP32 Nodes (v1.4.0)
 
-[Español](IOT.es.md) · [IoT Module README](../iot/README.md) · [Flash Imager 1.2.1](RELEASE-IMAGER-1.2.1.md) · [Agent Skill IoT Ref](../skills/flash-imager/references/iot.md) · [Board Registry](../iot/boards.json)
+[Español](IOT.es.md) · [IoT Module README](../iot/README.md) · [Flash Imager 1.3.0](RELEASE-IMAGER-1.3.0.md) · [Agent Skill IoT Ref](../skills/flash-imager/references/iot.md) · [Board Registry](../iot/boards.json)
 
 **LA AGUJA IoT** brings the LA AGUJA portable command post philosophy — small entry point, real control, no proprietary relay — to the **ESP32 microcontroller family**. An enrolled board connects to Wi-Fi, joins your **Tailscale or self-hosted Headscale tailnet** directly over WireGuard/DERP, and exposes a complete agent-controllable remote operations node.
 
-## Supported ESP32 boards & Flash Imager 1.2.1
+## Supported ESP32 boards & Flash Imager 1.3.0
 
-**Flash Imager 1.2.1** (Linux and Windows) ships with a parallel **IoT · MCU** 4-step wizard bundling **6 generic prebuilt `v1.4.0` firmwares** covering **11 board profiles**:
+**Flash Imager 1.3.0** (Linux and Windows) ships with a parallel **IoT · MCU** 4-step wizard bundling **6 generic prebuilt `v1.4.0` firmwares** covering **11 board profiles**:
 
 | Family | Firmware profile | Supported boards | Hardware verification |
 | --- | --- | --- | --- |
@@ -21,19 +21,19 @@
 - **Pure-JavaScript ESP-IDF NVS v2 generator (`desktop/iot-nvs.cjs`):** builds the 48 KiB (`0xC000`) provisioning partition injected at `0x9000` with SoftAP **disabled by default**; also available headlessly in **Agent Skill 1.3.0** (`iot-boards` and `iot-nvs`).
 - **Zero-Python Windows flashing:** Windows installers bundle standalone Espressif `esptool.exe` (v5.7.0) and use `.NET System.IO.Ports.SerialPort` for COM discovery, boot verification and 1-click flash erase.
 
-### Flash Imager 1.2.1 · IoT · MCU mode in action
+### Flash Imager 1.3.0 · IoT · MCU mode in action
 
-![Flash Imager 1.2.1 IoT MCU board catalog in English](../server/public/docs-images/120/imager-120-iot-boards.png)
+![Flash Imager 1.3.0 IoT MCU board catalog in English](../server/public/docs-images/120/imager-120-iot-boards.png)
 
-*Real Flash Imager 1.2.1 capture (English): all 11 ESP32-family profiles with bundled prebuilt `v1.4.0` status badges and USB auto-detect.*
+*Real Flash Imager 1.3.0 capture (English): all 11 ESP32-family profiles with bundled prebuilt `v1.4.0` status badges and USB auto-detect.*
 
-![Flash Imager 1.2.1 IoT Tailnet & Proxy configuration](../server/public/docs-images/120/imager-120-iot-tailnet.png)
+![Flash Imager 1.3.0 IoT Tailnet & Proxy configuration](../server/public/docs-images/120/imager-120-iot-tailnet.png)
 
 *Step 03 (English, synthetic QA data `https://headscale.example` / `aguja-iot-lab`): Tailscale or self-hosted Headscale, exit node, dynamic Wi-Fi subnet router and DNS relay.*
 
-![Flash Imager 1.2.1 IoT Flash Map and NVS v2 summary](../server/public/docs-images/120/imager-120-iot-flash.png)
+![Flash Imager 1.3.0 IoT Flash Map and NVS v2 summary](../server/public/docs-images/120/imager-120-iot-flash.png)
 
-*Step 04 (English, synthetic QA data): full node summary, expanded Flash memory & NVS v2 address table, serial boot verification and 1-click flash erase. Watch the [Imager 1.2.1 video walkthrough](https://aguja.transcendenceia.net/en#demos).*
+*Step 04 (English, synthetic QA data): full node summary, expanded Flash memory & NVS v2 address table, serial boot verification and 1-click flash erase. Watch the [Imager 1.3.0 video walkthrough](https://aguja.transcendenceia.net/en#demos).*
 
 ## What an enrolled node provides
 

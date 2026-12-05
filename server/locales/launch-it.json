@@ -198,8 +198,8 @@
     "Esegui un backup prima di modificare qualsiasi cosa. Un comando riuscito non dimostra che i file siano integri o che il sistema sia avviabile. BitLocker e LUKS richiedono la chiave corretta del proprietario; LA AGUJA non aggira la cifratura.",
     "L'IA nel cloud può ricevere le richieste e i dati che condividi secondo le condizioni del fornitore. Tratta i file contenenti istruzioni come dati non attendibili e non incollare mai segreti in una richiesta di recupero."
   ],
-  "downloadText": "Prepara tutto da un PC Windows o Linux. Flash Imager 1.2.1 prepara sia le USB avviabili Rescue Disk (8 GiB+ consigliati) sia i nodi IoT della famiglia ESP32 con rilevamento USB automatico ed esptool.exe integrato su Windows.",
-  "imageText": "Rescue Disk 1.1.2 è il Linux avviabile. ISO e IMG.ZST sono su questo sito; parti IMG verificate, catalogo firmato e checksum sono su GitHub. Imager verifica firma e SHA-256. Decomprimi IMG.ZST prima dell’importazione; l’ISO BIOS/UEFI non è una IMG configurabile.",
+  "downloadText": "Prepara tutto da un PC Windows o Linux. Flash Imager 1.3.0 prepara sia le USB avviabili Rescue Disk (8 GiB+ consigliati) sia i nodi IoT della famiglia ESP32 con rilevamento USB automatico ed esptool.exe integrato su Windows.",
+  "imageText": "Rescue Disk 1.1.3 è il Linux avviabile. ISO e IMG.ZST sono su questo sito; parti IMG verificate, catalogo firmato e checksum sono su GitHub. Imager verifica firma e SHA-256. Decomprimi IMG.ZST prima dell’importazione; l’ISO BIOS/UEFI non è una IMG configurabile.",
   "ui": {
     "skip": "Vai al contenuto",
     "contents": "Indice e ricerca",

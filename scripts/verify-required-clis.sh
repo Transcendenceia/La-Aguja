@@ -1,12 +1,22 @@
 #!/bin/bash
-# Verify all four executable clients with an empty, disposable HOME and no credentials.
+# Verify required executable clients with an empty, disposable HOME and no credentials.
 set -euo pipefail
 PROJECT=${AGUJA_PROJECT:-$(cd "$(dirname "$0")/.." && pwd)}
 ROOT=${AGUJA_ROOT:-$PROJECT/build/rootfs}
 [[ $EUID == 0 && -f "$ROOT/etc/debian_version" && $(realpath "$ROOT") != / ]] || { echo 'Rootfs Debian aislada requerida'; exit 1; }
+DISTRIBUTION=${1:---personal}
+[[ $DISTRIBUTION == --personal || $DISTRIBUTION == --public ]] || exit 2
+BINS=(codex opencode)
+if [[ $DISTRIBUTION == --personal ]]; then
+    BINS+=(agy claude)
+else
+    for item in usr/local/bin/agy usr/local/bin/claude opt/aguja/agents/antigravity opt/aguja/agents/claude; do
+        [[ ! -e "$ROOT/$item" && ! -L "$ROOT/$item" ]] || { echo "Cliente opcional presente en raíz pública: $item"; exit 1; }
+    done
+fi
 # Never introduce rootfs mounts into the host/service namespaces.
 if [[ ${AGUJA_VERIFY_NAMESPACE:-0} != 1 ]]; then
-    exec unshare --mount --pid --fork --propagation private /usr/bin/env AGUJA_VERIFY_NAMESPACE=1 AGUJA_PROJECT="$PROJECT" AGUJA_ROOT="$ROOT" bash "$0"
+    exec unshare --mount --pid --fork --propagation private /usr/bin/env AGUJA_VERIFY_NAMESPACE=1 AGUJA_PROJECT="$PROJECT" AGUJA_ROOT="$ROOT" bash "$0" "$DISTRIBUTION"
 fi
 mount --make-rprivate /
 VERIFY_HOME=$(mktemp -d "$ROOT/tmp/aguja-cli-check.XXXXXX")
@@ -33,7 +43,7 @@ PYCODEX
 mount -t proc proc "$ROOT/proc";OWN_MOUNTS+=(proc)
 
 chown "$(chroot "$ROOT" id -u aguja):$(chroot "$ROOT" id -g aguja)" "$VERIFY_HOME"
-for binary in codex agy claude opencode; do
+for binary in "${BINS[@]}"; do
     version=$(timeout 45 chroot "$ROOT" /usr/bin/env -i HOME="${VERIFY_HOME#"$ROOT"}" PATH=/usr/local/bin:/usr/bin:/bin TERM=dumb \
         /usr/sbin/runuser -u aguja -- "/usr/local/bin/$binary" --version)
     case "$binary" in

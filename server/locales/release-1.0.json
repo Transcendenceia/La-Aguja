@@ -1,8 +1,8 @@
 {
   "en": {
-    "title": "Tailnet identity and reliable startup",
+    "title": "Optional official harnesses & portable skills",
     "intro": [
-      "1.1.2 fixes encrypted tailnet identity saving with extended Imager profiles and startup when a VM presents the boot medium as a fixed disk. The 1.1.1 workstation and power features remain included."
+      "1.1.3 ships a clean public factory with Codex 0.174.0 and OpenCode 1.19.6 built in, SHA-512 pinned opt-in installation for Claude Code and Antigravity, encrypted portable SKILL.md support, and ISO + IMG.ZST under 2 GiB directly on GitHub. Paired with Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -39,13 +39,13 @@
       ]
     ],
     "wizard": [
-      "Follow Image, Connectivity, Access, AI tools, Private network, NAS and cloud, Encrypted disks and Create disk for USB Rescue (eight steps), or switch to IoT · MCU in Flash Imager 1.2.1 for the 4-step ESP32 wizard. Profiles/USB and Imager updates sit outside both wizards; returning preserves your settings."
+      "Follow Image, Connectivity, Access, AI tools, Private network, NAS and cloud, Encrypted disks and Create disk for USB Rescue (eight steps), or switch to IoT · MCU in Flash Imager 1.3.0 for the 4-step ESP32 wizard. Profiles/USB and Imager updates sit outside both wizards; returning preserves your settings."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1: downloads, USB profiles, ESP32 IoT and Agent Skill 1.3.0",
-        "Download the Windows portable EXE or Linux AppImage, DEB or portable archive from the official v1.2.1 release. Open it as your normal user; only physical USB operations ask for UAC/Polkit. Windows builds bundle standalone Espressif esptool.exe and need zero Python for ESP32 flashing.",
-        "In USB mode, Profiles and USB saves/opens encrypted .aguja profiles (including extended imager-profile-v2 Wi-Fi, NAS/cloud, literal env and tailnet settings) and edits an existing USB CFG without reflashing. In IoT · MCU mode, Flash Imager 1.2.1 auto-detects connected ESP32 chips over USB, bundles 6 prebuilt v1.4.0 firmwares for 11 boards, generates pure-JS 48 KiB NVS v2 partitions (SoftAP disabled by default), verifies serial boot and offers 1-click flash erase.",
+        "Flash Imager 1.3.0: downloads, USB profiles, ESP32 IoT and Agent Skill 1.3.0",
+        "Download the Windows portable EXE or Linux AppImage, DEB or portable archive from the official v1.3.0 release. Open it as your normal user; only physical USB operations ask for UAC/Polkit. Windows builds bundle standalone Espressif esptool.exe and need zero Python for ESP32 flashing.",
+        "In USB mode, Profiles and USB saves/opens encrypted .aguja profiles (including extended imager-profile-v2 Wi-Fi, NAS/cloud, literal env and tailnet settings) and edits an existing USB CFG without reflashing. In IoT · MCU mode, Flash Imager 1.3.0 auto-detects connected ESP32 chips over USB, bundles 6 prebuilt v1.4.0 firmwares for 11 boards, generates pure-JS 48 KiB NVS v2 partitions (SoftAP disabled by default), verifies serial boot and offers 1-click flash erase.",
         "For headless automation without Electron, Agent Skill 1.3.0 exposes the same GPT/FAT32 .img engine and ESP32 NVS v2 generator (iot-boards, iot-nvs) under Node 22+, stopping safely at verified files. Imager updates checks the signed catalogue and downloads verified packages only when you choose."
       ],
       "11": [
@@ -70,8 +70,8 @@
         "A writable 1.0-compatible USB, free DATA space and sufficient RAM are required. Pending generations are preserved as build bases; profile secrets and workspace are not copied into the system. Editing CFG alone does not upgrade an older USB."
       ],
       "24": [
-        "Validation of Rescue 1.1.2, Imager 1.2.1 and IoT ESP32",
-        "Published validation documents cover Rescue Disk 1.1.2 (BIOS/UEFI boots, encrypted LUKS profile unlock, persistent generations, rollback and tailnet identity), Flash Imager 1.2.1 on Linux and Windows (USB profiles, CFG editing and live ESP32-C6 + ESP32-S3-WROOM-1 N16R8 flashing with zero-Python Windows esptool.exe), and Agent Skill 1.3.0 deterministic bundles.",
+        "Validation of Rescue 1.1.3, Imager 1.3.0 and IoT ESP32",
+        "Published validation documents cover Rescue Disk 1.1.3 (BIOS/UEFI boots, encrypted LUKS profile unlock, persistent generations, rollback and tailnet identity), Flash Imager 1.3.0 on Linux and Windows (USB profiles, CFG editing and live ESP32-C6 + ESP32-S3-WROOM-1 N16R8 flashing with zero-Python Windows esptool.exe), and Agent Skill 1.3.0 deterministic bundles.",
         "Screenshots retain their labelled historical versions and synthetic QA data. Verified ESP32 hardware tests cover Seeed Studio XIAO ESP32-C6 and ESP32-S3-WROOM-1 N16R8; other ESP32 sub-variants ship compiled and packaged v1.4.0 firmwares pending individual field tests. Neither these checks nor client versions guarantee universal hardware, Secure Boot or third-party AI account access."
       ],
       "9": [
@@ -81,7 +81,7 @@
       ]
     },
     "create": "Step 8 · Prepare, flash and verify",
-    "image": "Rescue Disk 1.1.2 is the Linux you boot. ISO and IMG.ZST are hosted on this website; verified IMG parts, signed catalogue and checksums are on GitHub. Flash Imager verifies the signature and SHA-256. Decompress IMG.ZST before manual import; ISO is a separate BIOS/UEFI format, not a configurable IMG.",
+    "image": "Rescue Disk 1.1.3 is the Linux you boot. ISO, IMG.ZST, verified IMG parts, signed catalogue and checksums are all hosted on GitHub Releases. Flash Imager 1.3.0 verifies signature and SHA-256. Decompress IMG.ZST before manual import; ISO is a separate BIOS/UEFI format, not a configurable IMG.",
     "privacy": "Images, the signed catalogue, Imager packages and optional update downloads come from GitHub Releases, which processes requests under its own policy. Hosting may record technical data needed to operate the service.",
     "captureProvenance": "Actual VM captures; a controlled previous official Codex version was used for QA. The package demonstration is synthetic. Versions shown are not a promise of currently available updates.",
     "updateCaptions": {
@@ -94,9 +94,9 @@
     }
   },
   "es": {
-    "title": "Identidad tailnet y arranque fiable",
+    "title": "Arneses oficiales opcionales y skills portables",
     "intro": [
-      "1.1.2 corrige el guardado cifrado de identidad tailnet con perfiles ampliados del Imager y el arranque cuando una VM presenta el medio como disco fijo. Conserva las funciones de trabajo y energía de 1.1.1."
+      "1.1.3 publica una fábrica limpia con Codex 0.174.0 y OpenCode 1.19.6 integrados, instalación opcional con SHA-512 fijado para Claude Code y Antigravity, soporte cifrado de SKILL.md portables e ISO + IMG.ZST por debajo de 2 GiB directos en GitHub. Acompañada por Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -133,13 +133,13 @@
       ]
     ],
     "wizard": [
-      "Recorre Imagen, Conectividad, Acceso, Herramientas IA, Red privada, NAS y cloud, Discos cifrados y Crear disco para USB Rescue (ocho pasos), o cambia al modo IoT · MCU en Flash Imager 1.2.1 para el asistente ESP32 de 4 pasos. Perfiles y USB y Actualizaciones quedan fuera; al volver se conservan tus ajustes."
+      "Recorre Imagen, Conectividad, Acceso, Herramientas IA, Red privada, NAS y cloud, Discos cifrados y Crear disco para USB Rescue (ocho pasos), o cambia al modo IoT · MCU en Flash Imager 1.3.0 para el asistente ESP32 de 4 pasos. Perfiles y USB y Actualizaciones quedan fuera; al volver se conservan tus ajustes."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1: descargas, perfiles USB, IoT ESP32 y Agent Skill 1.3.0",
-        "Descarga el EXE portátil de Windows o AppImage, DEB o archivo portátil Linux de la release oficial v1.2.1. Ábrelo como usuario normal; solo las operaciones físicas sobre USB piden UAC/Polkit. La versión Windows incluye esptool.exe oficial y no necesita Python para flashear ESP32.",
-        "En modo USB, Perfiles y USB guarda y abre plantillas .aguja cifradas (incluyendo ajustes ampliados imager-profile-v2 de Wi-Fi, NAS/nube, variables literales y tailnet) y edita el CFG de un USB existente sin regrabar. En modo IoT · MCU, Flash Imager 1.2.1 detecta automáticamente el chip ESP32 por USB, integra 6 firmwares v1.4.0 precompilados para 11 placas, genera particiones NVS v2 de 48 KiB en JS puro (SoftAP desactivado por defecto), verifica el arranque por serie y permite borrar la flash en 1 clic.",
+        "Flash Imager 1.3.0: descargas, perfiles USB, IoT ESP32 y Agent Skill 1.3.0",
+        "Descarga el EXE portátil de Windows o AppImage, DEB o archivo portátil Linux de la release oficial v1.3.0. Ábrelo como usuario normal; solo las operaciones físicas sobre USB piden UAC/Polkit. La versión Windows incluye esptool.exe oficial y no necesita Python para flashear ESP32.",
+        "En modo USB, Perfiles y USB guarda y abre plantillas .aguja cifradas (incluyendo ajustes ampliados imager-profile-v2 de Wi-Fi, NAS/nube, variables literales y tailnet) y edita el CFG de un USB existente sin regrabar. En modo IoT · MCU, Flash Imager 1.3.0 detecta automáticamente el chip ESP32 por USB, integra 6 firmwares v1.4.0 precompilados para 11 placas, genera particiones NVS v2 de 48 KiB en JS puro (SoftAP desactivado por defecto), verifica el arranque por serie y permite borrar la flash en 1 clic.",
         "Para automatización sin ventana ni Electron, Agent Skill 1.3.0 ofrece el mismo motor GPT/FAT32 y generador ESP32 NVS v2 (iot-boards, iot-nvs) con Node 22+, deteniéndose en archivos verificados. Actualizaciones del Imager consulta el catálogo firmado y solo descarga cuando tú eliges."
       ],
       "11": [
@@ -164,8 +164,8 @@
         "Necesitas un USB escribible compatible con 1.0, espacio libre en DATA y RAM suficiente. La generación pendiente se conserva como base; los secretos del perfil y el workspace no se copian al sistema. Editar solo CFG no actualiza un USB antiguo."
       ],
       "24": [
-        "Validación de Rescue 1.1.2, Imager 1.2.1 e IoT ESP32",
-        "La documentación de validación cubre Rescue Disk 1.1.2 (arranques BIOS/UEFI, desbloqueo LUKS, generaciones persistentes, rollback e identidad tailnet), Flash Imager 1.2.1 en Linux y Windows (perfiles USB, edición CFG y flasheo real de ESP32-C6 y ESP32-S3-WROOM-1 N16R8 con esptool.exe sin Python en Windows) y paquetes deterministas de Agent Skill 1.3.0.",
+        "Validación de Rescue 1.1.3, Imager 1.3.0 e IoT ESP32",
+        "La documentación de validación cubre Rescue Disk 1.1.3 (arranques BIOS/UEFI, desbloqueo LUKS, generaciones persistentes, rollback e identidad tailnet), Flash Imager 1.3.0 en Linux y Windows (perfiles USB, edición CFG y flasheo real de ESP32-C6 y ESP32-S3-WROOM-1 N16R8 con esptool.exe sin Python en Windows) y paquetes deterministas de Agent Skill 1.3.0.",
         "Las capturas conservan sus versiones históricas indicadas y datos sintéticos de QA. Las pruebas físicas IoT cubren Seeed Studio XIAO ESP32-C6 y ESP32-S3-WROOM-1 N16R8; el resto de subfamilias ESP32 incluyen firmwares v1.4.0 compilados y empaquetados pendientes de ensayo físico individual. Estas comprobaciones no garantizan compatibilidad universal de hardware, Secure Boot ni cuentas IA externas."
       ],
       "9": [
@@ -175,7 +175,7 @@
       ]
     },
     "create": "Paso 8 · Preparar, grabar y verificar",
-    "image": "Rescue Disk 1.1.2 es el Linux que arrancas. ISO e IMG.ZST están en esta web; las partes verificadas de la IMG, el catálogo firmado y las sumas están en GitHub. Flash Imager verifica firma y SHA-256. Descomprime IMG.ZST antes de importarla; ISO es un formato BIOS/UEFI separado, no una IMG configurable.",
+    "image": "Rescue Disk 1.1.3 es el Linux que arrancas. ISO, IMG.ZST, partes verificadas de la IMG, catálogo firmado y sumas están en GitHub Releases. Flash Imager 1.3.0 verifica firma y SHA-256. Descomprime IMG.ZST antes de importarla; ISO es un formato BIOS/UEFI separado, no una IMG configurable.",
     "privacy": "Las imágenes, el catálogo firmado, los paquetes del Imager y las descargas opcionales de actualizaciones proceden de GitHub Releases, que procesa las solicitudes conforme a su política. El alojamiento puede registrar datos técnicos necesarios para operar el servicio.",
     "captureProvenance": "Capturas reales de la VM; QA con una versión oficial anterior de Codex controlada. La demostración de paquetes es sintética. Las versiones mostradas no prometen actualizaciones disponibles hoy.",
     "updateCaptions": {
@@ -188,9 +188,9 @@
     }
   },
   "fr": {
-    "title": "Identité tailnet et démarrage fiable",
+    "title": "Harnais officiels optionnels et skills portables",
     "intro": [
-      "1.1.2 corrige la sauvegarde chiffrée de l’identité tailnet avec les profils Imager étendus et le démarrage sur un disque présenté comme fixe par une VM. Les fonctions de 1.1.1 sont conservées."
+      "1.1.3 livre une image publique propre avec Codex 0.174.0 et OpenCode 1.19.6 intégrés, installation optionnelle SHA-512 pour Claude Code et Antigravity, support chiffré des SKILL.md portables et ISO + IMG.ZST sous 2 Gio directement sur GitHub. Accompagnée de Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -227,13 +227,13 @@
       ]
     ],
     "wizard": [
-      "Suivez les huit étapes USB (Image, Connectivité, Accès, Outils IA, Réseau privé, NAS et cloud, Disques chiffrés et Créer le disque) ou basculez en mode IoT · MCU dans Flash Imager 1.2.1 pour l’assistant ESP32 en 4 étapes. Profils/USB et Mises à jour restent hors assistant ; vos réglages sont conservés."
+      "Suivez les huit étapes USB (Image, Connectivité, Accès, Outils IA, Réseau privé, NAS et cloud, Disques chiffrés et Créer le disque) ou basculez en mode IoT · MCU dans Flash Imager 1.3.0 pour l’assistant ESP32 en 4 étapes. Profils/USB et Mises à jour restent hors assistant ; vos réglages sont conservés."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1 : téléchargements, profils USB, IoT ESP32 et Agent Skill 1.3.0",
-        "Téléchargez l’EXE Windows ou l’AppImage, DEB ou archive Linux depuis la release officielle v1.2.1. Lancez-le en utilisateur normal ; seules les écritures USB demandent UAC/Polkit. Windows inclut esptool.exe autonome sans Python pour flasher les cartes ESP32.",
-        "En mode USB, Profils/USB gère les modèles chiffrés .aguja (imager-profile-v2) et modifie le CFG sans réécrire DATA. En mode IoT · MCU, Flash Imager 1.2.1 détecte automatiquement la puce ESP32 par USB, embarque 6 firmwares v1.4.0 pour 11 cartes, génère la partition NVS v2 48 Kio en JS pur (SoftAP désactivé par défaut), vérifie le démarrage série et efface la flash en 1 clic.",
+        "Flash Imager 1.3.0 : téléchargements, profils USB, IoT ESP32 et Agent Skill 1.3.0",
+        "Téléchargez l’EXE Windows ou l’AppImage, DEB ou archive Linux depuis la release officielle v1.3.0. Lancez-le en utilisateur normal ; seules les écritures USB demandent UAC/Polkit. Windows inclut esptool.exe autonome sans Python pour flasher les cartes ESP32.",
+        "En mode USB, Profils/USB gère les modèles chiffrés .aguja (imager-profile-v2) et modifie le CFG sans réécrire DATA. En mode IoT · MCU, Flash Imager 1.3.0 détecte automatiquement la puce ESP32 par USB, embarque 6 firmwares v1.4.0 pour 11 cartes, génère la partition NVS v2 48 Kio en JS pur (SoftAP désactivé par défaut), vérifie le démarrage série et efface la flash en 1 clic.",
         "Pour l’automatisation sans interface, Agent Skill 1.3.0 expose le même moteur .img et générateur NVS v2 (iot-boards, iot-nvs) sous Node 22+, sans écriture matérielle automatique. Les mises à jour Imager vérifient le catalogue signé à la demande."
       ],
       "11": [
@@ -258,8 +258,8 @@
         "Clé compatible 1.0 inscriptible, espace DATA et RAM suffisants requis. La génération en attente sert de base ; secrets et workspace ne sont pas copiés. Modifier CFG ne modernise pas une ancienne clé."
       ],
       "24": [
-        "Validation de Rescue 1.1.2, Imager 1.2.1 et IoT ESP32",
-        "Les rapports de validation couvrent Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, générations persistantes, rollback et identité tailnet), Flash Imager 1.2.1 sous Linux et Windows (profils USB, édition CFG et flash réel ESP32-C6 / ESP32-S3-WROOM-1 N16R8 sans Python sous Windows) et Agent Skill 1.3.0.",
+        "Validation de Rescue 1.1.3, Imager 1.3.0 et IoT ESP32",
+        "Les rapports de validation couvrent Rescue Disk 1.1.3 (BIOS/UEFI, LUKS, générations persistantes, rollback et identité tailnet), Flash Imager 1.3.0 sous Linux et Windows (profils USB, édition CFG et flash réel ESP32-C6 / ESP32-S3-WROOM-1 N16R8 sans Python sous Windows) et Agent Skill 1.3.0.",
         "Les captures gardent leurs versions historiques et données synthétiques. Les essais matériels IoT couvrent XIAO ESP32-C6 et ESP32-S3-WROOM-1 N16R8 ; les autres variantes ESP32 embarquent des firmwares v1.4.0 compilés. Ces tests ne garantissent pas tout matériel, Secure Boot ni les comptes IA tiers."
       ],
       "9": [
@@ -269,7 +269,7 @@
       ]
     },
     "create": "Étape 8 · Préparer, écrire et vérifier",
-    "image": "Rescue Disk 1.1.2 est le Linux à démarrer. ISO et IMG.ZST sont sur ce site ; les parties IMG vérifiées, le catalogue signé et les sommes sont sur GitHub. Imager vérifie signature et SHA-256. Décompressez IMG.ZST avant import ; l’ISO BIOS/UEFI n’est pas une IMG configurable.",
+    "image": "Rescue Disk 1.1.3 est le Linux à démarrer. ISO, IMG.ZST, parties IMG vérifiées, catalogue signé et sommes sont sur GitHub Releases. Flash Imager 1.3.0 vérifie signature et SHA-256. Décompressez IMG.ZST avant import ; l’ISO BIOS/UEFI n’est pas une IMG configurable.",
     "privacy": "Images, catalogue signé, paquets Imager et téléchargements facultatifs de mises à jour proviennent de GitHub Releases, selon sa politique. L’hébergement peut enregistrer les données techniques nécessaires au service.",
     "captureProvenance": "Captures réelles de VM ; QA avec une ancienne version officielle contrôlée de Codex. Démonstration de paquet synthétique. Les versions ne promettent pas des mises à jour disponibles aujourd’hui.",
     "updateCaptions": {
@@ -282,9 +282,9 @@
     }
   },
   "de": {
-    "title": "Tailnet-Identität und zuverlässiger Start",
+    "title": "Optionale offizielle Harnesses & portable Skills",
     "intro": [
-      "1.1.2 korrigiert das verschlüsselte Speichern der Tailnet-Identität bei erweiterten Imager-Profilen und den VM-Start mit fest eingebundenem Medium. Die Funktionen von 1.1.1 bleiben erhalten."
+      "1.1.3 liefert eine saubere öffentliche Basis mit integriertem Codex 0.174.0 und OpenCode 1.19.6, SHA-512-geprüfter Opt-in-Installation für Claude Code und Antigravity, verschlüsselten portablen SKILL.md-Dateien sowie ISO + IMG.ZST unter 2 GiB direkt auf GitHub. Begleitet von Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -321,13 +321,13 @@
       ]
     ],
     "wizard": [
-      "Folge den acht USB-Schritten (Image, Konnektivität, Zugang, KI-Tools, Privates Netz, NAS & Cloud, Verschlüsselte Datenträger und Datenträger erstellen) oder wechsle in Flash Imager 1.2.1 in den 4-stufigen IoT-·-MCU-Modus für ESP32-Boards. Profile/USB und Updates liegen außerhalb; Einstellungen bleiben erhalten."
+      "Folge den acht USB-Schritten (Image, Konnektivität, Zugang, KI-Tools, Privates Netz, NAS & Cloud, Verschlüsselte Datenträger und Datenträger erstellen) oder wechsle in Flash Imager 1.3.0 in den 4-stufigen IoT-·-MCU-Modus für ESP32-Boards. Profile/USB und Updates liegen außerhalb; Einstellungen bleiben erhalten."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1: Downloads, USB-Profile, ESP32 IoT und Agent Skill 1.3.0",
-        "Lade Windows-EXE oder Linux-AppImage, DEB oder Archiv aus dem offiziellen Release v1.2.1. Als normaler Benutzer starten; nur USB-Schreibvorgänge fragen UAC/Polkit an. Windows enthält eigenständiges esptool.exe ohne Python.",
-        "Im USB-Modus verwaltet Profile/USB verschlüsselte .aguja-Vorlagen (imager-profile-v2) und bearbeitet CFG ohne DATA zu löschen. Im IoT-·-MCU-Modus erkennt Flash Imager 1.2.1 angeschlossene ESP32-Chips automatisch, bündelt 6 v1.4.0-Firmwares für 11 Boards, erzeugt 48-KiB-NVS-v2-Partitionen in reinem JS (SoftAP standardmäßig aus), prüft den seriellen Start und löscht Flash per Klick.",
+        "Flash Imager 1.3.0: Downloads, USB-Profile, ESP32 IoT und Agent Skill 1.3.0",
+        "Lade Windows-EXE oder Linux-AppImage, DEB oder Archiv aus dem offiziellen Release v1.3.0. Als normaler Benutzer starten; nur USB-Schreibvorgänge fragen UAC/Polkit an. Windows enthält eigenständiges esptool.exe ohne Python.",
+        "Im USB-Modus verwaltet Profile/USB verschlüsselte .aguja-Vorlagen (imager-profile-v2) und bearbeitet CFG ohne DATA zu löschen. Im IoT-·-MCU-Modus erkennt Flash Imager 1.3.0 angeschlossene ESP32-Chips automatisch, bündelt 6 v1.4.0-Firmwares für 11 Boards, erzeugt 48-KiB-NVS-v2-Partitionen in reinem JS (SoftAP standardmäßig aus), prüft den seriellen Start und löscht Flash per Klick.",
         "Für Headless-Automatisierung ohne Electron bietet Agent Skill 1.3.0 dieselbe .img-Engine und den ESP32-NVS-v2-Generator (iot-boards, iot-nvs) unter Node 22+, ohne automatisches Flashen. Imager-Updates prüfen den signierten Katalog nur auf Wunsch."
       ],
       "11": [
@@ -352,8 +352,8 @@
         "Beschreibbarer 1.0-kompatibler USB, freier DATA-Speicher und genug RAM erforderlich. Die ausstehende Generation bleibt Grundlage; Geheimnisse und Workspace werden nicht kopiert. CFG-Bearbeitung aktualisiert keinen alten USB."
       ],
       "24": [
-        "Validierung von Rescue 1.1.2, Imager 1.2.1 und IoT ESP32",
-        "Die Prüfberichte decken Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, persistente Generationen, Rollback, Tailnet-Identität), Flash Imager 1.2.1 unter Linux und Windows (USB-Profile, CFG-Bearbeitung und echtes Flashen auf ESP32-C6 und ESP32-S3-WROOM-1 N16R8 ohne Python unter Windows) sowie Agent Skill 1.3.0 ab.",
+        "Validierung von Rescue 1.1.3, Imager 1.3.0 und IoT ESP32",
+        "Die Prüfberichte decken Rescue Disk 1.1.3 (BIOS/UEFI, LUKS, persistente Generationen, Rollback, Tailnet-Identität), Flash Imager 1.3.0 unter Linux und Windows (USB-Profile, CFG-Bearbeitung und echtes Flashen auf ESP32-C6 und ESP32-S3-WROOM-1 N16R8 ohne Python unter Windows) sowie Agent Skill 1.3.0 ab.",
         "Aufnahmen behalten ihre historischen Versionen und synthetischen Daten. Physische IoT-Tests erfolgten auf XIAO ESP32-C6 und ESP32-S3-WROOM-1 N16R8; weitere ESP32-Varianten enthalten kompilierte v1.4.0-Firmwares. Dies garantiert weder universelle Hardware noch Secure Boot oder Anbieterkonten."
       ],
       "9": [
@@ -363,7 +363,7 @@
       ]
     },
     "create": "Schritt 8 · Vorbereiten, schreiben und prüfen",
-    "image": "Rescue Disk 1.1.2 ist das bootfähige Linux. ISO und IMG.ZST liegen auf dieser Website; geprüfte IMG-Teile, signierter Katalog und Prüfsummen auf GitHub. Imager prüft Signatur und SHA-256. IMG.ZST vor dem Import entpacken; die BIOS-/UEFI-ISO ist keine konfigurierbare IMG.",
+    "image": "Rescue Disk 1.1.3 ist das bootfähige Linux. ISO, IMG.ZST, geprüfte IMG-Teile, signierter Katalog und Prüfsummen liegen auf GitHub Releases. Flash Imager 1.3.0 prüft Signatur und SHA-256. IMG.ZST vor dem Import entpacken; die BIOS-/UEFI-ISO ist keine konfigurierbare IMG.",
     "privacy": "Images, signierter Katalog, Imager-Pakete und optionale Update-Downloads stammen von GitHub Releases gemäß dessen Richtlinien. Das Hosting kann erforderliche technische Betriebsdaten protokollieren.",
     "captureProvenance": "Echte VM-Aufnahmen; QA mit kontrollierter älterer offizieller Codex-Version. Paketdemo synthetisch. Gezeigte Versionen versprechen keine heute verfügbaren Updates.",
     "updateCaptions": {
@@ -376,9 +376,9 @@
     }
   },
   "pt": {
-    "title": "Identidade tailnet e arranque fiável",
+    "title": "Harnesses oficiais opcionais e skills portáteis",
     "intro": [
-      "1.1.2 corrige a gravação cifrada da identidade tailnet com perfis Imager avançados e o arranque quando a VM apresenta o suporte como disco fixo. Mantém as funções de 1.1.1."
+      "1.1.3 traz uma imagem pública limpa com Codex 0.174.0 e OpenCode 1.19.6 integrados, instalação opcional verificada por SHA-512 para Claude Code e Antigravity, suporte cifrado a SKILL.md portáteis e ISO + IMG.ZST abaixo de 2 GiB diretamente no GitHub. Acompanhada pelo Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -415,13 +415,13 @@
       ]
     ],
     "wizard": [
-      "Segue os oito passos USB (Imagem, Conectividade, Acesso, Ferramentas IA, Rede privada, NAS e cloud, Discos encriptados e Criar disco) ou alterna para IoT · MCU no Flash Imager 1.2.1 para o assistente ESP32 de 4 passos. Perfis/USB e Atualizações ficam fora; ao voltar, os ajustes mantêm-se."
+      "Segue os oito passos USB (Imagem, Conectividade, Acesso, Ferramentas IA, Rede privada, NAS e cloud, Discos encriptados e Criar disco) ou alterna para IoT · MCU no Flash Imager 1.3.0 para o assistente ESP32 de 4 passos. Perfis/USB e Atualizações ficam fora; ao voltar, os ajustes mantêm-se."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1: transferências, perfis USB, IoT ESP32 e Agent Skill 1.3.0",
-        "Obtém o EXE portátil Windows ou AppImage, DEB ou arquivo Linux da release oficial v1.2.1. Abre como utilizador normal; apenas operações físicas em USB pedem UAC/Polkit. O Windows inclui esptool.exe autónomo sem Python.",
-        "No modo USB, Perfis/USB guarda e abre modelos cifrados .aguja (imager-profile-v2) e edita o CFG sem regravar DATA. No modo IoT · MCU, o Flash Imager 1.2.1 deteta automaticamente o chip ESP32 por USB, integra 6 firmwares v1.4.0 para 11 placas, gera partições NVS v2 de 48 KiB em JS puro (SoftAP desativado por defeito), verifica o arranque série e apaga flash num clique.",
+        "Flash Imager 1.3.0: transferências, perfis USB, IoT ESP32 e Agent Skill 1.3.0",
+        "Obtém o EXE portátil Windows ou AppImage, DEB ou arquivo Linux da release oficial v1.3.0. Abre como utilizador normal; apenas operações físicas em USB pedem UAC/Polkit. O Windows inclui esptool.exe autónomo sem Python.",
+        "No modo USB, Perfis/USB guarda e abre modelos cifrados .aguja (imager-profile-v2) e edita o CFG sem regravar DATA. No modo IoT · MCU, o Flash Imager 1.3.0 deteta automaticamente o chip ESP32 por USB, integra 6 firmwares v1.4.0 para 11 placas, gera partições NVS v2 de 48 KiB em JS puro (SoftAP desativado por defeito), verifica o arranque série e apaga flash num clique.",
         "Para automação sem janela nem Electron, a Agent Skill 1.3.0 fornece o mesmo motor .img e gerador NVS v2 (iot-boards, iot-nvs) com Node 22+, parando em ficheiros verificados. Atualizações do Imager validam o catálogo assinado a pedido."
       ],
       "11": [
@@ -446,8 +446,8 @@
         "USB gravável compatível com 1.0, espaço DATA e RAM suficientes. A geração pendente é preservada como base; segredos e workspace não são copiados. Editar CFG não atualiza um USB antigo."
       ],
       "24": [
-        "Validação de Rescue 1.1.2, Imager 1.2.1 e IoT ESP32",
-        "Os relatórios cobrem Rescue Disk 1.1.2 (arranques BIOS/UEFI, LUKS, gerações persistentes, rollback e identidade tailnet), Flash Imager 1.2.1 em Linux e Windows (perfis USB, edição CFG e gravação real em ESP32-C6 e ESP32-S3-WROOM-1 N16R8 sem Python no Windows) e Agent Skill 1.3.0.",
+        "Validação de Rescue 1.1.3, Imager 1.3.0 e IoT ESP32",
+        "Os relatórios cobrem Rescue Disk 1.1.3 (arranques BIOS/UEFI, LUKS, gerações persistentes, rollback e identidade tailnet), Flash Imager 1.3.0 em Linux e Windows (perfis USB, edição CFG e gravação real em ESP32-C6 e ESP32-S3-WROOM-1 N16R8 sem Python no Windows) e Agent Skill 1.3.0.",
         "As capturas preservam versões históricas e dados sintéticos. Testes físicos IoT cobriram XIAO ESP32-C6 e ESP32-S3-WROOM-1 N16R8; as restantes variantes ESP32 levam firmwares v1.4.0 compilados. Não garantem hardware universal, Secure Boot nem contas IA externas."
       ],
       "9": [
@@ -457,7 +457,7 @@
       ]
     },
     "create": "Passo 8 · Preparar, gravar e verificar",
-    "image": "Rescue Disk 1.1.2 é o Linux de arranque. ISO e IMG.ZST estão neste site; partes IMG verificadas, catálogo assinado e somas estão no GitHub. Imager verifica assinatura e SHA-256. Descomprime IMG.ZST antes de importar; a ISO BIOS/UEFI não é uma IMG configurável.",
+    "image": "Rescue Disk 1.1.3 é o Linux de arranque. ISO, IMG.ZST, partes IMG verificadas, catálogo assinado e somas estão no GitHub Releases. Flash Imager 1.3.0 verifica assinatura e SHA-256. Descomprime IMG.ZST antes de importar; a ISO BIOS/UEFI não é uma IMG configurável.",
     "privacy": "Imagens, catálogo assinado, pacotes Imager e transferências opcionais de atualizações vêm de GitHub Releases, segundo a sua política. O alojamento pode registar dados técnicos necessários ao serviço.",
     "captureProvenance": "Capturas reais da VM; QA com versão oficial anterior controlada de Codex. Pacote demonstrativo sintético. Versões não garantem atualizações disponíveis hoje.",
     "updateCaptions": {
@@ -470,9 +470,9 @@
     }
   },
   "it": {
-    "title": "Identità tailnet e avvio affidabile",
+    "title": "Harness ufficiali opzionali e skill portatili",
     "intro": [
-      "1.1.2 corregge il salvataggio cifrato dell’identità tailnet con profili Imager estesi e l’avvio quando una VM presenta il supporto come disco fisso. Mantiene le funzioni di 1.1.1."
+      "1.1.3 offre una build pubblica pulita con Codex 0.174.0 e OpenCode 1.19.6 integrati, installazione opzionale verificata SHA-512 per Claude Code e Antigravity, supporto cifrato per SKILL.md portatili e ISO + IMG.ZST sotto i 2 GiB direttamente su GitHub. Abbinata a Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -509,13 +509,13 @@
       ]
     ],
     "wizard": [
-      "Segui gli otto passaggi USB (Immagine, Connettività, Accesso, Strumenti IA, Rete privata, NAS e cloud, Dischi cifrati e Crea disco) oppure passa a IoT · MCU in Flash Imager 1.2.1 per la procedura ESP32 in 4 passaggi. Profili/USB e Aggiornamenti restano esterni; le impostazioni sono preservate."
+      "Segui gli otto passaggi USB (Immagine, Connettività, Accesso, Strumenti IA, Rete privata, NAS e cloud, Dischi cifrati e Crea disco) oppure passa a IoT · MCU in Flash Imager 1.3.0 per la procedura ESP32 in 4 passaggi. Profili/USB e Aggiornamenti restano esterni; le impostazioni sono preservate."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1: download, profili USB, IoT ESP32 e Agent Skill 1.3.0",
-        "Scarica l’EXE Windows o AppImage, DEB o archivio Linux dalla release ufficiale v1.2.1. Avvialo come utente normale; solo le scritture USB richiedono UAC/Polkit. Windows integra esptool.exe autonomo senza Python.",
-        "In modalità USB, Profili/USB salva/apre modelli cifrati .aguja (imager-profile-v2) e modifica il CFG senza riscrivere DATA. In modalità IoT · MCU, Flash Imager 1.2.1 rileva automaticamente il chip ESP32 via USB, integra 6 firmware v1.4.0 per 11 schede, genera partizioni NVS v2 da 48 KiB in JS puro (SoftAP disattivato), verifica l’avvio seriale e cancella la flash in 1 clic.",
+        "Flash Imager 1.3.0: download, profili USB, IoT ESP32 e Agent Skill 1.3.0",
+        "Scarica l’EXE Windows o AppImage, DEB o archivio Linux dalla release ufficiale v1.3.0. Avvialo come utente normale; solo le scritture USB richiedono UAC/Polkit. Windows integra esptool.exe autonomo senza Python.",
+        "In modalità USB, Profili/USB salva/apre modelli cifrati .aguja (imager-profile-v2) e modifica il CFG senza riscrivere DATA. In modalità IoT · MCU, Flash Imager 1.3.0 rileva automaticamente il chip ESP32 via USB, integra 6 firmware v1.4.0 per 11 schede, genera partizioni NVS v2 da 48 KiB in JS puro (SoftAP disattivato), verifica l’avvio seriale e cancella la flash in 1 clic.",
         "Per automazione headless senza Electron, Agent Skill 1.3.0 offre lo stesso motore .img e generatore NVS v2 (iot-boards, iot-nvs) con Node 22+, fermandosi ai file verificati. Gli aggiornamenti Imager controllano il catalogo firmato su richiesta."
       ],
       "11": [
@@ -540,8 +540,8 @@
         "Servono USB scrivibile compatibile con 1.0, spazio DATA e RAM. La generazione in attesa resta la base; segreti e workspace non vengono copiati. Modificare CFG non aggiorna una vecchia USB."
       ],
       "24": [
-        "Validazione di Rescue 1.1.2, Imager 1.2.1 e IoT ESP32",
-        "I documenti di validazione coprono Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, generazioni persistenti, rollback e identità tailnet), Flash Imager 1.2.1 su Linux e Windows (profili USB, modifica CFG e scrittura reale su ESP32-C6 e ESP32-S3-WROOM-1 N16R8 senza Python su Windows) e Agent Skill 1.3.0.",
+        "Validazione di Rescue 1.1.3, Imager 1.3.0 e IoT ESP32",
+        "I documenti di validazione coprono Rescue Disk 1.1.3 (BIOS/UEFI, LUKS, generazioni persistenti, rollback e identità tailnet), Flash Imager 1.3.0 su Linux e Windows (profili USB, modifica CFG e scrittura reale su ESP32-C6 e ESP32-S3-WROOM-1 N16R8 senza Python su Windows) e Agent Skill 1.3.0.",
         "Le schermate mantengono versioni storiche e dati sintetici. I test hardware IoT coprono XIAO ESP32-C6 ed ESP32-S3-WROOM-1 N16R8; le altre varianti ESP32 includono firmware v1.4.0 compilati. Non garantiscono hardware universale, Secure Boot o account IA esterni."
       ],
       "9": [
@@ -551,7 +551,7 @@
       ]
     },
     "create": "Passo 8 · Preparare, scrivere e verificare",
-    "image": "Rescue Disk 1.1.2 è il Linux avviabile. ISO e IMG.ZST sono su questo sito; parti IMG verificate, catalogo firmato e checksum sono su GitHub. Imager verifica firma e SHA-256. Decomprimi IMG.ZST prima dell’importazione; l’ISO BIOS/UEFI non è una IMG configurabile.",
+    "image": "Rescue Disk 1.1.3 è il Linux avviabile. ISO, IMG.ZST, parti IMG verificate, catalogo firmato e checksum sono su GitHub Releases. Flash Imager 1.3.0 verifica firma e SHA-256. Decomprimi IMG.ZST prima dell’importazione; l’ISO BIOS/UEFI non è una IMG configurabile.",
     "privacy": "Immagini, catalogo firmato, pacchetti Imager e download opzionali di aggiornamenti provengono da GitHub Releases, secondo la sua politica. L’hosting può registrare dati tecnici necessari al servizio.",
     "captureProvenance": "Catture reali della VM; QA con versione ufficiale precedente controllata di Codex. Pacchetto dimostrativo sintetico. Le versioni non promettono aggiornamenti disponibili oggi.",
     "updateCaptions": {
@@ -564,9 +564,9 @@
     }
   },
   "nl": {
-    "title": "Tailnet-identiteit en betrouwbaar opstarten",
+    "title": "Optionele officiële harnesses & draagbare skills",
     "intro": [
-      "1.1.2 herstelt versleutelde opslag van de tailnet-identiteit bij uitgebreide Imager-profielen en opstarten wanneer een VM het medium als vaste schijf presenteert. Functies van 1.1.1 blijven behouden."
+      "1.1.3 levert een schone publieke basis met Codex 0.174.0 en OpenCode 1.19.6 ingebouwd, optionele SHA-512-geverifieerde installatie voor Claude Code en Antigravity, versleutelde draagbare SKILL.md-bestanden en ISO + IMG.ZST onder 2 GiB direct op GitHub. Samen met Flash Imager 1.3.0."
     ],
     "features": [
       [
@@ -603,13 +603,13 @@
       ]
     ],
     "wizard": [
-      "Volg de acht USB-stappen (Image, Connectiviteit, Toegang, AI-tools, Privénetwerk, NAS en cloud, Versleutelde schijven en Schijf maken) of schakel in Flash Imager 1.2.1 naar IoT · MCU voor de 4-staps ESP32-wizard. Profielen/USB en Updates staan apart; instellingen blijven behouden."
+      "Volg de acht USB-stappen (Image, Connectiviteit, Toegang, AI-tools, Privénetwerk, NAS en cloud, Versleutelde schijven en Schijf maken) of schakel in Flash Imager 1.3.0 naar IoT · MCU voor de 4-staps ESP32-wizard. Profielen/USB en Updates staan apart; instellingen blijven behouden."
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1: downloads, USB-profielen, ESP32 IoT en Agent Skill 1.3.0",
-        "Download de Windows EXE of Linux AppImage, DEB of draagbaar archief uit release v1.2.1. Start als gewone gebruiker; alleen fysiek USB-schrijven vraagt UAC/Polkit. Windows bevat zelfstandige esptool.exe zonder Python.",
-        "In USB-modus beheert Profielen/USB versleutelde .aguja-sjablonen (imager-profile-v2) en bewerkt CFG zonder DATA te wissen. In IoT · MCU-modus herkent Flash Imager 1.2.1 ESP32-chips via USB, bundelt 6 v1.4.0-firmwares voor 11 boards, bouwt 48 KiB NVS v2 in pure JS (SoftAP standaard uit), verifieert seriële opstart en wist flash met 1 klik.",
+        "Flash Imager 1.3.0: downloads, USB-profielen, ESP32 IoT en Agent Skill 1.3.0",
+        "Download de Windows EXE of Linux AppImage, DEB of draagbaar archief uit release v1.3.0. Start als gewone gebruiker; alleen fysiek USB-schrijven vraagt UAC/Polkit. Windows bevat zelfstandige esptool.exe zonder Python.",
+        "In USB-modus beheert Profielen/USB versleutelde .aguja-sjablonen (imager-profile-v2) en bewerkt CFG zonder DATA te wissen. In IoT · MCU-modus herkent Flash Imager 1.3.0 ESP32-chips via USB, bundelt 6 v1.4.0-firmwares voor 11 boards, bouwt 48 KiB NVS v2 in pure JS (SoftAP standaard uit), verifieert seriële opstart en wist flash met 1 klik.",
         "Voor headless automatisering zonder Electron biedt Agent Skill 1.3.0 dezelfde .img-engine en ESP32 NVS v2-generator (iot-boards, iot-nvs) onder Node 22+, zonder automatisch te flashen. Imager-updates controleren de gesigneerde catalogus op verzoek."
       ],
       "11": [
@@ -634,8 +634,8 @@
         "Schrijfbare 1.0-compatibele USB, vrije DATA-ruimte en voldoende RAM vereist. De wachtende generatie blijft basis; geheimen en workspace worden niet gekopieerd. Alleen CFG bewerken werkt een oude USB niet bij."
       ],
       "24": [
-        "Validatie van Rescue 1.1.2, Imager 1.2.1 en IoT ESP32",
-        "De validatiedocumentatie dekt Rescue Disk 1.1.2 (BIOS/UEFI, LUKS, persistente generaties, rollback en tailnet-identiteit), Flash Imager 1.2.1 op Linux en Windows (USB-profielen, CFG-bewerking en echte ESP32-C6 + ESP32-S3-WROOM-1 N16R8-flash zonder Python op Windows) en Agent Skill 1.3.0.",
+        "Validatie van Rescue 1.1.3, Imager 1.3.0 en IoT ESP32",
+        "De validatiedocumentatie dekt Rescue Disk 1.1.3 (BIOS/UEFI, LUKS, persistente generaties, rollback en tailnet-identiteit), Flash Imager 1.3.0 op Linux en Windows (USB-profielen, CFG-bewerking en echte ESP32-C6 + ESP32-S3-WROOM-1 N16R8-flash zonder Python op Windows) en Agent Skill 1.3.0.",
         "Schermafbeeldingen behouden historische versies en synthetische testdata. Fysieke IoT-tests dekken XIAO ESP32-C6 en ESP32-S3-WROOM-1 N16R8; overige ESP32-varianten bevatten gecompileerde v1.4.0-firmwares. Geen universele hardware-, Secure Boot- of providergarantie."
       ],
       "9": [
@@ -645,7 +645,7 @@
       ]
     },
     "create": "Stap 8 · Voorbereiden, schrijven en controleren",
-    "image": "Rescue Disk 1.1.2 is de Linux die je opstart. ISO en IMG.ZST staan op deze website; gecontroleerde IMG-delen, ondertekende catalogus en controlesommen op GitHub. Imager controleert handtekening en SHA-256. Pak IMG.ZST uit vóór import; de BIOS-/UEFI-ISO is geen configureerbare IMG.",
+    "image": "Rescue Disk 1.1.3 is de Linux die je opstart. ISO, IMG.ZST, gecontroleerde IMG-delen, ondertekende catalogus en controlesommen staan op GitHub Releases. Flash Imager 1.3.0 controleert handtekening en SHA-256. Pak IMG.ZST uit vóór import; de BIOS-/UEFI-ISO is geen configureerbare IMG.",
     "privacy": "Images, ondertekende catalogus, Imager-pakketten en optionele updatedownloads komen van GitHub Releases volgens hun beleid. Hosting kan noodzakelijke technische bedrijfsgegevens vastleggen.",
     "captureProvenance": "Echte VM-opnamen; QA met een gecontroleerde oudere officiële Codex-versie. Synthetische pakketdemo. Versies beloven geen vandaag beschikbare updates.",
     "updateCaptions": {
@@ -658,9 +658,9 @@
     }
   },
   "zh": {
-    "title": "Tailnet 身份与可靠启动",
+    "title": "可选官方工具与加密便携 Skills",
     "intro": [
-      "1.1.2 修复扩展 Imager 配置的 tailnet 身份加密保存，以及虚拟机将启动介质识别为固定磁盘时的启动问题。保留 1.1.1 的工作台与电源功能。"
+      "1.1.3 提供干净的公开基础镜像，内置 Codex 0.174.0 与 OpenCode 1.19.6，支持通过 SHA-512 校验按需安装 Claude Code 与 Antigravity、加密便携 SKILL.md，以及小于 2 GiB 的 ISO 与 IMG.ZST 直传 GitHub Releases。配套发布 Flash Imager 1.3.0。"
     ],
     "features": [
       [
@@ -697,13 +697,13 @@
       ]
     ],
     "wizard": [
-      "按 USB 救援盘的 8 个步骤操作（镜像、连接、访问、AI 工具、私有网络、NAS 与云端、加密磁盘、创建磁盘），或在 Flash Imager 1.2.1 中切换到 IoT · MCU 模式使用 4 步 ESP32 烧录向导。配置文件/USB 与更新工具独立于向导之外，返回时保留当前设置。"
+      "按 USB 救援盘的 8 个步骤操作（镜像、连接、访问、AI 工具、私有网络、NAS 与云端、加密磁盘、创建磁盘），或在 Flash Imager 1.3.0 中切换到 IoT · MCU 模式使用 4 步 ESP32 烧录向导。配置文件/USB 与更新工具独立于向导之外，返回时保留当前设置。"
     ],
     "sections": {
       "4": [
-        "Flash Imager 1.2.1：下载、USB 配置、ESP32 IoT 与 Agent Skill 1.3.0",
-        "从官方 v1.2.1 发布页下载 Windows 便携 EXE 或 Linux AppImage、DEB、便携压缩包。以普通用户身份运行，仅物理 USB 写入请求 UAC/Polkit。Windows 版本内置独立 esptool.exe，烧录 ESP32 无需安装 Python。",
-        "在 USB 模式下，“配置与 USB”可保存/打开加密 .aguja 模板（支持 imager-profile-v2 扩展项）并直接编辑现有 U 盘 CFG 而不覆盖 DATA。在 IoT · MCU 模式下，Flash Imager 1.2.1 自动识别 USB 连接的 ESP32 芯片，内置覆盖 11 款开发板的 6 套 v1.4.0 固件，纯 JS 生成 48 KiB NVS v2 分区（默认关闭 SoftAP），支持串口启动验证与一键清空闪存。",
+        "Flash Imager 1.3.0：下载、USB 配置、ESP32 IoT 与 Agent Skill 1.3.0",
+        "从官方 v1.3.0 发布页下载 Windows 便携 EXE 或 Linux AppImage、DEB、便携压缩包。以普通用户身份运行，仅物理 USB 写入请求 UAC/Polkit。Windows 版本内置独立 esptool.exe，烧录 ESP32 无需安装 Python。",
+        "在 USB 模式下，“配置与 USB”可保存/打开加密 .aguja 模板（支持 imager-profile-v2 扩展项）并直接编辑现有 U 盘 CFG 而不覆盖 DATA。在 IoT · MCU 模式下，Flash Imager 1.3.0 自动识别 USB 连接的 ESP32 芯片，内置覆盖 11 款开发板的 6 套 v1.4.0 固件，纯 JS 生成 48 KiB NVS v2 分区（默认关闭 SoftAP），支持串口启动验证与一键清空闪存。",
         "如需无界面自动化，Agent Skill 1.3.0 在 Node 22+ 下提供相同的 .img 引擎与 ESP32 NVS v2 生成器（iot-boards、iot-nvs），仅生成校验文件而不自动烧录设备。Imager 更新仅在你选择时校验签名目录并下载。"
       ],
       "11": [
@@ -728,8 +728,8 @@
         "需要兼容 1.0 的可写 USB、足够 DATA 空间及 RAM。保留待启动代作为基础，不复制个人密钥和 workspace。仅编辑 CFG 不会更新旧 USB 系统。"
       ],
       "24": [
-        "Rescue 1.1.2、Imager 1.2.1 与 IoT ESP32 验证范围",
-        "发布验证文档涵盖 Rescue Disk 1.1.2（BIOS/UEFI 启动、LUKS 解锁、持久化代次、回滚与 tailnet 身份）、Linux 与 Windows 下的 Flash Imager 1.2.1（USB 配置、CFG 编辑以及 ESP32-C6 与 ESP32-S3-WROOM-1 N16R8 实机烧录，Windows 免 Python）以及 Agent Skill 1.3.0 确定性压缩包。",
+        "Rescue 1.1.3、Imager 1.3.0 与 IoT ESP32 验证范围",
+        "发布验证文档涵盖 Rescue Disk 1.1.3（BIOS/UEFI 启动、LUKS 解锁、持久化代次、回滚与 tailnet 身份）、Linux 与 Windows 下的 Flash Imager 1.3.0（USB 配置、CFG 编辑以及 ESP32-C6 与 ESP32-S3-WROOM-1 N16R8 实机烧录，Windows 免 Python）以及 Agent Skill 1.3.0 确定性压缩包。",
         "截图保留其标注的历史版本与合成测试数据。IoT 实机验证覆盖 Seeed Studio XIAO ESP32-C6 与 ESP32-S3-WROOM-1 N16R8，其余 ESP32 子系列随附已编译打包的 v1.4.0 固件。测试结果不代表对所有硬件、Secure Boot 或第三方 AI 账户的通用保证。"
       ],
       "9": [
@@ -739,7 +739,7 @@
       ]
     },
     "create": "步骤 8 · 准备、写入与验证",
-    "image": "Rescue Disk 1.1.2 是可启动 Linux。ISO 和 IMG.ZST 托管在本站；已校验的 IMG 分卷、签名目录和校验和位于 GitHub。Imager 验证签名和 SHA-256。手动导入前须解压 IMG.ZST；BIOS/UEFI ISO 不是可配置 IMG。",
+    "image": "Rescue Disk 1.1.3 是可启动 Linux。ISO、IMG.ZST、已校验的 IMG 分卷、签名目录和校验和均托管于 GitHub Releases。Flash Imager 1.3.0 验证签名和 SHA-256。手动导入前须解压 IMG.ZST；BIOS/UEFI ISO 不是可配置 IMG。",
     "privacy": "镜像、签名目录、Imager 软件包及可选更新下载来自 GitHub Releases，按其政策处理请求。托管服务可记录运行服务所需的技术数据。",
     "captureProvenance": "真实虚拟机截图；QA 使用受控的旧版官方 Codex。软件包演示为合成测试。图中版本不代表今天必有可用更新。",
     "updateCaptions": {

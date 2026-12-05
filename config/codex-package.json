@@ -1,6 +1,6 @@
 {
-  "version": "0.162.1",
-  "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.162.1.tgz",
+  "version": "0.174.0",
+  "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.174.0.tgz",
   "algorithm": "sha512",
-  "digest": "35665d8bf931ca3bfff0450616ea73886537f18ca57ae81944ce095e06395c51fb15499a140df73594b6066ab41cf6b37fb4b78c94105ac67f8c02bd8ecad5dd"
+  "digest": "94f39350f9fdebcf0eb57b2d91f61b965cd3aef3a375040ee67e99f64ebe1fa4781bc627e9920950b0650e80c2126664424461241d1ea214f68bb3e38d88f14d"
 }

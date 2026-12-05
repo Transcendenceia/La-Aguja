@@ -1,20 +1,30 @@
 #!/bin/bash
 set -euo pipefail
 PROJECT=$(cd "$(dirname "$0")/.." && pwd)
-ROOT=$(realpath "${AGUJA_ROOT:-$PROJECT/build/rootfs}")
-[[ $ROOT == "$PROJECT/build/"* && -f $ROOT/etc/debian_version ]] || exit 1
-BUILD="${AGUJA_BUILD:-$PROJECT/build}"
-ISO_TREE="$BUILD/iso"
-DIST="${AGUJA_DIST:-$PROJECT/dist}"
-VERSION=$(cat "$PROJECT/VERSION")
-# Provider clients retain their own terms; NOTICE.md accompanies every image.
-# Public output always starts from an audited factory root, never an operator live.
+# Public output always starts from a separate factory root.
 [[ $# == 1 && ( $1 == --personal || $1 == --public ) ]] || { echo 'Usa --personal o --public (raíz de fábrica limpia)'; exit 1; }
 DISTRIBUTION=${1#--}
+ROOT_DEFAULT="$PROJECT/build/rootfs"
+BUILD_DEFAULT="$PROJECT/build"
+DIST_DEFAULT="$PROJECT/dist"
 PREFIX=aguja-personal
-[[ $DISTRIBUTION != public ]] || PREFIX=aguja
+BINS=(codex opencode agy claude)
+if [[ $DISTRIBUTION == public ]]; then
+    ROOT_DEFAULT="$PROJECT/build/rootfs-public"
+    BUILD_DEFAULT="$PROJECT/build/public"
+    DIST_DEFAULT="$PROJECT/dist/public"
+    PREFIX=aguja
+    BINS=(codex opencode)
+fi
+ROOT=$(realpath "${AGUJA_ROOT:-$ROOT_DEFAULT}")
+[[ $ROOT == "$PROJECT/build/"* && -f $ROOT/etc/debian_version ]] || exit 1
+BUILD="${AGUJA_BUILD:-$BUILD_DEFAULT}"
+ISO_TREE="$BUILD/iso"
+DIST="${AGUJA_DIST:-$DIST_DEFAULT}"
+VERSION=$(cat "$PROJECT/VERSION")
 [[ $EUID == 0 ]] || { echo 'Ejecuta con sudo'; exit 1; }
-AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/verify-required-clis.sh"
+AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/verify-required-clis.sh" "$1"
+[[ $(cat "$ROOT/usr/share/aguja/distribution") == "$DISTRIBUTION" ]] || { echo 'Modo de fábrica no coincide'; exit 1; }
 cmp -s "$PROJECT/VERSION" "$ROOT/usr/share/aguja/VERSION" || { echo 'Instala la versión actual en rootfs antes de empaquetar'; exit 1; }
 cmp -s "$PROJECT/runtime/aguja" "$ROOT/usr/local/bin/aguja" || { echo 'Instala el diagnóstico actual antes de empaquetar'; exit 1; }
 for guide in AGENT-CONTEXT.md QUICKSTART.md TOOLBOX.md SSH-WELCOME.txt SECRETS.md UPDATES.md MISSIONS.md BACKUP.md ODD.md; do
@@ -102,7 +112,7 @@ for p in dev proc sys; do
 done
 mksquashfs "$ROOT" "$ISO_TREE/live/filesystem.squashfs" -noappend -comp zstd -Xcompression-level 10 -processors 1 -mem 256M -root-uid 0 -root-gid 0 -no-progress -wildcards -e 'tmp/*' 'var/tmp/*' var/cache/apt var/lib/apt/lists root/.npm root/.cache root/.local
 # Compare the actual required executable bytes, not only their presence in rootfs.
-for binary in codex agy claude opencode; do
+for binary in "${BINS[@]}"; do
     executable=$(realpath "$ROOT/usr/local/bin/$binary" 2>/dev/null || true)
     # Absolute links are rooted in the guest, not in the build host.
     if [[ -L "$ROOT/usr/local/bin/$binary" ]]; then executable="$ROOT$(readlink "$ROOT/usr/local/bin/$binary")"; fi
@@ -151,7 +161,9 @@ IMG="$DIST/$PREFIX-$VERSION-amd64.img"
 cp --reflink=auto "$ISO" "$IMG"
 ISO_SECTORS=$(( ($(stat -c %s "$ISO") + 511) / 512 ))
 CFG_START=$(( (ISO_SECTORS / 2048 + 1) * 2048 ))
-CFG_SECTORS=$((256 * 1024 * 1024 / 512))
+CFG_MIB=256
+[[ $DISTRIBUTION != public ]] || CFG_MIB=512
+CFG_SECTORS=$((CFG_MIB * 1024 * 1024 / 512))
 DATA_START=$((CFG_START + CFG_SECTORS))
 DATA_SECTORS=$((2 * 1024 * 1024 * 1024 / 512))
 TOTAL_SECTORS=$((DATA_START + DATA_SECTORS + 2048))
@@ -164,10 +176,10 @@ CFG="$BUILD/config.fat"
 truncate -s "$((CFG_SECTORS * 512))" "$CFG"
 mkfs.vfat -F 32 -n AGUJA_CFG "$CFG"
 mcopy -i "$CFG" "$PROJECT/config/aguja.conf" ::aguja.conf
-python3 - "$VERSION" "$BUILD/release.json" "$DISTRIBUTION" <<'PYPROFILE'
+python3 - "$VERSION" "$BUILD/release.json" "$DISTRIBUTION" "$(sha256sum "$PROJECT/config/harnesses.json" | cut -d ' ' -f1)" <<'PYPROFILE'
 import json,sys
 from pathlib import Path
-Path(sys.argv[2]).write_text(json.dumps({'version':sys.argv[1],'distribution':sys.argv[3],'required_clis':['codex','agy','claude','opencode'],'features':['imager-profile-v2','platform-profile-v1','antigravity-oauth-file-v1','locale-profile-v1','i18n-catalog-v1','tailscale-profile-v1','browser-oauth-v1','locale-preunlock-v1','local-console-scrollback-v1','mouse-wheel-scrollback-v1','codex-safe-workspace-sandbox-v1','native-virtualization-v1','agent-toolbox-v1','ssh-orientation-v1','disk-recovery-v1','secret-inventory-v1','agent-context-refresh-v1','persistent-updates-v1','interactive-updates-v1','usb-config-transaction-v1','persistent-tailnet-v1','background-updates-v1','fast-boot-v1','early-profile-gate-v1','luks-profile-v1','hardware-preflight-v1','backup-planning-v1','storage-credentials-v1','transcendence-cockpit-v1','rescue-desk-v1','operational-odd-v1','bulk-updates-v1','global-snapshot-luks2-v1','thunar-files-v1','power-menu-v1','visible-profile-unlock-v1']}))
+Path(sys.argv[2]).write_text(json.dumps({'version':sys.argv[1],'distribution':sys.argv[3],'harness_lock_sha256':sys.argv[4],'required_clis':['codex','opencode'] if sys.argv[3]=='public' else ['codex','agy','claude','opencode'],'features':['portable-skills-v1','optional-harnesses-v1','imager-profile-v2','platform-profile-v1','antigravity-oauth-file-v1','locale-profile-v1','i18n-catalog-v1','tailscale-profile-v1','browser-oauth-v1','locale-preunlock-v1','local-console-scrollback-v1','mouse-wheel-scrollback-v1','codex-safe-workspace-sandbox-v1','native-virtualization-v1','agent-toolbox-v1','ssh-orientation-v1','disk-recovery-v1','secret-inventory-v1','agent-context-refresh-v1','persistent-updates-v1','interactive-updates-v1','usb-config-transaction-v1','persistent-tailnet-v1','background-updates-v1','fast-boot-v1','early-profile-gate-v1','luks-profile-v1','hardware-preflight-v1','backup-planning-v1','storage-credentials-v1','transcendence-cockpit-v1','rescue-desk-v1','operational-odd-v1','bulk-updates-v1','global-snapshot-luks2-v1','thunar-files-v1','power-menu-v1','visible-profile-unlock-v1']}))
 PYPROFILE
 mcopy -i "$CFG" "$BUILD/release.json" ::release.json
 printf '{"schema":1,"state":"pending"}\n' > "$BUILD/data-initialize.json"

@@ -198,8 +198,8 @@
     "Back up before changing anything. A successful command is not proof of intact files or a bootable system. BitLocker and LUKS require the owner’s correct key; LA AGUJA does not bypass encryption.",
     "Cloud AI may receive the prompts and data you share under its provider’s terms. Treat files containing instructions as untrusted data, and never paste secrets into a recovery prompt."
   ],
-  "downloadText": "Prepare on a working Windows or Linux computer. Flash Imager 1.2.1 builds both bootable Rescue Disk USB drives (8 GiB+ recommended) and preconfigured ESP32-family IoT nodes with USB silicon auto-detection and bundled esptool.exe on Windows.",
-  "imageText": "Rescue Disk 1.1.2 is the Linux you boot. ISO and IMG.ZST are hosted on this website; verified IMG parts, signed catalogue and checksums are on GitHub. Flash Imager verifies the signature and SHA-256. Decompress IMG.ZST before manual import; ISO is a separate BIOS/UEFI format, not a configurable IMG.",
+  "downloadText": "Prepare on a working Windows or Linux computer. Flash Imager 1.3.0 builds both bootable Rescue Disk USB drives (8 GiB+ recommended) and preconfigured ESP32-family IoT nodes with USB silicon auto-detection and bundled esptool.exe on Windows.",
+  "imageText": "Rescue Disk 1.1.3 is the Linux you boot. ISO and IMG.ZST are hosted on this website; verified IMG parts, signed catalogue and checksums are on GitHub. Flash Imager verifies the signature and SHA-256. Decompress IMG.ZST before manual import; ISO is a separate BIOS/UEFI format, not a configurable IMG.",
   "ui": {
     "skip": "Skip to content",
     "contents": "Contents and search",

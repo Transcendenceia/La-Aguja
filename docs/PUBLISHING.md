@@ -23,13 +23,15 @@ antes, con las descargas explícitamente pendientes.
 ## Construcción
 
 ```sh
-sudo scripts/build-rootfs.sh
-sudo scripts/build-image.sh
+sudo scripts/build-rootfs.sh --public
+sudo scripts/build-image.sh --public
 cd desktop
 npm ci
 npm run build:linux
 npm run build:win
 ```
+
+La raíz y la salida públicas son `build/rootfs-public` y `dist/public`. No incluir nunca copias preparadas con Flash Imager.
 
 La compilación del medio requiere Debian amd64, debootstrap, squashfs-tools,
 grub-pc-bin, grub-efi-amd64-bin, xorriso, mtools, gdisk, dosfstools y e2fsprogs.

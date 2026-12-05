@@ -198,8 +198,8 @@
     "Erstelle eine Sicherung, bevor du etwas änderst. Ein erfolgreich ausgeführter Befehl beweist weder die Unversehrtheit von Dateien noch die Startfähigkeit eines Systems. BitLocker und LUKS benötigen den richtigen Schlüssel des Eigentümers; LA AGUJA umgeht keine Verschlüsselung.",
     "Cloud-KI kann die Prompts und Daten erhalten, die du gemäß den Bedingungen ihres Anbieters teilst. Behandle Dateien mit Anweisungen als nicht vertrauenswürdige Daten und füge niemals Geheimnisse in einen Wiederherstellungs-Prompt ein."
   ],
-  "downloadText": "Bereite alles auf einem Windows- oder Linux-PC vor. Flash Imager 1.2.1 erstellt sowohl bootfähige Rescue-Disk-Sticks (ab 8 GiB empfohlen) als auch vorkonfigurierte ESP32-IoT-Knoten mit USB-Autoerkennung und integriertem esptool.exe unter Windows.",
-  "imageText": "Rescue Disk 1.1.2 ist das bootfähige Linux. ISO und IMG.ZST liegen auf dieser Website; geprüfte IMG-Teile, signierter Katalog und Prüfsummen auf GitHub. Imager prüft Signatur und SHA-256. IMG.ZST vor dem Import entpacken; die BIOS-/UEFI-ISO ist keine konfigurierbare IMG.",
+  "downloadText": "Bereite alles auf einem Windows- oder Linux-PC vor. Flash Imager 1.3.0 erstellt sowohl bootfähige Rescue-Disk-Sticks (ab 8 GiB empfohlen) als auch vorkonfigurierte ESP32-IoT-Knoten mit USB-Autoerkennung und integriertem esptool.exe unter Windows.",
+  "imageText": "Rescue Disk 1.1.3 ist das bootfähige Linux. ISO und IMG.ZST liegen auf dieser Website; geprüfte IMG-Teile, signierter Katalog und Prüfsummen auf GitHub. Imager prüft Signatur und SHA-256. IMG.ZST vor dem Import entpacken; die BIOS-/UEFI-ISO ist keine konfigurierbare IMG.",
   "ui": {
     "skip": "Zum Inhalt springen",
     "contents": "Inhalt und Suche",

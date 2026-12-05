@@ -1,20 +1,39 @@
 #!/bin/bash
 set -euo pipefail
 PROJECT=${AGUJA_PROJECT:-$(cd "$(dirname "$0")/.." && pwd)}
+DISTRIBUTION=${1:---personal}
+[[ $# -le 1 && ( $DISTRIBUTION == --personal || $DISTRIBUTION == --public ) ]] || exit 2
 ROOT="$PROJECT/build/rootfs"
+DIST="$PROJECT/dist"
+if [[ $DISTRIBUTION == --public ]]; then
+    ROOT="$PROJECT/build/rootfs-public"
+    DIST="$PROJECT/dist/public"
+fi
+export AGUJA_ROOT="$ROOT"
 [[ $EUID == 0 ]] || { echo 'Ejecuta con sudo'; exit 1; }
-mkdir -p "$PROJECT/build" "$PROJECT/dist"
-[[ -d "$ROOT/etc" ]] || debootstrap --variant=minbase --arch=amd64 trixie "$ROOT" https://deb.debian.org/debian
+if [[ ${AGUJA_BUILD_NAMESPACE:-0} != 1 ]]; then
+    exec unshare --mount --pid --fork --propagation private /usr/bin/env AGUJA_BUILD_NAMESPACE=1 AGUJA_PROJECT="$PROJECT" bash "$0" "$DISTRIBUTION"
+fi
+
+mkdir -p "$PROJECT/build" "$DIST"
+[[ -d "$ROOT/etc" ]] || debootstrap --variant=minbase --include=ca-certificates --arch=amd64 trixie "$ROOT" https://deb.debian.org/debian
 cleanup() {
     for p in dev/pts dev proc sys; do
         if mountpoint -q "$ROOT/$p"; then umount -R "$ROOT/$p" || true; fi
     done
 }
 trap cleanup EXIT
-for p in dev proc sys; do
+for p in dev sys; do
     mountpoint -q "$ROOT/$p" || mount --rbind "/$p" "$ROOT/$p"
     mount --make-rslave "$ROOT/$p"
 done
+mountpoint -q "$ROOT/proc" || mount -t proc proc "$ROOT/proc"
+# Debian's mdadm postinst scans build-host arrays unless a config already exists.
+# Retain runtime discovery defaults without embedding the builder's array UUIDs.
+if [[ ! -e "$ROOT/etc/mdadm/mdadm.conf" ]]; then
+    install -d -m 755 "$ROOT/etc/mdadm"
+    printf '# Generic live configuration; no build-host arrays.\nHOMEHOST <system>\nMAILADDR root\n' > "$ROOT/etc/mdadm/mdadm.conf"
+fi
 cat > "$ROOT/etc/apt/sources.list" <<'EOF'
 deb https://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb https://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
@@ -69,6 +88,7 @@ systemctl mask systemd-networkd.service systemd-networkd.socket systemd-networkd
 EOF
 AGUJA_PROJECT="$PROJECT" AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/install-desktop.sh"
 AGUJA_PROJECT="$PROJECT" AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/install-runtime.sh"
+printf '%s\n' "${DISTRIBUTION#--}" > "$ROOT/usr/share/aguja/distribution"
 # Version locks: do not silently upgrade agents in release builds.
 NODE_VERSION=$(jq -r .node.version "$PROJECT/config/harnesses.json")
 NODE_HASH=$(jq -r .node.sha256 "$PROJECT/config/harnesses.json")
@@ -82,11 +102,12 @@ OPENCODE=$(jq -r .opencode "$PROJECT/config/harnesses.json")
 chroot "$ROOT" npm install -g "@openai/codex@$CODEX" "opencode-ai@$OPENCODE"
 for binary in codex opencode; do chroot "$ROOT" "$binary" --version; done
 AGUJA_PROJECT="$PROJECT" bash "$PROJECT/scripts/pack-native.sh"
-AGUJA_PROJECT="$PROJECT" AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/install-provider-clis.sh"
-AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/verify-required-clis.sh"
+if [[ $DISTRIBUTION == --personal ]]; then
+    AGUJA_PROJECT="$PROJECT" bash "$PROJECT/scripts/install-provider-clis.sh"
+fi
 chroot "$ROOT" apt-get purge -y npm nodejs
 chroot "$ROOT" apt-get autoremove -y --purge
-chroot "$ROOT" dpkg-query -W > "$PROJECT/dist/packages.tsv"
+chroot "$ROOT" dpkg-query -W > "$DIST/packages.tsv"
 chroot "$ROOT" apt-get clean
 # Package indexes are regenerable and need not occupy the rescue image.
 find "$ROOT/var/lib/apt/lists" -type f -delete
@@ -101,4 +122,5 @@ chroot "$ROOT" update-initramfs -u -k all
 ln -sf /run/NetworkManager/resolv.conf "$ROOT/etc/resolv.conf"
 cleanup
 trap - EXIT
+AGUJA_ROOT="$ROOT" bash "$PROJECT/scripts/verify-required-clis.sh" "$DISTRIBUTION"
 echo 'Rootfs lista. Continúa con scripts/build-image.sh'

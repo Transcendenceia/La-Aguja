@@ -190,6 +190,8 @@ def main(profile_override=None, profile_passphrase=None):
         run('chown', '-R', 'aguja:aguja', '/run/aguja-platform')
     import persistence
     persistence.restore_state()
+    from optional_harness import install_prepared_at_boot
+    install_prepared_at_boot()
     import tailnet_config
     try:
         tailnet_config.boot_apply()

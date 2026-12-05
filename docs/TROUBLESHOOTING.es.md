@@ -1,10 +1,10 @@
-# Solución de problemas · LA AGUJA (Rescue 1.1.2 · Imager 1.2.1 · IoT ESP32 v1.4.0)
+# Solución de problemas · LA AGUJA (Rescue 1.1.3 · Imager 1.3.0 · IoT ESP32 v1.4.0)
 
 [English](TROUBLESHOOTING.md) · [Primeros pasos](GETTING-STARTED.es.md) · [IoT ESP32](IOT.es.md) · [Galería](SCREENSHOTS.es.md)
 
-Identifica la capa que falla antes de cambiar nada. Registra la versión exacta (`Rescue 1.1.2`, `Flash Imager 1.2.1`, `IoT v1.4.0` o `Agent Skill 1.3.0`), sistema operativo, acción realizada y error depurado. Un `aguja doctor` correcto no demuestra salud del disco, recuperación lograda ni autenticación con proveedores externos.
+Identifica la capa que falla antes de cambiar nada. Registra la versión exacta (`Rescue 1.1.3`, `Flash Imager 1.3.0`, `IoT v1.4.0` o `Agent Skill 1.3.0`), sistema operativo, acción realizada y error depurado. Un `aguja doctor` correcto no demuestra salud del disco, recuperación lograda ni autenticación con proveedores externos.
 
-## Rescue Disk USB y Flash Imager 1.2.1
+## Rescue Disk USB y Flash Imager 1.3.0
 
 | Síntoma | Primera comprobación | Siguiente acción |
 | --- | --- | --- |
@@ -34,15 +34,15 @@ Los perfiles cifrados fuerzan `persistent_home=no` al arrancar. Configuraciones 
 | Síntoma | Primera comprobación | Siguiente acción |
 | --- | --- | --- |
 | La placa no aparece en USB | Cable solo carga vs. cable de datos, driver USB-UART (CP210x / CH340 / USB-JTAG nativo) o grupo Linux `dialout`/`uucp` | Cambia a un cable de datos; pulsa **Detectar placa** o mantén `BOOT` + pulsa `RESET` para entrar en bootloader ROM |
-| Error al grabar en Windows (`COM*`) | Otro monitor serie (Arduino IDE, PuTTY, PlatformIO) bloqueando el puerto COM | Cierra monitores serie y reintenta; Flash Imager `1.2.0` integra `esptool.exe` (sin Python) |
+| Error al grabar en Windows (`COM*`) | Otro monitor serie (Arduino IDE, PuTTY, PlatformIO) bloqueando el puerto COM | Cierra monitores serie y reintenta; Flash Imager `1.3.0` integra `esptool.exe` (sin Python) |
 | Variante ESP32 incorrecta o reinicio en bucle | Octal PSRAM (`esp32s3-oct`) vs. estándar (`esp32s3-std`) o modo flash distinto | Usa **Detectar placa** en el Paso 01 para leer chip/PSRAM reales con `esptool`, o pulsa **Borrar flash** antes de regrabar |
 | La placa no entra en Headscale | URL HTTPS de control, **clave pública Noise de 64 hex**, región DERP y clave pre-auth vigente | Revisa `ctrlHost`, `noisePubKey` y caducidad/reuso de la pre-auth key; inspecciona el arranque serie a 115200 baudios |
 | Exit node o rutas de subred sin tráfico | Las rutas deben aprobarse en tu consola Tailscale o servidor Headscale | Aprueba las rutas anunciadas `0.0.0.0/0`, `::/0` y la subred Wi-Fi upstream en tu plano de control |
-| No aparece ninguna red SoftAP local | El SoftAP (`aguja-iot-ap`) viene **desactivado por defecto** en Flash Imager `1.2.0` | Valor seguro por defecto: actívalo explícitamente en el Paso 02 o mediante la API REST `aguja-iot` si lo necesitas |
-| Necesitas dejar limpia una placa ESP32 | Redes Wi-Fi, claves tailnet o NVS guardados en flash | Usa **Borrar memoria flash** en el Paso 04 de Flash Imager `1.2.0` o `factory-reset` por CLI USB-serie a 115200 baudios |
+| No aparece ninguna red SoftAP local | El SoftAP (`aguja-iot-ap`) viene **desactivado por defecto** en Flash Imager `1.3.0` | Valor seguro por defecto: actívalo explícitamente en el Paso 02 o mediante la API REST `aguja-iot` si lo necesitas |
+| Necesitas dejar limpia una placa ESP32 | Redes Wi-Fi, claves tailnet o NVS guardados en flash | Usa **Borrar memoria flash** en el Paso 04 de Flash Imager `1.3.0` o `factory-reset` por CLI USB-serie a 115200 baudios |
 
 ## Comunica un problema reproducible
 
-Abre una incidencia en [GitHub Issues](https://github.com/Transcendenceia/La-Aguja/issues) indicando versiones exactas (`Rescue 1.1.2`, `Imager 1.2.1`, `IoT v1.4.0`, `Skill 1.3.0`), sistema operativo, resultado esperado y observado, pasos mínimos y si ocurrió en hardware físico o VM. Adjunta solo diagnóstico depurado; nunca subas imágenes privadas, perfiles `.aguja`, tokens, contraseñas, claves de recuperación ni datos personales.
+Abre una incidencia en [GitHub Issues](https://github.com/Transcendenceia/La-Aguja/issues) indicando versiones exactas (`Rescue 1.1.3`, `Imager 1.3.0`, `IoT v1.4.0`, `Skill 1.3.0`), sistema operativo, resultado esperado y observado, pasos mínimos y si ocurrió en hardware físico o VM. Adjunta solo diagnóstico depurado; nunca subas imágenes privadas, perfiles `.aguja`, tokens, contraseñas, claves de recuperación ni datos personales.
 
-[Referencia USB](USB.md) · [Notas Rescue 1.1.2](RELEASE-1.1.2.md) · [Notas Imager 1.2.1](RELEASE-IMAGER-1.2.1.md) · [Procedimientos](SHOWCASE.es.md)
+[Referencia USB](USB.md) · [Notas Rescue 1.1.3](RELEASE-1.1.3.md) · [Notas Imager 1.3.0](RELEASE-IMAGER-1.3.0.md) · [Procedimientos](SHOWCASE.es.md)

@@ -24,6 +24,6 @@ apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0 librsvg2-co
   /tmp/aguja-desktop-packages/helium.deb /tmp/aguja-desktop-packages/yazi.deb
 apt-get clean
 INSTALL
-install -m 644 "$PROJECT/config/desktop-tools.json" "$ROOT/usr/share/aguja/desktop-tools.json"
+install -D -m 644 "$PROJECT/config/desktop-tools.json" "$ROOT/usr/share/aguja/desktop-tools.json"
 install -d "$ROOT/etc/xdg/xfce4/xfconf/xfce-perchannel-xml"
 install -m 644 "$PROJECT/runtime/desktop-resources/thunar.xml" "$ROOT/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"
